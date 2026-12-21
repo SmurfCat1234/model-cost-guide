@@ -1,13 +1,17 @@
-# Claude Code vs. Codex — What does $100 buy?
+# Compare AI models and plans
 
-**[Open the interactive report](https://smurfcat1234.github.io/model-cost-guide/)** · [Download the benchmark data](benchmarks.csv) · Snapshot of December 21, 2026
+[Open the comparison tool](https://smurfcat1234.github.io/model-cost-guide/) · December 21, 2026 snapshot · USD
 
-## Key findings
+- [Models](https://smurfcat1234.github.io/model-cost-guide/#compare) — Compare scores at the same effort, pick two configurations, or set a maximum average task cost.
+- [Plans and budget](https://smurfcat1234.github.io/model-cost-guide/#plans) — Combine individual subscriptions across eight providers. Each provider links to its own terms. Some offers have regional restrictions.
+- [Usage](https://smurfcat1234.github.io/model-cost-guide/#usage) — Filter 54 third-party measurements by tier and effort. Adjust a personal meter change during Claude’s holiday promotion.
+- [API prices](https://smurfcat1234.github.io/model-cost-guide/#api) — Estimate token charges separately from subscriptions.
 
-- Start with **Opus 5.6 Medium** for demanding changes. FrontierCode scored it at 56.0% for $1.35 per attempt, versus 31.4% for $1.70 on Opus 5.5 Medium.
-- **Sonnet 5.6 Medium** scored 46.6% for $0.59, compared with **GPT-6.2 Sol Medium** at 38.3% for $0.69. On the general index, Sol Medium costs less at almost the same score.
-- Max effort costs about 9.4 times as much as Medium on Opus 5.6 in this coding evaluation. Both scored 56.0%. Some Max runs were ungraded.
-- The launch charts measure benchmark attempts at API prices. **We found no matched Claude Max subscription readings for both 5.6 models and Opus 5.5** across effort settings. The report separates pre-launch subscription measurements from Reddit anecdotes.
+## Compare sources
+
+The [launch chart data](benchmarks.csv) include 111 score and cost pairs across three benchmarks. The [Cognition data](frontier.csv) include 163 FrontierCode 2.0 Main rows for 40 models. These views overlap. Cognition and Anthropic calculate costs differently. Some models have no Medium setting in the results. Use the [40-model view by highest score](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=peak#compare) to see every model.
+
+The current DeepSeek API rate card lists Flash 1214. The leaderboard evaluated Flash 1017. OpenCode request estimates and GLM plan credits have different units. We do not convert them to scores, hours or quotas.
 
 ## Try a comparison
 
@@ -28,6 +32,6 @@
 - [AI Coding Daily](https://aicodingdaily.com/subscription-usage) reports meter changes for 20 prompts. Runs took place on different dates. The table is a historical snapshot. No subscription experiments were conducted by this site.
 - [Holiday rules](https://support.claude.com/en/articles/19096155) and [Codex pricing](https://learn.chatgpt.com/docs/pricing) explain limits. See the [source list](https://smurfcat1234.github.io/model-cost-guide/#sources) for more.
 
-Open `index.html` in a browser. No build, API key, analytics scripts or external libraries are required. Shared comparison URLs include only benchmark settings. Calculator entries stay in the browser.
+Open `index.html` in a browser. No build, API key, analytics scripts or external libraries are required. Shared comparison URLs include only benchmark settings. The theme preference is saved locally. Calculator entries stay in the browser.
 
 For a new measurement, please report the plan, date, effort, speed, task, pass criteria, retries, duration, both meter deltas and promotion status. Remove private code, personal information, credentials and account identifiers before sharing.
