@@ -114,17 +114,42 @@ const rates=[
   ['DeepSeek V4 Pro 0813 · off-peak',.66,.022,1.98],['DeepSeek V4 Pro 0813 · peak',1.32,.044,3.96]
 ];
 const counts=['newTokens','cached','output'].map(get);
+const examples=[[10000,0,2000],[300000,0,2000],[30000,270000,2000]];
+const exampleButtons=[...get('examples').children];
+exampleButtons.forEach((button,index)=>{
+  button.onclick=()=>{
+    counts.forEach((el,i)=>el.value=examples[index][i]);
+    apiCost();
+  };
+});
 function apiCost(){
   const valid=counts.every(el=>el.value!==''&&el.validity.valid&&Number.isSafeInteger(el.valueAsNumber));
-  get('invalid').textContent=valid?'':'Use nonnegative whole token counts in all three fields.';
+  const [fresh,cached,output]=counts.map(el=>el.valueAsNumber);
+  const input=fresh+cached;
+  const long=valid&&input>272000;
+  exampleButtons.forEach((button,index)=>button.setAttribute('aria-pressed',
+    valid&&counts.every((el,i)=>el.valueAsNumber===examples[index][i])));
+  const info=valid?[input.toLocaleString('en-US')+' total input tokens.',long?
+    'Long-context API rates apply to Sol and Astra.':'Standard short-context rates apply to Sol and Astra.']:
+    ['Use nonnegative whole token counts in all three fields.'];
   get('rates').replaceChildren();
-  for(const [model,...prices] of rates){
+  for(const [model,...base] of rates){
+    const gpt=model.startsWith('GPT-');
+    const prices=gpt&&long?[base[0]*2,base[1]*2,base[2]*1.5]:base;
     const row=get('rates').insertRow();
     row.insertCell().textContent=model;
     for(const price of prices) row.insertCell().textContent='$'+price;
+    const fits=gpt?input<=922000&&output<=128000:
+      input+output<=1000000 && output<=(model.startsWith('DeepSeek')?384000:128000);
+    if(!valid||!fits){
+      row.insertCell().textContent=valid?'Over limit':'—';
+      if(valid&&info.length===2) info.push('Rows over the input, output or combined window are excluded. This estimate uses 1,000,000 for a listed 1M window.');
+      continue;
+    }
     const cost=prices.reduce((sum,v,i)=>sum+counts[i].valueAsNumber*v,0)/1e6;
-    row.insertCell().textContent=valid?(cost>0&&cost<.0001?'<$0.0001':'$'+cost.toFixed(4)):'—';
+    row.insertCell().textContent=cost>0&&cost<.0001?'<$0.0001':'$'+cost.toFixed(4);
   }
+  get('invalid').textContent=info.join(' ');
 }
 for(const el of counts) el.oninput=apiCost;
 apiCost();

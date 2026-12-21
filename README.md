@@ -2,6 +2,14 @@
 
 [Open the comparison tool](https://smurfcat1234.github.io/model-cost-guide/) · December 21, 2026 snapshot · USD
 
+## Reading the results
+
+[Key findings](https://smurfcat1234.github.io/model-cost-guide/#findings) change with the benchmark. [Context and caching](https://smurfcat1234.github.io/model-cost-guide/#context) explains why a coding session can summarize files before reaching the API limit. [How to choose](https://smurfcat1234.github.io/model-cost-guide/#strategy) offers editorial suggestions by goal, separate from measured scores.
+
+The [Claude holiday allowance](https://smurfcat1234.github.io/model-cost-guide/#holiday) temporarily changes included usage. Keep promotion-period measurements separate from normal weeks. The API calculator prices one request at a time, including the rate change above 272,000 input tokens for GPT-6.2 Sol and GPT-6.3 Astra.
+
+## Tools
+
 - [Models](https://smurfcat1234.github.io/model-cost-guide/#compare) — Compare scores at the same effort, pick two configurations, or set a maximum average task cost.
 - [Plans and budget](https://smurfcat1234.github.io/model-cost-guide/#plans) — Combine individual subscriptions across eight providers. Each provider links to its own terms. Some offers have regional restrictions.
 - [Usage](https://smurfcat1234.github.io/model-cost-guide/#usage) — Filter 54 third-party measurements by tier and effort. Adjust a personal meter change during Claude’s holiday promotion.

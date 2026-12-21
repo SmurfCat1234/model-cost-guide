@@ -13,6 +13,58 @@ notes.push(notes[0].split('Anthropic repriced')[0]+' Cognition uses public API r
 const datasets=series.map(group=>Object.entries(group).flatMap(([model,points])=>
   points.map(([score,cost],i)=>({model,level:levels[i],score,cost}))));
 datasets.push(frontier.map(([model,level,score,cost])=>({model,level,score,cost})));
+// Snapshot takeaways cover each full benchmark, even when the user filters the table.
+const findings = [
+  [
+    ['At Medium, Opus improved on both measures.', 'Opus 5.6 scored 56.0% at $1.35 per attempt versus 31.4% at $1.70 for 5.5. That is 24.6 percentage points higher at about 21% lower cost. Subscription savings remain unmeasured.'],
+    ['Max cost 9.4× as much as Medium.', 'Both scored 56.0% on the rounded Opus 5.6 chart. Xhigh reached 57.6% at $3.12. Small score gaps may be noise, and 31 of 660 Max attempts were ungraded.'],
+    ['The cheaper option depends on the task.', 'At Medium, Sonnet 5.6 scored 46.6% at $0.59 and Sol 6.2 scored 38.3% at $0.69. On the general index, Sol cost $0.47 versus $0.85 for Sonnet, with only one point between them.']
+  ],[
+    ['Coding accounts for one quarter of the index.', 'The other three quarters cover knowledge work, science and general knowledge. A higher index can coexist with a lower coding score.'],
+    ['Two settings reached 61.', 'Opus 5.6 High averaged $2.54 per task and Astra 6.3 Max averaged $8.06. The index gives both the same rounded score. Individual tasks can favor either model.'],
+    ['Extra effort had a different payoff here.', 'Opus 5.6 rose from 59 at Medium to 65 at Max. Its estimated cost rose from $1.91 to $12.39. The launch chart uses Anthropic’s estimates for 5.6.']
+  ],[
+    ['Opus 5.6 led at Max.', 'It scored 56.6 for $3.58 per task. Fable 5.2 scored 54.1 for $10.16. These are internal benchmark points.'],
+    ['The ranking changes with effort.', 'Opus 5.6 Medium scored 46.0, close to Opus 5.5 Max at 46.3. Their estimated costs were $0.16 and $3.72.'],
+    ['Only Claude models were tested.', 'The runs used no tools and assumed perfect caching. This comparison cannot establish a winner across vendors.']
+  ],[
+    ['A score and a pass rate answer different questions.', 'Opus 5.6 Xhigh scored 57.60%, with a 62.27% pass rate. Passing the required checks still leaves room to lose points on quality. The CSV contains both measures.'],
+    ['A narrow gap can hide a large price difference.', 'At Max, GPT-6.2 Sol and GPT-6.3 Astra finished within one percentage point. Astra cost more than three times as much per attempt. This comparison covers coding only.'],
+    ['Missing effort settings affect the ranking.', 'GLM 5.3 and DeepSeek V4.1 Flash 1017 have no Medium entry. Choose “Best score per model” to see all 40 models. The DeepSeek API calculator covers the later Flash 1214 revision.']
+  ]
+];
+function showFindings(k){
+  get('evidenceLabel').textContent=get('test').options[k].text+' · Full results, including settings outside the current selection.';
+  get('evidence').replaceChildren(...findings[k].map(([title,body])=>{
+    const item=document.createElement('li'), lead=document.createElement('strong');
+    lead.textContent=title;
+    item.append(lead,' '+body);
+    return item;
+  }));
+}
+const guidance=[
+  ['Sonnet 5.6 Medium for small patches in Claude Code, or Sol 6.2 Medium if you already have Codex. Give it one change and a test to pass.', 'a fix needs several corrections. Try Opus 5.6 Medium on the same failing test before paying for Max effort.'],
+  ['Opus 5.6 Medium and a reproducible failure. Ask for the smallest patch and evidence that the test fails before the change and passes afterward.', 'the explanation misses a known failure path. Try High or Xhigh, or give a second model the original issue and diff for an independent review. Verify its claims against the code.'],
+  ['a file map and a focused question. Keep the relevant files, requirements and tests together. Save decisions and unresolved issues before a long session is summarized.', 'the model repeatedly asks for details that it read earlier. Check the active window, then compare a focused reread with a larger context on the same task.'],
+  ['a plan you already have. Try a short draft and a source-based question you can check. Look at the citations and how much rewriting you need.', 'you routinely hit a file limit or spend longer fixing answers than drafting them. Test a higher tier on those exact examples.'],
+  ['your busiest normal week. Compare the five-hour meter with the weekly one, and track how often a limit actually stops useful work.', 'one limit repeatedly stops you. Compare a plan that addresses that limit with the cost of waiting. Check a full week after the holiday offer before renewing for higher capacity.']
+];
+function guide(){
+  const [start,rethink]=guidance[get('goal').selectedIndex];
+  get('start').textContent=start;
+  get('rethink').textContent=rethink;
+}
+get('goal').onchange=guide;
+guide();
+function holidayLabel(now){
+  if(now<Date.parse('2026-12-21T11:00:00-08:00')) return 'Scheduled · Pacific time';
+  if(now<Date.parse('2026-12-25T00:00:00-08:00')) return 'Offer period · Check your account for the one-time reset';
+  if(now<Date.parse('2027-01-03T16:00:00-08:00')) return 'Offer period · The one-time reset has expired';
+  return 'Offer ended · Use the adjustment only for eligible historical readings';
+}
+function showPeriod(){get('offerStatus').textContent=holidayLabel(Date.now())}
+showPeriod();
+document.addEventListener('visibilitychange',showPeriod);
 const byEffort = get('levels');
 let effort = levels.includes(params.get('effort')) ? params.get('effort') : 'Medium';
 get('test').selectedIndex = Math.max(0, tests.indexOf(params.get('test')));
@@ -102,6 +154,7 @@ function draw() {
   if(coding && rows.some(r=>r.level==='Max' && r.model==='Opus 5.6')) warn.push('Opus 5.6 Max includes 629 of 660 attempts. The other 31 were ungraded.');
   get('warning').textContent=warn.join(' ');
   get('explain').textContent=notes[k];
+  showFindings(k);
   get('origin').href=expanded?'https://cognition.com/frontiercode':'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6';
   get('origin').textContent=expanded?'Source · Cognition':'Source · Anthropic';
   get('export').href=expanded?'frontier.csv':'benchmarks.csv';
@@ -243,7 +296,8 @@ function route(){
     if(link.hash==='#'+target.id) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  if(hash==='adjust') get('adjust').scrollIntoView();
+  showPeriod();
+  if(['adjust','findings','context','strategy','holiday'].includes(hash)) get(hash).scrollIntoView();
   else window.scrollTo(0,0);
 }
 get('top').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};

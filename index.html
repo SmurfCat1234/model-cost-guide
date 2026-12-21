@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare AI models and plans</title>
 <meta name="description" content="Compare model scores, API costs, monthly plans and measured usage limits. Includes Claude, Codex, Gemini, Grok and open models.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="data.js"></script><script defer src="frontier.js?v=2"></script>
-<script defer src="app.js?v=2"></script><script defer src="plans.js?v=2"></script>
+<script defer src="app.js?v=3"></script><script defer src="plans.js?v=3"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
@@ -26,23 +26,67 @@
 <table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score ↑</th><th id="costUnit">Cost per attempt ↓</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="foot"><a id="origin"></a><a id="export" download>Download CSV</a></div>
 <p class="small" id="warning"></p>
-<p>Higher scores and lower costs are better. These dollar amounts estimate API spend. To compare subscription limits, see <a href="#usage">measured usage</a>.</p>
+<p>These prices estimate API spend per task. For subscription limits, see <a href="#usage">measured usage</a>.</p>
+<div class="jump" aria-label="In this guide"><a href="#findings">Key findings</a><a href="#context">Context &amp; caching</a><a href="#strategy">How to choose</a><a href="#holiday">Claude holiday offer</a></div>
+<article id="findings" class="guide">
+<h2>Key findings</h2>
+<p class="small" id="evidenceLabel"></p>
+<ul id="evidence"></ul>
 <details><summary>How to read the charts</summary><p>On the original chart, up means higher scores and left means lower costs. Equal distances along the log scale represent equal ratios. Here the bars start at zero. Scores use a fixed 0–70 scale. The cost scale adjusts to the largest visible cost. A rollout is one full attempt, including tool use and revisions.</p>
 <p>The 9-model chart uses Anthropic’s launch prices. The 40-model chart uses Cognition’s own cost calculations and includes different coding tools. For example, Fable 5.2 Xhigh costs $14.19 in the former and $17.73 in the latter. These views overlap. Never add their sample sizes.</p></details>
 <details><summary>What the selected benchmark measures</summary><p id="explain"></p></details>
-<details><summary>What changes with more reasoning?</summary>
-<p>On FrontierCode, Opus 5.6 goes from 56.0% at Medium to 57.6% at Xhigh for 2.3× the cost. Max falls back to 56.0%. The full spread is small enough to be noise. These examples use the nine-model launch chart.</p>
-<p>Sonnet 5.6 climbs from 42.1% at Low to 49.5% at High. Sonnet Xhigh scores 52.1% at $1.61, while Opus Medium scores 56.0% at $1.35. On the general index, Opus High matches Astra Max at 61 points for about one third of the estimated cost.</p>
-<p>Effort names are vendor settings. Matching names do not guarantee equal token budgets or runtime.</p></details>
 <details><summary>What else changed with Claude 5.6?</summary>
-<p>Anthropic reports Opus 5.6 at 91.4% on tool-assisted BenchCAD, up from 65.3% for 5.5. Try it for visual debugging and prototypes. Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1 versus 68.8% for Sonnet 5.5. Results vary by task.</p>
+<p>Anthropic reports Opus 5.6 at 91.4% on tool-assisted BenchCAD, up from 65.3% for 5.5. Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1 versus 68.8% for Sonnet 5.5. Results vary by task.</p>
 <p>Both new models support a 1M-token context and always-on thinking. Claude Code 2.1.354 or later supports both. Check <code>/model</code> and <code>/effort</code>. Some requests may fall back to earlier models. The launch also introduces 3D Builds for creating and refining 3D objects.</p>
 <p>OpenAI reports 48.4% for Astra on FrontierCode-AA 2.0. This page uses 44.1% from FrontierCode 2.0 Main. These are different evaluations. <a href="#sources">Compare the sources</a>.</p></details>
+</article>
+<article id="context" class="guide">
+<h2>What fits in a long session?</h2>
+<p>The context window holds instructions, conversation history, file contents, tool results and the response. A coding tool can summarize earlier turns well before the model reaches its limit.</p>
+<table class="windows">
+<thead><tr><th>Model</th><th>API window</th><th>Coding tool behavior</th></tr></thead>
+<tbody>
+<tr><td>Opus &amp; Sonnet 5.6</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">1M</a></td><td>Claude Code normally uses a 400K auto-compact window.</td></tr>
+<tr><td>GPT-6.2 Sol</td><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">1.05M</a></td><td>Codex defaults to 500K.</td></tr>
+<tr><td>GPT-6.3 Astra</td><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">1.05M</a></td><td>Codex defaults to 272K.</td></tr>
+</tbody></table>
+<p class="small">K = thousand tokens. M = million tokens. Compaction and context limits measure different things. Neither tells you how many hours a plan will last.</p>
+<details><summary>Check the actual window in your tool</summary>
+<p>In <a href="https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model">Claude Code</a>, run <code>/autocompact</code> to check the setting. With the 400K setting, summarization usually starts near 367K to leave room for a reply. Saved settings, scheduled runs and some resumed sessions can differ.</p>
+<p><a href="https://learn.chatgpt.com/docs/models">Codex</a> supports up to 872K for either model via <code>model_context_window</code>. The separate API limits are 922K input and 128K output. A 1.05M window cannot accept a 1.05M-token prompt.</p></details>
+<details><summary>Why reading the same file can cost less the second time</summary>
+<p>A cache hit means the service can reuse earlier input. For 100,000 input tokens on Opus 5.6, a regular API read costs $0.40, a five-minute cache write costs $0.50 and a cache hit costs $0.02. The cached text still occupies context. Repeating a request does not guarantee a hit.</p>
+<p>For Sol 6.2 and Astra 6.3, crossing 272K input tokens changes the API rate on the entire request. With 300K new input tokens and 2K output tokens, Sol costs $1.23 in one request. Two independent calls of 150K input and 1K output each total $0.62, assuming no repeated context. Splitting can lose information that needs to be considered together.</p>
+<p><a href="#api">Try the price calculator</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API rates</a> · <a href="https://code.claude.com/docs/en/context-window">What uses context</a></p></details>
+</article>
+<article id="strategy" class="guide">
+<h2>How to choose</h2>
+<p class="small">Editorial suggestions based on the results above. Choose a goal for a starting point and a way to test it.</p>
+<label class="goal">What matters most?<select id="goal">
+<option>Routine coding</option><option>Hard bugs and code review</option><option>Large repositories and long documents</option><option>Everyday writing and research</option><option>Keeping subscription costs down</option>
+</select></label>
+<div class="advice" aria-live="polite"><p><strong>Start with </strong><span id="start"></span></p><p><strong>Reconsider when </strong><span id="rethink"></span></p></div>
+<p>For a fair comparison, count retries, review time and failed attempts. Divide the total cost or quota used by the number of results you accepted. Keep each provider’s meter separate.</p>
+</article>
+<article id="holiday" class="guide">
+<h2>Claude’s 2× holiday allowance</h2>
+<p class="small" id="offerStatus"></p>
+<p>From <strong>Dec 21, 2026 at 11 am</strong> through <strong>Jan 3, 2027 at 4 pm</strong> Pacific time, eligible Claude usage counts half as much against five-hour and weekly limits. Existing usage stays on the meter. The benefit changes the allowance, not model speed.</p>
+<ul>
+<li><strong>One extra reset.</strong> Eligible plans or seats active before Dec 21 at 10 am PT can use it in Settings → Usage by <strong>Dec 24 at 11:59 pm PT</strong>. It clears current usage, including Fable’s, and keeps the regular reset schedule.</li>
+<li><strong>Compare only new usage.</strong> A five-hour meter moving from 30% to 38% during confirmed half-rate use represents about 16 percentage points at normal rates. Discard runs that cross a reset or a rate change.</li>
+<li><strong>For a renewal decision,</strong> repeat the same work after the offer ends. The Dec 19 usage table already reflects pre-offer readings. Leave those values unchanged.</li>
+</ul>
+<details><summary>Who qualifies for the offer?</summary>
+<p>Eligible Pro, Max and Ultra accounts created before Dec 21 at 10 am PT can get the 2× benefit even if they subscribe later during the offer. For Team and seat-based Enterprise, the organization creation date applies. The one-time reset has the stricter plan or seat cutoff above. Verified Ultra accounts only have a weekly limit.</p>
+<p>Included Claude Code usage qualifies. API billing, purchased credits and third-party cloud platforms are excluded. Check <a href="https://support.claude.com/en/articles/19096155">the official offer terms</a> for other exclusions.</p></details>
+<div class="jump"><a href="#adjust">Adjust a holiday reading</a><a href="#usage">See pre-offer measurements</a><a href="https://support.claude.com/en/articles/19096155">Official terms</a></div>
+</article>
 </section>
 <section id="usage">
 <h2>Subscription usage</h2>
 <p>Four coding prompts, each repeated five times. The percentages show how much of each plan’s allowance those 20 runs used.</p>
-<p class="notice">No matched Claude 5.6 meter readings were available. These tests predate the holiday offer. <a href="#adjust">Adjust a holiday reading</a></p>
+<p class="notice">No matched Claude 5.6 meter readings were available. These tests predate the <a href="#holiday">2× holiday offer</a>. <a href="#adjust">Adjust a holiday reading</a></p>
 <div class="panel">
 <div class="controls">
 <div class="pills" id="tiers" role="group" aria-label="Monthly plan"><button aria-pressed="true">$100 plans</button><button aria-pressed="false">$20 plans</button></div>
@@ -58,13 +102,9 @@
 <p><a href="https://www.reddit.com/r/ClaudeAI/comments/1yqhohe/">Dec 21 · Claude Max</a> — One $100 subscriber reported reaching 50% on the five-hour meter in an hour using Opus 5.6. Effort, initial reading, weekly change and promotion status were unclear. Excluded from estimates.</p>
 <p><a href="https://www.reddit.com/r/claude/comments/1yqgo3j/">Dec 21 · Opus Max effort</a> — Early impressions describe different debugging behavior. No paired meter readings were supplied.</p>
 <p><a href="https://www.reddit.com/r/codex/comments/1yj0nph/">Dec 12 · ChatGPT Plus</a> — A five-minute Medium test on the same dashboard prompt showed Sol at 2% and Astra at 4% of the five-hour meter. Weekly readings moved 1% each. The larger study above reverses that short-window ranking. One run cannot establish a lasting advantage.</p></details>
-<div class="offer" id="adjust">
-<h3>Claude’s holiday usage offer</h3>
-<p>Dec 21, 2026 at 11 am through Jan 3, 2027 at 4 pm. Eligible Claude accounts created before Dec 21 at 10 am PT get half-rate metering for new included usage. Existing usage stays on the meter. API calls and purchased credits are excluded.</p>
-<p>Qualifying plans active before the cutoff also get one reset under <strong>Settings → Usage</strong>. Use it by <strong>Dec 24 at 11:59 pm PT</strong>. It clears session and weekly use without moving regular reset times. <a href="https://support.claude.com/en/articles/19096155">Eligibility and exceptions ↗</a></p>
-</div>
-<div class="panel calculator">
-<h3>Estimate normal usage</h3>
+<div id="adjust" class="panel calculator">
+<h3>Claude holiday adjustment</h3>
+<p>Check <a href="#holiday">eligibility and dates</a> first. The benefit halves new included usage. A one-time reset clears the meter separately.</p>
 <p>Enter the percentage-point increase during one isolated batch. A move from 30% to 38% is 8 points. The initial values are illustrative.</p>
 <div class="inputs"><label>Five-hour change (points)<input id="session" type="number" min="0" max="100" value="8" step="any"></label>
 <label>Weekly change (points)<input id="week" type="number" min="0" max="100" value="1" step="any"></label>
@@ -98,11 +138,13 @@
 <details><summary>How to compare plans fairly</summary><p>Identify the tool you need, then compare its limits with the work you do. For occasional use, check model access and file limits. For coding, record the hours lost to limits, how many changes passed review and how often you had to fix them. The same dollar price buys different kinds of access.</p></details>
 </section>
 <section id="api"><h2>API prices</h2>
-<p>USD per million tokens. Enter your own token counts to compare the same input and output mix. Counts represent a sample workload.</p>
+<p>USD per million tokens. Enter counts for <strong>one API request</strong>. New and cached input are separate. For a batch, price each call individually.</p>
 <div class="inputs"><label>New input tokens<input type="number" min="0" value="10000" id="newTokens"></label><label>Cached input tokens<input type="number" min="0" value="0" id="cached"></label><label>Output tokens<input type="number" min="0" value="2000" id="output"></label></div>
-<p class="small" id="invalid" role="status"></p>
+<div class="pills" id="examples" aria-label="Sample requests"><button>Short request</button><button>300K input</button><button>300K with 90% cached</button></div>
+<p id="invalid" role="status"></p>
 <table class="api"><thead><tr><th>Model</th><th>Input</th><th>Cache hit</th><th>Output</th><th>Sample cost</th></tr></thead><tbody id="rates"></tbody></table>
 <p class="small">Standard service. Excludes cache writes, tools, extra regional fees and discounts. Check your own tokenizer and reasoning output. DeepSeek peak times are weekdays 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. <a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek pricing</a></p>
+<p><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">Sol 6.2</a> and <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra 6.3</a> charge twice the input and cached rates and 1.5× the output rate above 272,000 input tokens for the full API request. The Claude models shown keep <a href="https://platform.claude.com/docs/en/about-claude/pricing">standard rates</a> across their 1M windows. <a href="#context">How context works</a></p>
 <p>Sonnet 5.6 kept the previous token prices. Anthropic estimates about 10% more cost at default settings in Claude Code. On FrontierCode Medium the increase is about 61%. The workload matters.</p>
 </section>
 <section id="sources">

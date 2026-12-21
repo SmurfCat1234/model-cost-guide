@@ -88,6 +88,20 @@ details p:first-of-type{margin-top:1px}
 .toggle{margin:14px 0}
 .toggle input{width:19px;height:19px;margin:0;accent-color:var(--accent);flex:none}
 .api td:last-child{color:var(--accent);font-weight:600}
+.jump{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:15px;margin:17px 0}
+.guide{padding-top:23px;margin-top:26px;border-top:1px solid var(--line);scroll-margin-top:18px}
+.guide h2{font-size:21px}
+.guide li strong,.advice strong{color:var(--ink);font-weight:620}
+.guide ul{margin:10px 0 20px}
+.guide li::marker{color:var(--accent)}
+.guide code{color:var(--ink);overflow-wrap:anywhere}
+.goal{max-width:440px;margin:16px 0}
+.advice{padding:1px 18px;background:var(--panel);border-radius:9px}
+.windows th,.windows td{text-align:left}
+.windows th:first-child{width:27%}
+.windows th:nth-child(2){width:21%}
+#invalid{font-size:15px}
+#examples{margin:10px 0}
 footer{border-top:1px solid var(--line);padding:18px 0;margin-top:30px}
 @media(prefers-reduced-motion:no-preference){
   @keyframes reveal{from{opacity:.55;transform:translateY(3px)}}
@@ -133,5 +147,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;margin-top:30px}
   .api th{font-size:11px}
   #meter{font-size:13px}
   #theme{font-size:13px;padding-inline:8px}
+  .windows td{font-size:13px;overflow-wrap:anywhere}
+  .guide select{font-size:14px}
 }
 @media print{nav,button,footer,#copyResult{display:none}body{background:white;color:black}p,small,li{color:#333}tr{break-inside:avoid}}
