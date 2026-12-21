@@ -1,0 +1,112 @@
+benchmark,model,effort,score,unit,usd_per_attempt_or_task
+FrontierCode 2.0 Main,Opus 5.6,Low,56.2,percent,1.28
+FrontierCode 2.0 Main,Opus 5.6,Medium,56.0,percent,1.35
+FrontierCode 2.0 Main,Opus 5.6,High,55.7,percent,1.82
+FrontierCode 2.0 Main,Opus 5.6,Xhigh,57.6,percent,3.12
+FrontierCode 2.0 Main,Opus 5.6,Max,56.0,percent,12.68
+FrontierCode 2.0 Main,Sonnet 5.6,Low,42.1,percent,0.48
+FrontierCode 2.0 Main,Sonnet 5.6,Medium,46.6,percent,0.59
+FrontierCode 2.0 Main,Sonnet 5.6,High,49.5,percent,0.96
+FrontierCode 2.0 Main,Sonnet 5.6,Xhigh,52.1,percent,1.61
+FrontierCode 2.0 Main,Sonnet 5.6,Max,52.0,percent,3.79
+FrontierCode 2.0 Main,Opus 5.5,Low,14.8,percent,0.75
+FrontierCode 2.0 Main,Opus 5.5,Medium,31.4,percent,1.70
+FrontierCode 2.0 Main,Opus 5.5,High,36.3,percent,2.42
+FrontierCode 2.0 Main,Opus 5.5,Xhigh,44.7,percent,5.18
+FrontierCode 2.0 Main,Opus 5.5,Max,47.3,percent,12.87
+FrontierCode 2.0 Main,Sonnet 5.5,Low,9.7,percent,0.28
+FrontierCode 2.0 Main,Sonnet 5.5,Medium,15.0,percent,0.37
+FrontierCode 2.0 Main,Sonnet 5.5,High,22.9,percent,0.78
+FrontierCode 2.0 Main,Sonnet 5.5,Xhigh,36.5,percent,2.31
+FrontierCode 2.0 Main,Sonnet 5.5,Max,42.2,percent,14.51
+FrontierCode 2.0 Main,Fable 5.2,Low,35.3,percent,2.10
+FrontierCode 2.0 Main,Fable 5.2,Medium,38.8,percent,2.48
+FrontierCode 2.0 Main,Fable 5.2,High,46.2,percent,6.72
+FrontierCode 2.0 Main,Fable 5.2,Xhigh,50.2,percent,14.19
+FrontierCode 2.0 Main,Fable 5.2,Max,48.2,percent,44.70
+FrontierCode 2.0 Main,GPT-6.3 Astra,Low,18.3,percent,0.74
+FrontierCode 2.0 Main,GPT-6.3 Astra,Medium,35.3,percent,1.34
+FrontierCode 2.0 Main,GPT-6.3 Astra,High,39.3,percent,2.22
+FrontierCode 2.0 Main,GPT-6.3 Astra,Xhigh,43.9,percent,2.89
+FrontierCode 2.0 Main,GPT-6.3 Astra,Max,44.1,percent,4.56
+FrontierCode 2.0 Main,GPT-6.2 Sol,Low,33.1,percent,0.40
+FrontierCode 2.0 Main,GPT-6.2 Sol,Medium,38.3,percent,0.69
+FrontierCode 2.0 Main,GPT-6.2 Sol,High,39.7,percent,0.88
+FrontierCode 2.0 Main,GPT-6.2 Sol,Xhigh,39.8,percent,0.98
+FrontierCode 2.0 Main,GPT-6.2 Sol,Max,43.8,percent,1.29
+FrontierCode 2.0 Main,Gemini 4 Neon,Low,27.4,percent,0.96
+FrontierCode 2.0 Main,Gemini 4 Neon,Medium,38.2,percent,2.17
+FrontierCode 2.0 Main,Gemini 4 Neon,High,46.2,percent,4.38
+FrontierCode 2.0 Main,Gemini 4 Neon,Xhigh,44.8,percent,7.67
+FrontierCode 2.0 Main,Gemini Helium,Low,7.9,percent,0.27
+FrontierCode 2.0 Main,Gemini Helium,Medium,22.3,percent,0.63
+FrontierCode 2.0 Main,Gemini Helium,High,32.9,percent,1.11
+FrontierCode 2.0 Main,Gemini Helium,Xhigh,37.0,percent,1.24
+AA Intelligence Index v5.1,Opus 5.6,Low,59.0,index,1.69
+AA Intelligence Index v5.1,Opus 5.6,Medium,59.0,index,1.91
+AA Intelligence Index v5.1,Opus 5.6,High,61.0,index,2.54
+AA Intelligence Index v5.1,Opus 5.6,Xhigh,62.0,index,3.95
+AA Intelligence Index v5.1,Opus 5.6,Max,65.0,index,12.39
+AA Intelligence Index v5.1,Sonnet 5.6,Low,46.0,index,0.63
+AA Intelligence Index v5.1,Sonnet 5.6,Medium,49.0,index,0.85
+AA Intelligence Index v5.1,Sonnet 5.6,High,54.0,index,1.61
+AA Intelligence Index v5.1,Sonnet 5.6,Xhigh,57.0,index,3.11
+AA Intelligence Index v5.1,Sonnet 5.6,Max,59.0,index,8.16
+AA Intelligence Index v5.1,Opus 5.5,Low,32.0,index,1.16
+AA Intelligence Index v5.1,Opus 5.5,Medium,45.0,index,2.91
+AA Intelligence Index v5.1,Opus 5.5,High,48.0,index,4.17
+AA Intelligence Index v5.1,Opus 5.5,Xhigh,54.0,index,7.40
+AA Intelligence Index v5.1,Opus 5.5,Max,55.0,index,12.22
+AA Intelligence Index v5.1,Sonnet 5.5,Low,23.0,index,0.63
+AA Intelligence Index v5.1,Sonnet 5.5,Medium,28.0,index,0.94
+AA Intelligence Index v5.1,Sonnet 5.5,High,38.0,index,1.98
+AA Intelligence Index v5.1,Sonnet 5.5,Xhigh,46.0,index,4.96
+AA Intelligence Index v5.1,Sonnet 5.5,Max,52.0,index,12.25
+AA Intelligence Index v5.1,Fable 5.2,Low,51.0,index,3.74
+AA Intelligence Index v5.1,Fable 5.2,Medium,54.0,index,4.61
+AA Intelligence Index v5.1,Fable 5.2,High,58.0,index,11.00
+AA Intelligence Index v5.1,Fable 5.2,Xhigh,59.0,index,18.26
+AA Intelligence Index v5.1,Fable 5.2,Max,62.0,index,32.63
+AA Intelligence Index v5.1,GPT-6.3 Astra,Low,39.0,index,0.41
+AA Intelligence Index v5.1,GPT-6.3 Astra,Medium,54.0,index,1.20
+AA Intelligence Index v5.1,GPT-6.3 Astra,High,58.0,index,2.39
+AA Intelligence Index v5.1,GPT-6.3 Astra,Xhigh,59.0,index,3.37
+AA Intelligence Index v5.1,GPT-6.3 Astra,Max,61.0,index,8.06
+AA Intelligence Index v5.1,GPT-6.2 Sol,Low,36.0,index,0.22
+AA Intelligence Index v5.1,GPT-6.2 Sol,Medium,48.0,index,0.47
+AA Intelligence Index v5.1,GPT-6.2 Sol,High,51.0,index,0.65
+AA Intelligence Index v5.1,GPT-6.2 Sol,Xhigh,52.0,index,0.73
+AA Intelligence Index v5.1,GPT-6.2 Sol,Max,54.0,index,1.14
+AA Intelligence Index v5.1,Gemini 4 Neon,Low,39.0,index,1.02
+AA Intelligence Index v5.1,Gemini 4 Neon,Medium,51.0,index,2.18
+AA Intelligence Index v5.1,Gemini 4 Neon,High,57.0,index,4.39
+AA Intelligence Index v5.1,Gemini 4 Neon,Xhigh,59.0,index,7.52
+AA Intelligence Index v5.1,Gemini Helium,Low,25.0,index,0.21
+AA Intelligence Index v5.1,Gemini Helium,Medium,40.0,index,0.91
+AA Intelligence Index v5.1,Gemini Helium,High,50.0,index,2.28
+AA Intelligence Index v5.1,Gemini Helium,Xhigh,55.0,index,3.80
+Computational materials science,Opus 5.6,Low,45.9,points,0.15
+Computational materials science,Opus 5.6,Medium,46.0,points,0.16
+Computational materials science,Opus 5.6,High,47.8,points,0.20
+Computational materials science,Opus 5.6,Xhigh,49.8,points,0.30
+Computational materials science,Opus 5.6,Max,56.6,points,3.58
+Computational materials science,Sonnet 5.6,Low,35.6,points,0.09
+Computational materials science,Sonnet 5.6,Medium,37.2,points,0.11
+Computational materials science,Sonnet 5.6,High,39.0,points,0.17
+Computational materials science,Sonnet 5.6,Xhigh,41.7,points,0.26
+Computational materials science,Sonnet 5.6,Max,45.5,points,0.81
+Computational materials science,Opus 5.5,Low,31.3,points,0.19
+Computational materials science,Opus 5.5,Medium,33.3,points,0.25
+Computational materials science,Opus 5.5,High,35.3,points,0.30
+Computational materials science,Opus 5.5,Xhigh,37.9,points,0.63
+Computational materials science,Opus 5.5,Max,46.3,points,3.72
+Computational materials science,Sonnet 5.5,Low,28.3,points,0.07
+Computational materials science,Sonnet 5.5,Medium,29.2,points,0.07
+Computational materials science,Sonnet 5.5,High,30.0,points,0.11
+Computational materials science,Sonnet 5.5,Xhigh,33.0,points,0.23
+Computational materials science,Sonnet 5.5,Max,41.2,points,3.31
+Computational materials science,Fable 5.2,Low,36.2,points,0.34
+Computational materials science,Fable 5.2,Medium,37.3,points,0.43
+Computational materials science,Fable 5.2,High,42.1,points,0.77
+Computational materials science,Fable 5.2,Xhigh,49.0,points,2.25
+Computational materials science,Fable 5.2,Max,54.1,points,10.16
