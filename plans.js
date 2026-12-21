@@ -47,8 +47,8 @@ const budget=get('budget');
 const selections=providers.map(([name,url,description,plans],i)=>{
   const line=document.createElement('div');
   const site=document.createElement('a'), menu=document.createElement('select'), note=document.createElement('small');
-  site.className=family(name);
-  site.href=url;site.textContent=name;
+
+  site.href=url;site.textContent=name;mark(site,name);
   menu.id='provider'+i;
   menu.setAttribute('aria-label',name+' plan');
   menu.add(new Option('Choose a plan','0'));
@@ -87,7 +87,7 @@ function total(){
     note.textContent=plans[menu.selectedIndex-1]?.[2]||plans.map(t=>usd(t[1])).join(' / ')+' · '+description;
     const p=document.createElement('p');
     p.textContent=name+' — '+(available.join(', ')||'No tier fits with the other selections.');
-    list.append(p);
+    mark(p,name);list.append(p);
   }
   if(!valid||cap===null) list.textContent='Set a valid monthly budget to see which tiers fit alongside your other selections.';
 }
@@ -107,6 +107,7 @@ const goEstimates=[
 for(const data of goEstimates){
   const tr=get('oc').insertRow();
   for(const value of data) tr.insertCell().textContent=value.toLocaleString('en-US');
+  decorateCell(tr.cells[0],data[0]);
 }
 const rates=[
   ['Sonnet 5.5 / 5.6',2,.1,10],['GPT-6.2 Sol',2,.1,10],['Opus 5.5 / 5.6',4,.2,20],
@@ -139,6 +140,7 @@ function apiCost(){
     const prices=gpt&&long?[base[0]*2,base[1]*2,base[2]*1.5]:base;
     const row=get('rates').insertRow();
     row.insertCell().textContent=model;
+    decorateCell(row.cells[0],model);
     for(const price of prices) row.insertCell().textContent='$'+price;
     const fits=gpt?input<=922000&&output<=128000:
       input+output<=1000000 && output<=(model.startsWith('DeepSeek')?384000:128000);

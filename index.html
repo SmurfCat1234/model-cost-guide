@@ -3,23 +3,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare AI models and plans</title>
 <meta name="description" content="Compare model scores, API costs, monthly plans and measured usage limits. Includes Claude, Codex, Gemini, Grok and open models.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="data.js"></script><script defer src="frontier.js?v=2"></script>
-<script defer src="app.js?v=5"></script><script defer src="plans.js?v=4"></script>
-<link rel="stylesheet" href="glass.css?v=5">
-<link rel="preload" href="observatory.webp" as="image">
-<script defer src="menus.js?v=5"></script>
+<script defer src="brands.js?v=6"></script>
+<script defer src="app.js?v=6"></script><script defer src="plans.js?v=6"></script>
+<link rel="stylesheet" href="glass.css?v=6">
+<link rel="stylesheet" href="models.css?v=6">
+<script defer src="menus.js?v=6"></script>
 <script defer src="engagement.js?v=6"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
 <div class="mast">
-<header><div>
+<header><div class="intro"><div>
 <h1>Compare AI models and plans</h1>
 <small>Data snapshot · December 21, 2026 · USD</small>
 </div>
 <div class="tools"><a class="star" href="https://github.com/SmurfCat1234/model-cost-guide" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub to star this project"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.2L7 14.3l-5-4.9 6.9-1Z"/></svg>Star on GitHub <b id="stars" hidden></b></a>
-<button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></div></header>
+<button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></div></div>
+<div class="shortcuts"><strong>Compare effort levels</strong><div id="shortlist"></div></div>
+</header>
 <nav aria-label="Sections">
 <a href="#compare"><svg class="ico compare" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m6 10V4m6 15v-7m5 7H2"/></svg><strong>Models</strong><small>Scores & cost</small></a>
 <a href="#plans"><svg class="ico plans" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8V5l14-2v5M21 12h-6v4h6"/></svg><strong>Plans & budget</strong><small>Monthly prices</small></a>
@@ -46,7 +49,7 @@
 <div id="scatter" hidden>
 <p class="small" id="plotInfo">Higher scores are better. Lower costs are farther left. Select a point or use the menu to inspect overlapping points.</p>
 <label>Selected result<select id="point"></select></label>
-<div id="space" aria-describedby="plotInfo"></div><p class="small" id="axis"></p><div class="legend"><span class="claude">Claude</span><span class="gpt">GPT</span><span class="gemini">Gemini</span><span class="other">Other</span></div></div>
+<div id="space" aria-describedby="plotInfo"></div><p class="small" id="axis"></p><div class="legend" aria-label="Providers in this plot"></div></div>
 <table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score ↑</th><th id="costUnit">Cost per attempt ↓</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="foot"><a id="origin"></a><a id="export" download>Download CSV</a></div></div>
 <p class="small" id="warning"></p>
@@ -178,6 +181,7 @@
 </section>
 <section id="sources">
 <h2>Sources and limitations</h2>
+<p class="small"><a href="https://github.com/SmurfCat1234/model-cost-guide/tree/main/marks">Icon credits and licenses</a> · Brand marks identify products. This independent comparison has no vendor endorsement.</p>
 <p>Independent analysis of public data, reviewed Dec 21, 2026. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
 <ul>
 <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic launch charts</a> · Displayed values rounded to cents. <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=221">System card</a> · pp. 221–225 and 268–269.</li>

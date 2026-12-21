@@ -95,20 +95,30 @@ function metric(row, value, ratio, type) {
   bar.style.setProperty('--bar', ratio * 100 + '%');
   cell.append(bar);
 }
-function family(name){
-  if(/Opus|Sonnet|Haiku|Fable|Claude/.test(name)) return 'claude';
-  if(/GPT|Codex|ChatGPT/.test(name)) return 'gpt';
-  if(/Gemini|Google/.test(name)) return 'gemini';
-  return 'other';
-}
 function highlight(icon,label,name,value){
   const card=document.createElement('div');
   card.innerHTML=icon+'<div><small></small><strong></strong></div><b></b>';
   card.querySelector('small').textContent=label;
   card.querySelector('strong').textContent=name;
+  mark(card.querySelector('strong'),name);
   card.querySelector('b').textContent=value;
   return card;
 }
+// An absolute label near the right edge otherwise shrinks to the remaining pixels.
+function positionLabel(tooltip,dot){
+  const space=get('space');
+  const width=space.clientWidth, x=dot.offsetLeft, y=dot.offsetTop+dot.offsetHeight;
+  const left=Math.max(0,Math.min(x-tooltip.offsetWidth/2,width-tooltip.offsetWidth));
+  tooltip.style.left=left+'px';
+  tooltip.style.bottom='auto';
+  tooltip.style.top=(y>tooltip.offsetHeight+20?y-tooltip.offsetHeight-18:y+18)+'px';
+}
+new ResizeObserver(()=>{
+  const tag=get('space').querySelector('.pointName');
+  const dot=get('space').querySelector('[aria-pressed=true]');
+  if(tag && dot)positionLabel(tag,dot);
+}).observe(get('space'));
+
 let plot=params.get('chart')==='plot';
 function drawPlot(rows,format,price,coding){
   const show=plot && rows.length>0;
@@ -135,24 +145,33 @@ function drawPlot(rows,format,price,coding){
   tick(0,100,unit,'ylabel');
   const dots=rows.map((r,i)=>{
     const dot=document.createElement('button');
-    dot.className='dot '+family(r.model);
-    dot.title=caption(r);dot.setAttribute('aria-label',dot.title);
+    dot.className='dot';
+    mark(dot,r.model);
+    dot.setAttribute('aria-label',caption(r));
     dot.style.left=r.cost/xMax*100+'%';dot.style.bottom=r.score/70*100+'%';
     dot.onfocus=dot.onclick=()=>selectPoint(i);
     dot.onpointerenter=e=>{if(e.pointerType==='mouse')selectPoint(i)};
     space.append(dot);
     return dot;
   });
-  for(const key of document.querySelectorAll('.legend span')){
-    key.hidden=!rows.some(r=>family(r.model)===key.className);
+  const legend=document.querySelector('.legend');
+  legend.replaceChildren();
+  for(const brand of new Set(rows.map(r=>brandFor(r.model)).filter(Boolean))) {
+    const key=document.createElement('span');
+    key.textContent=brand[2];
+    mark(key,rows.find(r=>brandFor(r.model)===brand).model);
+    legend.append(key);
   }
   function selectPoint(i){
     pick.selectedIndex=i;
     pick.dispatchEvent(new Event('input',{bubbles:true}));
     const tag=space.querySelector('.pointName');
     if(tag)tag.remove();
-    const r=rows[i],right=r.cost/xMax>.5;
-    tick(r.cost/xMax*100,r.score/70*100,r.model+' · '+r.level,'pointName'+(right?' right':'')+(r.score>55?' below':''));
+    const r=rows[i];
+    tick(0,0,r.model+' · '+r.level,'pointName');
+    const tooltip=space.querySelector('.pointName');
+    mark(tooltip,r.model);
+    positionLabel(tooltip,dots[i]);
     dots.forEach((d,j)=>d.setAttribute('aria-pressed',j===i));
   }
   pick.onchange=()=>selectPoint(pick.selectedIndex);
@@ -214,12 +233,12 @@ function draw() {
   body.replaceChildren();
   rows.forEach((r,i)=>{
     const row=body.insertRow(), title=row.insertCell();
-    title.className=family(r.model);
     title.textContent=mode===2?r.level:(mode===1?(i?'B · ':'A · '):'')+r.model;
     if(mode===1 || mode>=3){
       const hint=document.createElement('small');
       hint.textContent=r.level;title.append(hint);
     }
+    decorateCell(title,r.model);
     metric(row,format(r.score),r.score/70,'score');
     metric(row,price(r.cost),r.cost/max,'cost');
   });
@@ -330,7 +349,7 @@ function plan(index){
   for(const [name,eff,...values] of index?monthly20:monthly100) {
     if(get('meterLevel').selectedIndex && get('meterLevel').value!==eff) continue;
     const row=target.insertRow(), model=row.insertCell(), hint=document.createElement('small');
-    model.textContent=name;hint.textContent=eff;model.append(hint);
+    model.textContent=name;hint.textContent=eff;model.append(hint);decorateCell(model,name);
     for(const value of values) row.insertCell().textContent=value;
   }
   get('planNote').textContent=(index?'Claude Pro, ChatGPT Plus and Google AI Pro ($19.99). A result above 100% spans multiple windows.':'Claude Max and ChatGPT Pro 100. No five-hour cap on Pro 100. Astra 6.3 was absent from this tier.')+' Only reported results appear. No matched Claude 5.6 readings.';
@@ -397,3 +416,21 @@ document.querySelectorAll('a[href^="#"]:not(#top):not(#up)').forEach(link=>{
 window.addEventListener('hashchange',route);
 window.addEventListener('load',()=>requestAnimationFrame(route));
 route();
+for(const model of ['Opus 5.6','Sonnet 5.6','GPT-6.2 Sol','Gemini 4 Neon']){
+  const shortcut=document.createElement('button');
+  shortcut.textContent=model;
+  mark(shortcut,model);
+  shortcut.title='FrontierCode 2.0 · '+model+' · All reported efforts';
+  shortcut.onclick=()=>{
+    get('test').selectedIndex=0;
+    get('mode').selectedIndex=2;
+    plot=false;
+    syncModels();
+    get('a').value=model;
+    get('a').dispatchEvent(new Event('change',{bubbles:true}));
+    if(location.hash!=='#compare')history.pushState(null,'','#compare');
+    route();
+    get('compare').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
+  get('shortlist').append(shortcut);
+}

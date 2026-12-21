@@ -13,7 +13,10 @@
   function refresh() {
     for (const [select, button] of buttons) {
       const text = select.selectedOptions[0]?.text || 'Select';
-      if (button.textContent !== text) button.textContent = text;
+      if (button.textContent !== text) {
+        button.textContent = text;
+        if (['a','b','point'].includes(select.id)) mark(button,text);
+      }
     }
   }
   function close() {
@@ -67,6 +70,7 @@
       item.id = 'choice-'+index;
       item.role = 'option';
       item.textContent = option.text;
+      if (['a','b','point'].includes(select.id)) mark(item,option.text);
       item.setAttribute('aria-selected', option.selected);
       item.onmousedown = e => e.preventDefault();
       item.onpointermove = e => {if(e.pointerType==='mouse' && active!==index)highlight(index)};

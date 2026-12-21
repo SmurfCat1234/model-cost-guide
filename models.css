@@ -1,0 +1,89 @@
+/* Family marks remain separate from the score and price scales. */
+.brandMark{display:inline-block;width:23px;height:23px;vertical-align:middle;margin:0 9px 2px 0;padding:3px;border-radius:7px;background:#f6f7fb;object-fit:contain;flex:none;color-scheme:light}
+.named{position:relative}
+table :is(td,td:first-child).named{padding-left:35px}
+table.chart td:first-child.named{padding-left:56px}
+td.named>.brandMark{position:absolute;left:3px;top:50%;transform:translateY(-50%);margin:0}
+.chart td.named>.brandMark{left:21px}
+.named small{margin-left:0}
+.summary .brandMark{width:20px;height:20px;padding:2px;margin-right:7px}
+#choices [role=option]:has(.brandMark){justify-content:flex-start}
+#choices [role=option] .brandMark{margin:0}
+#choices [aria-selected=true]:after{margin-left:auto}
+#point-picker{max-width:565px}
+#space{isolation:isolate}
+.dot{position:absolute;transform:translate(-50%,50%);width:23px;height:23px;min-height:0;padding:0;border:0;border-radius:50%;color:var(--ink);background:#f7f7fb;box-shadow:0 0 0 1px #13182e30,0 2px 6px #070e2244}
+.dot .brandMark{margin:0;width:100%;height:100%;padding:3px;border-radius:inherit;pointer-events:none}
+.dot:hover,.dot[aria-pressed=true],.dot:focus-visible{z-index:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+#space .pointName{
+  z-index:2;pointer-events:none;display:block;width:max-content;max-width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;
+  padding:7px 12px;color:var(--ink);background:var(--popup);font:600 14px/1.45 "Segoe UI",system-ui,sans-serif;
+  border:1px solid var(--outline);border-radius:12px;box-shadow:inset 0 1px var(--shine),0 4px 18px var(--shadow);backdrop-filter:blur(20px) saturate(150%)
+}
+.pointName .brandMark,.legend .brandMark{width:19px;height:19px;margin-right:6px;padding:2px;border-radius:5px}
+.legend{gap:10px 20px}
+.legend span{white-space:nowrap}
+
+/* The fine lines are decoration. Shortcuts open the real FrontierCode data. */
+header{display:grid;grid-template-columns:1.24fr 1fr;gap:18px;align-items:center;padding:25px 28px;position:relative}
+.mast{overflow:hidden;border-radius:24px;box-shadow:0 12px 25px var(--shadow)}
+.mast:after{content:"";position:absolute;z-index:-1;inset:0;background:url(contours.svg) center / 100% 100% no-repeat;pointer-events:none;opacity:.78}
+.intro{display:grid;gap:19px}
+h1{font-size:clamp(25px,3vw,36px);max-width:none}
+.shortcuts{min-width:0}
+.shortcuts strong{display:block;font-size:14px;color:#edefff;font-weight:550;margin:0 0 10px 3px}
+#shortlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#shortlist button{display:flex;flex-direction:column;justify-content:center;padding:11px 3px 10px;gap:8px;border-radius:14px;line-height:1.3;color:#fff;font-size:13px;font-weight:540;background:linear-gradient(152deg,#ffffff24,transparent 80%),#161e3875;backdrop-filter:blur(10px);border:1px solid #ffffff38;box-shadow:inset 0 1px #ffffff12,0 3px 9px #11152f22}
+#shortlist .brandMark{margin:0;width:32px;height:32px;padding:4px;border-radius:9px}
+#shortlist button:hover{background-color:#576189ab;border-color:#ffffff94}
+@media(prefers-reduced-motion:no-preference){
+  #shortlist button{transition:transform .17s,background-color .2s}
+  #shortlist button:hover{transform:translateY(-2px)}
+}
+@media(max-width:960px){
+  header{grid-template-columns:1fr 1.08fr;padding:20px 16px}
+  #shortlist{gap:5px}
+  #shortlist button{font-size:12px}
+  h1{max-width:320px}
+  header small{margin:4px 0 0}
+}
+@media(max-width:820px){
+  #shortlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #shortlist button{flex-direction:row;justify-content:start;padding:9px;gap:7px;border-radius:10px}
+  #shortlist .brandMark{width:22px;height:22px;padding:2px;border-radius:6px}
+  .mast:after{background-size:auto 100%;background-position:65% center}
+}
+@media(max-width:720px){
+  .named .brandMark,.summary .brandMark{width:17px;height:17px;padding:2px;border-radius:5px;margin-right:4px}
+  table td:first-child.named,table.api td:first-child.named{padding-left:22px;overflow-wrap:break-word}
+  table.chart td:first-child.named{padding-left:32px}
+  td.named>.brandMark{left:0}
+  .chart td.named>.brandMark{left:9px}
+  .dot{width:20px;height:20px}
+  .dot .brandMark{padding:2px}
+  #space .pointName{font-size:13px;padding:6px 9px}
+  .legend{gap:8px 12px}
+  #bundle .brandMark{width:17px;height:17px;border-radius:5px;margin-right:4px;padding:2px}
+  #point-picker .brandMark{margin-right:4px;width:18px;height:18px}
+}
+@media(max-width:640px){
+  .mast{border-radius:18px}
+  header{display:block;padding:16px 12px 12px}
+  .intro{gap:10px}
+  h1{max-width:none;font-size:clamp(19px,5.3vw,24px);letter-spacing:-.65px}
+  .shortcuts{margin-top:13px}
+  .shortcuts strong{margin:0 0 6px;font-size:12px}
+  #shortlist button{font-size:12px;min-height:36px;padding:6px 8px}
+  header small{font-size:12px}
+  .mast:after{background-position:58% center;opacity:.53}
+  #bundle a{font-size:13px}
+  .api td:first-child.named{max-width:29vw}
+  table.api td:first-child.named{padding-left:0}
+  .api td.named>.brandMark{position:static;transform:none}
+}
+@media(max-width:370px){
+  .chart th:first-child{width:39%}
+  .chart td:first-child.named{font-size:12px}
+  .summary strong{font-size:14px}
+  #point-picker{font-size:12px}
+}

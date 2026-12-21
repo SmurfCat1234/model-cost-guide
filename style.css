@@ -165,14 +165,6 @@ select,input:not([type=checkbox]){font-weight:500}
   .score,.cost{position:absolute;left:18px;right:99px;top:50%;margin:0;transform:translateY(-50%)}
   .chart th+th{text-align:left;padding-left:18px}
 }
-.claude{--family:var(--orange)}
-.gpt{--family:var(--score)}
-.gemini{--family:var(--violet)}
-.other{--family:var(--sub)}
-.legend span:before,.chart td:first-child:before,.bundle a:before{display:inline-block;content:"";height:10px;width:10px;margin:0 12px 1px 0;border-radius:50%;background:var(--family)}
-.gpt:before{border-radius:2px!important}
-.gemini:before{border-radius:2px!important;transform:rotate(45deg)}
-.chart td small{margin-left:22px}
 .foot{padding:2px 21px}
 .foot a,.jump a,.bundle a{text-decoration:none}
 .foot a:hover,.jump a:hover,.bundle a:hover{text-decoration:underline}
@@ -185,14 +177,7 @@ select,input:not([type=checkbox]){font-weight:500}
 .ylabel{transform:translateY(-10px)}
 #axis{text-align:center;margin:34px auto 12px}
 .legend{display:flex;gap:18px;justify-content:center;color:var(--sub);font-size:13px;flex-wrap:wrap;padding-bottom:12px}
-.legend span:before{margin-right:6px}
-#space .pointName{pointer-events:none;z-index:2;transform:translate(-10px,-15px);font-size:13px;padding:4px 9px;line-height:1.3;background:var(--ink);color:var(--bg);border-radius:6px;max-width:52%;white-space:normal;overflow-wrap:anywhere}
-#space .pointName.right{transform:translate(calc(-100% + 10px),-15px)}
-#space .pointName.below{translate:0 calc(100% + 30px)}
 .mobileEffort{display:none}
-.dot{position:absolute;transform:translate(-50%,50%);width:22px;height:22px;min-height:0;background:none;border:none;padding:0;border-radius:50%}
-.dot:before{content:"";width:12px;height:12px;border:1px solid var(--panel);background:var(--family);border-radius:50%}
-.dot:hover,.dot[aria-pressed=true],.dot:focus-visible{z-index:1;box-shadow:0 0 0 2px var(--family)}
 .guide h2,section>h2{display:flex;align-items:center;gap:10px}
 .guide h2:before,section>h2:before{content:"";width:5px;height:21px;background:var(--accent);border-radius:4px}
 #holiday h2:before,#usage h2:before{background:var(--cost)}
@@ -235,7 +220,6 @@ select,input:not([type=checkbox]){font-weight:500}
   .chart th,.chart td{padding:11px 7px}
   .chart :is(td,th):first-child{padding-left:12px}
   .chart :is(td,th):last-child{padding-right:12px}
-  .chart td:first-child:before,.bundle a:before{margin-right:6px;width:7px;height:7px}
   .chart td small{margin-left:13px}
   .toolbar{padding:11px 12px 7px}
   .toolbar h2{font-size:16px}
@@ -289,7 +273,6 @@ select,input:not([type=checkbox]){font-weight:500}
   .toolbar h2{font-size:14px}
   #display .ico{display:none}
   #presets button{font-size:13px}
-  .chart td:first-child:before{display:none}
   .chart td small{margin:0}
   .api{font-size:12px}
   .api th{font-size:11px}
