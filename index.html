@@ -3,17 +3,34 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare AI models and plans</title>
 <meta name="description" content="Compare model scores, API costs, monthly plans and measured usage limits. Includes Claude, Codex, Gemini, Grok and open models.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="data.js"></script><script defer src="frontier.js?v=2"></script>
-<script defer src="app.js?v=4"></script><script defer src="plans.js?v=4"></script>
+<script defer src="app.js?v=5"></script><script defer src="plans.js?v=4"></script>
+<link rel="stylesheet" href="glass.css?v=5">
+<link rel="preload" href="observatory.webp" as="image">
+<script defer src="menus.js?v=5"></script>
+<script defer src="engagement.js?v=5"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
-<header><div><h1><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36"><g transform="skewX(-13)"><rect x="8" y="18" width="7" height="15" rx="3" fill="#61b2ff"/><rect x="18" y="4" width="7" height="29" rx="3" fill="#9883ff"/><rect x="28" y="11" width="7" height="22" rx="3" fill="#f79866"/></g></svg>Compare AI models and plans</h1><small>Data snapshot · December 21, 2026 · USD</small></div>
-<button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></header>
-<nav aria-label="Sections"><a href="#compare"><svg class="ico compare" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m6 10V4m6 15v-7m5 7H2"/></svg>Models</a><a href="#plans"><svg class="ico plans" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8V5l14-2v5M21 12h-6v4h6"/></svg>Plans &amp; budget</a><a href="#usage"><svg class="ico usage" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M4 18h16"/></svg>Usage</a><a href="#api"><svg class="ico api" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>API prices</a><a href="#sources"><svg class="ico sources" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Sources</a></nav>
+<div class="mast">
+<header><div>
+<h1>Compare AI models and plans</h1>
+<small>Data snapshot · December 21, 2026 · USD</small>
+</div>
+<div class="tools"><a class="star" href="https://github.com/SmurfCat1234/model-cost-guide" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub to star this project"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.2L7 14.3l-5-4.9 6.9-1Z"/></svg>Star on GitHub <b id="stars" hidden></b></a>
+<button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></div></header>
+<nav aria-label="Sections">
+<a href="#compare"><svg class="ico compare" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m6 10V4m6 15v-7m5 7H2"/></svg><strong>Models</strong><small>Scores & cost</small></a>
+<a href="#plans"><svg class="ico plans" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8V5l14-2v5M21 12h-6v4h6"/></svg><strong>Plans & budget</strong><small>Monthly prices</small></a>
+<a href="#usage"><svg class="ico usage" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M4 18h16"/></svg><strong>Usage</strong><small>5-hour & weekly</small></a>
+<a href="#api"><svg class="ico api" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg><strong>API prices</strong><small>Token calculator</small></a>
+<a href="#holiday"><svg class="ico holiday" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18V7H3zM5 12v9h14v-9M12 7v14M12 7C1 7 7-4 12 7c5-11 11 0 0 0Z"/></svg><strong>Holiday 2×</strong><small>Claude limits</small></a>
+<a href="#sources"><svg class="ico sources" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><strong>Sources</strong><small>Data & methods</small></a>
+</nav></div>
 <noscript>Enable JavaScript for the comparison controls, or read the <a href="https://github.com/SmurfCat1234/model-cost-guide#readme">text summary</a>.</noscript>
 <section id="compare">
+<div class="chapter"><h2>Model comparison</h2><a href="#findings">Key findings ↓</a></div>
 <div class="filters"><div class="inputs"><label>Benchmark<select id="test">
 <option>FrontierCode · 9 models</option><option>General intelligence · AA v5.1</option><option>Materials science · Claude</option><option>FrontierCode · 40 models</option></select></label>
 <label>Compare by<select id="mode"><option>Same effort</option><option>Two configurations</option><option>One model, all efforts</option><option>Best score per model</option><option>Best under a cost limit</option></select></label></div>
@@ -75,8 +92,14 @@
 <div class="advice" aria-live="polite"><p><strong>Start with </strong><span id="start"></span></p><p><strong>Reconsider when </strong><span id="rethink"></span></p></div>
 <p>For a fair comparison, count retries, review time and failed attempts. Divide the total cost or quota used by the number of results you accepted. Keep each provider’s meter separate.</p>
 </article>
-<article id="holiday" class="guide">
+</section>
+<section id="holiday">
 <h2>Claude’s 2× holiday allowance</h2>
+<div class="timeline" aria-label="Offer dates in Pacific time">
+<div><strong>Dec 21</strong><span>Half-rate usage begins</span><small>11 am PT · 2026</small></div>
+<div><strong>Dec 24</strong><span>Use the extra reset by</span><small>11:59 pm PT · 2026</small></div>
+<div><strong>Jan 3</strong><span>Standard rates resume</span><small>4 pm PT · 2027</small></div>
+</div>
 <p class="small" id="offerStatus"></p>
 <p>From <strong>Dec 21, 2026 at 11 am</strong> through <strong>Jan 3, 2027 at 4 pm</strong> Pacific time, eligible Claude usage counts half as much against five-hour and weekly limits. Existing usage stays on the meter. The benefit changes the allowance, not model speed.</p>
 <ul>
@@ -88,7 +111,6 @@
 <p>Eligible Pro, Max and Ultra accounts created before Dec 21 at 10 am PT can get the 2× benefit even if they subscribe later during the offer. For Team and seat-based Enterprise, the organization creation date applies. The one-time reset has the stricter plan or seat cutoff above. Verified Ultra accounts only have a weekly limit.</p>
 <p>Included Claude Code usage qualifies. API billing, purchased credits and third-party cloud platforms are excluded. Check <a href="https://support.claude.com/en/articles/19096155">the official offer terms</a> for other exclusions.</p></details>
 <div class="jump"><a href="#adjust">Adjust a holiday reading</a><a href="#usage">See pre-offer measurements</a><a href="https://support.claude.com/en/articles/19096155">Official terms</a></div>
-</article>
 </section>
 <section id="usage">
 <h2>Subscription usage</h2>
@@ -166,5 +188,7 @@
 <li>Anthropic · <a href="https://claude.com/pricing">Plans</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">API pricing</a> · <a href="https://code.claude.com/docs/en/model-config">Claude Code settings</a> · <a href="https://support.claude.com/en/articles/11145838">Shared limits</a> · <a href="https://support.claude.com/en/articles/19096155">Holiday terms</a>.</li>
 <li>OpenAI · <a href="https://learn.chatgpt.com/docs/pricing">Codex pricing</a> · <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">Plus</a> · <a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">Pro tiers</a> · <a href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt">Shared limits</a>.</li>
 </ul></section>
+<a id="up" href="#main" hidden>↑ Sections</a>
+<p class="small" id="analyticsNotice" hidden>We use <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count page loads and referring sites. The site sends no calculator values or search parameters.</p>
 <footer><a href="https://github.com/SmurfCat1234/model-cost-guide">View on GitHub ↗</a><a href="#main" id="top">Back to top ↑</a></footer>
 </main></body></html>

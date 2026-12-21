@@ -148,6 +148,7 @@ function drawPlot(rows,format,price,coding){
   }
   function selectPoint(i){
     pick.selectedIndex=i;
+    pick.dispatchEvent(new Event('input',{bubbles:true}));
     const tag=space.querySelector('.pointName');
     if(tag)tag.remove();
     const r=rows[i],right=r.cost/xMax>.5;
@@ -372,16 +373,25 @@ function route(){
     else link.removeAttribute('aria-current');
   }
   showPeriod();
-  if(['adjust','findings','context','strategy','holiday'].includes(hash)) get(hash).scrollIntoView();
+  document.title=target.id==='compare'?'Compare AI models and plans':target.querySelector('h2').innerText+' · Compare AI models and plans';
+  if(['adjust','findings','context','strategy'].includes(hash)) get(hash).scrollIntoView();
   else window.scrollTo(0,0);
 }
-get('top').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
-document.querySelectorAll('a[href^="#"]:not(#top)').forEach(link=>{
+function showSections(){get('up').hidden=scrollY<340}
+window.addEventListener('scroll',showSections,{passive:true});
+showSections();
+get('up').onclick=get('top').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+document.querySelectorAll('a[href^="#"]:not(#top):not(#up)').forEach(link=>{
   link.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     e.preventDefault();
     if(location.hash!==link.hash) history.pushState(null,'',link.hash);
     route();
+    const destination=get(link.hash.slice(1));
+    if(destination && destination.matches('section,article,#adjust')){
+      destination.tabIndex=-1;
+      destination.focus({preventScroll:true});
+    }
   };
 });
 window.addEventListener('hashchange',route);
