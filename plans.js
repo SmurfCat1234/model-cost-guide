@@ -47,6 +47,7 @@ const budget=get('budget');
 const selections=providers.map(([name,url,description,plans],i)=>{
   const line=document.createElement('div');
   const site=document.createElement('a'), menu=document.createElement('select'), note=document.createElement('small');
+  site.className=family(name);
   site.href=url;site.textContent=name;
   menu.id='provider'+i;
   menu.setAttribute('aria-label',name+' plan');

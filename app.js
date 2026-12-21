@@ -95,6 +95,71 @@ function metric(row, value, ratio, type) {
   bar.style.setProperty('--bar', ratio * 100 + '%');
   cell.append(bar);
 }
+function family(name){
+  if(/Opus|Sonnet|Haiku|Fable|Claude/.test(name)) return 'claude';
+  if(/GPT|Codex|ChatGPT/.test(name)) return 'gpt';
+  if(/Gemini|Google/.test(name)) return 'gemini';
+  return 'other';
+}
+function highlight(icon,label,name,value){
+  const card=document.createElement('div');
+  card.innerHTML=icon+'<div><small></small><strong></strong></div><b></b>';
+  card.querySelector('small').textContent=label;
+  card.querySelector('strong').textContent=name;
+  card.querySelector('b').textContent=value;
+  return card;
+}
+let plot=params.get('chart')==='plot';
+function drawPlot(rows,format,price,coding){
+  const show=plot && rows.length>0;
+  get('scatter').hidden=!show;
+  document.querySelector('.chart').hidden=show;
+  get('plot').setAttribute('aria-pressed',plot);
+  get('bars').setAttribute('aria-pressed',!plot);
+  if(!show) return;
+  const space=get('space'), pick=get('point');
+  space.replaceChildren();
+  const caption=r=>r.model+' · '+r.level+' · '+format(r.score)+' · '+price(r.cost);
+  pick.replaceChildren(...rows.map((r,i)=>new Option(caption(r),i)));
+  const cap=Math.max(...rows.map(r=>r.cost));
+  const xMax=Math.ceil(cap*10)/10;
+  const unit=get('test').selectedIndex===1?'Index':'Score'+(coding?' (%)':'');
+  get('axis').textContent=(coding?'Cost per attempt':'Cost per task')+' (USD, linear scale)';
+  function tick(x,y,text,cls){
+    const el=document.createElement('span');
+    el.className=cls;el.textContent=text;
+    el.style.left=x+'%';el.style.bottom=y+'%';space.append(el);
+  }
+  for(let i=0;i<=4;i++)tick(i*25,0,'$'+Number((xMax*i/4).toFixed(2)),'xtick');
+  for(let i=0;i<=7;i++)tick(0,i*100/7,i*10,'ytick');
+  tick(0,100,unit,'ylabel');
+  const dots=rows.map((r,i)=>{
+    const dot=document.createElement('button');
+    dot.className='dot '+family(r.model);
+    dot.title=caption(r);dot.setAttribute('aria-label',dot.title);
+    dot.style.left=r.cost/xMax*100+'%';dot.style.bottom=r.score/70*100+'%';
+    dot.onfocus=dot.onclick=()=>selectPoint(i);
+    dot.onpointerenter=e=>{if(e.pointerType==='mouse')selectPoint(i)};
+    space.append(dot);
+    return dot;
+  });
+  for(const key of document.querySelectorAll('.legend span')){
+    key.hidden=!rows.some(r=>family(r.model)===key.className);
+  }
+  function selectPoint(i){
+    pick.selectedIndex=i;
+    const tag=space.querySelector('.pointName');
+    if(tag)tag.remove();
+    const r=rows[i],right=r.cost/xMax>.5;
+    tick(r.cost/xMax*100,r.score/70*100,r.model+' · '+r.level,'pointName'+(right?' right':'')+(r.score>55?' below':''));
+    dots.forEach((d,j)=>d.setAttribute('aria-pressed',j===i));
+  }
+  pick.onchange=()=>selectPoint(pick.selectedIndex);
+  selectPoint(0);
+}
+for(const id of ['bars','plot'])get(id).onclick=()=>{
+  plot=id==='plot';draw();
+};
 function draw() {
   const k = get('test').selectedIndex, mode = get('mode').selectedIndex;
   const all=datasets[k], limit=get('limit').valueAsNumber;
@@ -117,6 +182,9 @@ function draw() {
   }
   const max = Math.max(...rows.map(r => r.cost));
   const gap = (a,b) => Math.abs(a.score-b.score).toFixed(expanded?2:k===1?0:1)+(coding?' percentage points':' points');
+  const summary=get('finding');
+  summary.replaceChildren();
+  get('resultTitle').textContent=['FrontierCode 2.0','Intelligence Index','Materials science','FrontierCode 2.0'][k];
   let insight;
   if(!rows.length){
     insight=Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
@@ -129,10 +197,15 @@ function draw() {
     const best=[...rows].sort(order)[0];
     const cheap=[...rows].sort((a,b)=>a.cost-b.cost)[0];
     const title=r=>mode===2?r.level:mode===0?r.model:r.model+' '+r.level;
-    insight=title(best)+' scored highest ('+format(best.score)+'). '+title(cheap)+' cost the least ('+price(cheap.cost)+').';
-    if(mode===4) insight=title(best)+' scored highest within this limit ('+format(best.score)+' at '+price(best.cost)+').';
+    const winners=rows.filter(r=>r.score===best.score);
+    const cheapest=rows.filter(r=>r.cost===cheap.cost);
+    const label=list=>list.length>1?list.length+' tied':title(list[0]);
+    summary.append(
+      highlight('<svg class="ico cup" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 6m11-6h4q0 7-5 6m-5 4v5m-4 1h8"/></svg>',k===1?'Highest index':'Highest score',label(winners),format(best.score)),
+      highlight('<svg class="ico coin" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/></svg>','Lowest cost',label(cheapest),price(cheap.cost)));
   }
-  get('finding').textContent=insight;
+  if(insight)summary.textContent=insight;
+  drawPlot(rows,format,price,coding);
   get('dimension').textContent=['Model','Configuration','Effort','Model & effort','Model & effort'][mode];
   get('unit').textContent=k===1?'Index ↑':'Score ↑';
   get('costUnit').textContent=coding?'Cost / attempt ↓':'Cost / task ↓';
@@ -140,6 +213,7 @@ function draw() {
   body.replaceChildren();
   rows.forEach((r,i)=>{
     const row=body.insertRow(), title=row.insertCell();
+    title.className=family(r.model);
     title.textContent=mode===2?r.level:(mode===1?(i?'B · ':'A · '):'')+r.model;
     if(mode===1 || mode>=3){
       const hint=document.createElement('small');
@@ -177,6 +251,7 @@ get('share').onclick=async()=>{
   if(mode===4) url.searchParams.set('limit',get('limit').value);
   if(mode===0) url.searchParams.set('effort',effort);
   for(const key of mode===1?['a','ea','b','eb']:mode===2?['a']:[]) url.searchParams.set(key,get(key).value);
+  if(plot)url.searchParams.set('chart','plot');
   url.hash='compare';
   const result=get('copyResult');
   try {
@@ -281,7 +356,7 @@ calculate();
 
 function theme(light) {
   document.documentElement.dataset.theme=light?'light':'dark';
-  get('theme').textContent=light?'Dark mode':'Light mode';
+  get('themeName').textContent=light?'Dark mode':'Light mode';
 }
 try {theme(localStorage.getItem('compare-theme')==='light')} catch {theme(false)}
 get('theme').onclick=()=>{

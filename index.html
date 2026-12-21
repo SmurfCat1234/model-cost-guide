@@ -3,28 +3,35 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare AI models and plans</title>
 <meta name="description" content="Compare model scores, API costs, monthly plans and measured usage limits. Includes Claude, Codex, Gemini, Grok and open models.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="data.js"></script><script defer src="frontier.js?v=2"></script>
-<script defer src="app.js?v=3"></script><script defer src="plans.js?v=3"></script>
+<script defer src="app.js?v=4"></script><script defer src="plans.js?v=4"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
-<header><div><h1>Compare AI models and plans</h1><small>Data checked December 21, 2026 · USD</small></div>
-<button id="theme" type="button">Light mode</button></header>
-<nav aria-label="Sections"><a href="#compare">Models</a><a href="#plans">Plans &amp; budget</a><a href="#usage">Usage</a><a href="#api">API prices</a><a href="#sources">Sources</a></nav>
+<header><div><h1><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36"><g transform="skewX(-13)"><rect x="8" y="18" width="7" height="15" rx="3" fill="#61b2ff"/><rect x="18" y="4" width="7" height="29" rx="3" fill="#9883ff"/><rect x="28" y="11" width="7" height="22" rx="3" fill="#f79866"/></g></svg>Compare AI models and plans</h1><small>Data snapshot · December 21, 2026 · USD</small></div>
+<button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></header>
+<nav aria-label="Sections"><a href="#compare"><svg class="ico compare" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m6 10V4m6 15v-7m5 7H2"/></svg>Models</a><a href="#plans"><svg class="ico plans" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8V5l14-2v5M21 12h-6v4h6"/></svg>Plans &amp; budget</a><a href="#usage"><svg class="ico usage" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M4 18h16"/></svg>Usage</a><a href="#api"><svg class="ico api" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>API prices</a><a href="#sources"><svg class="ico sources" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Sources</a></nav>
 <noscript>Enable JavaScript for the comparison controls, or read the <a href="https://github.com/SmurfCat1234/model-cost-guide#readme">text summary</a>.</noscript>
 <section id="compare">
-<div class="inputs"><label>Benchmark<select id="test">
+<div class="filters"><div class="inputs"><label>Benchmark<select id="test">
 <option>FrontierCode · 9 models</option><option>General intelligence · AA v5.1</option><option>Materials science · Claude</option><option>FrontierCode · 40 models</option></select></label>
 <label>Compare by<select id="mode"><option>Same effort</option><option>Two configurations</option><option>One model, all efforts</option><option>Best score per model</option><option>Best under a cost limit</option></select></label></div>
 <div class="controls"><label id="limitBox" hidden>Max USD per task<input id="limit" type="number" min="0" step="0.001" value="1"></label>
-<div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
-<button id="share">Copy comparison link</button></div><div id="copyResult" role="status"></div>
+<span class="mobileEffort">Reasoning effort</span><div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
+<button id="share"><svg class="ico share" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2m-3-4a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/></svg>Copy link</button></div><div id="copyResult" role="status"></div>
 <div id="pair" hidden><div class="inputs" id="first"><label>Model A<select id="a"></select></label><label id="eaLabel">Effort A<select id="ea"></select></label></div>
 <div class="inputs" id="second"><label>Model B<select id="b"></select></label><label>Effort B<select id="eb"></select></label></div></div>
+</div>
 <div class="summary" aria-live="polite" id="finding"></div>
+<div class="results">
+<div class="toolbar"><h2 id="resultTitle">Results</h2><div class="pills" id="display" role="group" aria-label="Chart type"><button id="bars" aria-pressed="true"><svg class="ico bars" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13M3 12h18M3 19h9"/></svg>Bars</button><button id="plot" aria-pressed="false"><svg class="ico plot" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 11h1v1H7zM12 15h1v1h-1zM12 6h1v1h-1zM18 9h1v1h-1z"/></svg>Plot</button></div></div>
+<div id="scatter" hidden>
+<p class="small" id="plotInfo">Higher scores are better. Lower costs are farther left. Select a point or use the menu to inspect overlapping points.</p>
+<label>Selected result<select id="point"></select></label>
+<div id="space" aria-describedby="plotInfo"></div><p class="small" id="axis"></p><div class="legend"><span class="claude">Claude</span><span class="gpt">GPT</span><span class="gemini">Gemini</span><span class="other">Other</span></div></div>
 <table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score ↑</th><th id="costUnit">Cost per attempt ↓</th></tr></thead><tbody id="rows"></tbody></table>
-<div class="foot"><a id="origin"></a><a id="export" download>Download CSV</a></div>
+<div class="foot"><a id="origin"></a><a id="export" download>Download CSV</a></div></div>
 <p class="small" id="warning"></p>
 <p>These prices estimate API spend per task. For subscription limits, see <a href="#usage">measured usage</a>.</p>
 <div class="jump" aria-label="In this guide"><a href="#findings">Key findings</a><a href="#context">Context &amp; caching</a><a href="#strategy">How to choose</a><a href="#holiday">Claude holiday offer</a></div>
@@ -32,7 +39,7 @@
 <h2>Key findings</h2>
 <p class="small" id="evidenceLabel"></p>
 <ul id="evidence"></ul>
-<details><summary>How to read the charts</summary><p>On the original chart, up means higher scores and left means lower costs. Equal distances along the log scale represent equal ratios. Here the bars start at zero. Scores use a fixed 0–70 scale. The cost scale adjusts to the largest visible cost. A rollout is one full attempt, including tool use and revisions.</p>
+<details><summary>How to read the charts</summary><p>On the original chart, up means higher scores and left means lower costs. Equal distances along the log scale represent equal ratios. Here the bars and the plot use linear scales that start at zero. Scores use a fixed 0–70 scale. The cost scale adjusts to the largest visible cost. A rollout is one full attempt, including tool use and revisions.</p>
 <p>The 9-model chart uses Anthropic’s launch prices. The 40-model chart uses Cognition’s own cost calculations and includes different coding tools. For example, Fable 5.2 Xhigh costs $14.19 in the former and $17.73 in the latter. These views overlap. Never add their sample sizes.</p></details>
 <details><summary>What the selected benchmark measures</summary><p id="explain"></p></details>
 <details><summary>What else changed with Claude 5.6?</summary>
