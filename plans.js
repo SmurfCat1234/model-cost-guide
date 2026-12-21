@@ -1,0 +1,130 @@
+'use strict';
+// Prices are integer cents. Each allowance is specific to the provider.
+const providers = [
+  ['Claude','https://claude.com/pricing','Claude Code · Max and Ultra include separate API credits.',[
+    ['Free',0,'Limited access to Claude.'],
+    ['Pro',2000,'Five-hour and weekly limits shared with Claude Code.'],
+    ['Max',10000,'5× Pro every five hours and each week.'],
+    ['Ultra',20000,'10× Pro weekly. Verified accounts have no five-hour limit.']]],
+  ['ChatGPT','https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers','Codex · Plus has two limits. Pro has a weekly allowance.',[
+    ['Free',0,'Limited access. Check Codex eligibility in your account.'],
+    ['Plus',2000,'Five-hour and weekly allowances.'],
+    ['Pro 100',10000,'Weekly allowance. No five-hour cap.'],
+    ['Pro 200',20000,'Higher weekly allowance. Ultrafast for Sol 6.2.'],
+    ['Pro 500',50000,'Highest Pro allowance. Broader Ultrafast access.']]],
+  ['Google AI','https://gemini.google/us/subscriptions/?hl=en','Gemini and Antigravity · US prices.',[
+    ['Free',0,'Limited Antigravity requests.'],
+    ['Plus',499,'More Gemini usage. Antigravity stays limited.'],
+    ['Pro',1999,'Expanded Antigravity limits.'],
+    ['Ultra 5x',9999,'Higher Antigravity limits. 5× Pro in Gemini.'],
+    ['Ultra 20x',19999,'Highest Antigravity limits. 20× Pro in Gemini.']]],
+  ['Grok Build','https://grok.com/help/account-and-billing/pricing','New X subscriptions. Legacy Cursor plans can differ.',[
+    ['Free',0,'Limited features.'],
+    ['Plus',800,'Base weekly pool. Medium effort, Fast off.'],
+    ['Premium',3000,'4× Plus. Third-party models use prepaid credit.'],
+    ['Super',10000,'15× Plus. Third-party models use prepaid credit.'],
+    ['Ultra',20000,'50× Plus. Third-party models use prepaid credit.']]],
+  ['GitHub Copilot','https://github.com/features/copilot/plans','Monthly AI credits. Flex allocations can change.',[
+    ['Free',0,'Limited chat and agent usage.'],
+    ['Pro',1000,'$10 base plus $5 flex in AI credits.'],
+    ['Pro+',3900,'$39 base plus $31 flex in AI credits.'],
+    ['Max',10000,'$100 base plus $100 flex in AI credits.']]],
+  ['OpenCode','https://opencode.ai/go','Shared limits for Qwen, DeepSeek, GLM, Kimi and other models.',[
+    ['Go',1000,'Shared five-hour, weekly and monthly limits. See estimates below.'],
+    ['Go Plus',4000,'Higher limits depending on the selected model.']]],
+  ['Z.ai GLM','https://zcode.z.ai/en','GLM Coding Plan · List prices. Check the discounted quote at checkout.',[
+    ['Lite',1800,'10,000 weekly credits. ZCode also displays $12.60/mo.'],
+    ['Pro',8000,'6× Lite usage. ZCode also displays $56/mo.'],
+    ['Max',16800,'14× Lite usage. ZCode also displays $117.60/mo.']]],
+  ['Alibaba Cloud','https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview','Token Plan Personal · Singapore region only. Interactive agent tools.',[
+    ['Lite',600,'20,000 credits per month. Singapore region.'],
+    ['Essential',1000,'45,000 credits per month. Singapore region.'],
+    ['Standard',1800,'80,000 credits per month. Singapore region.'],
+    ['Pro',4300,'200,000 credits per month. Singapore region.']]]
+];
+const usd=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100?2:0}).format(cents/100);
+const budget=get('budget');
+const selections=providers.map(([name,url,description,plans],i)=>{
+  const line=document.createElement('div');
+  const site=document.createElement('a'), menu=document.createElement('select'), note=document.createElement('small');
+  site.href=url;site.textContent=name;
+  menu.id='provider'+i;
+  menu.setAttribute('aria-label',name+' plan');
+  menu.add(new Option('Choose a plan','0'));
+  for(const [tier,cents] of plans) menu.add(new Option(tier,String(cents)));
+  menu.onchange=total;
+  line.append(site,menu,note);
+  get('bundle').append(line);
+  return {name,menu,note,description,plans};
+});
+for(const n of [20,100,200,500]){
+  const b=document.createElement('button');
+  b.textContent='$'+n;b.value=n;
+  b.onclick=()=>{budget.value=n;total()};
+  get('presets').append(b);
+}
+function total(){
+  const valid=budget.validity.valid;
+  const cap=budget.value===''?null:Math.round(budget.valueAsNumber*100);
+  const sum=selections.reduce((money,{menu})=>money+Number(menu.value),0);
+  const spare=cap-sum;
+  let result=usd(sum)+' / month · '+usd(sum*12)+' for 12 months';
+  if(!valid) result+=' · Enter a nonnegative budget to the nearest cent.';
+  else if(cap!==null) result+=' · '+usd(Math.abs(spare))+(spare>=0?' left per month':' over budget per month');
+  get('bill').textContent=result;
+  get('bill').classList.toggle('over',!valid||cap!==null && spare<0);
+  for(const b of get('presets').children) b.setAttribute('aria-pressed',cap===Number(b.value)*100);
+  const list=get('afford');list.replaceChildren();
+  for(const {name,menu,note,plans,description} of selections){
+    const available=[];
+    plans.forEach(([tier,price],i)=>{
+      const fits=!valid||cap===null||price+sum-Number(menu.value)<=cap;
+      const text=tier+' · '+usd(price);
+      menu.options[i+1].textContent=text+(fits?'':' · over');
+      if(fits) available.push(text);
+    });
+    note.textContent=plans[menu.selectedIndex-1]?.[2]||plans.map(t=>usd(t[1])).join(' / ')+' · '+description;
+    const p=document.createElement('p');
+    p.textContent=name+' — '+(available.join(', ')||'No tier fits with the other selections.');
+    list.append(p);
+  }
+  if(!valid||cap===null) list.textContent='Set a valid monthly budget to see which tiers fit alongside your other selections.';
+}
+budget.oninput=total;
+get('clear').onclick=()=>{for(const {menu} of selections) menu.selectedIndex=0;budget.value='';total()};
+total();
+const goEstimates=[
+  ['Kimi K3',98,392],['Gemini 4 Argon',142,566],['Qwen3.8 Max',162,647],['Grok 4.7',169,676],
+  ['GLM-5.4',198,792],['Step 5',426,1700],['Qwen4 Max',463,1850],['Kimi K3.1 Pro',588,1180],
+  ['MiniMax M4',790,3160],['DeepSeek V4 Pro',1040,4180],['GPT-5.6 Luna',2050,8200],['GLM-5.3',2640,5280],
+  ['Hy4',2710,10800],['MiniMax-M3',3210,9620],['MiMo-V2.6-Pro',3260,13000],['Claude Haiku 5.5',3850,15400],
+  ['MiniMax M3.1 Flash',3880,15500],['GPT-6 Luna',4230,16900],['Qwen3.7 Plus',4310,12900],['Qwen3.8 Flash',5400,16200],
+  ['GLM-5.3-Flash',6320,18900],['LongCat-2.5',11400,45700],['MiMo-V2.6-Flash',30100,60200],
+  ['Muse Ember 1.1',41200,165000],['DeepSeek V4.1 Flash 1214',43300,86700],['Muse Spark 1.2 Contributor',45300,90600],
+  ['Muse Spark 1.3 Contributor',45300,90600],['Hy4 flash',60700,121000]
+];
+for(const data of goEstimates){
+  const tr=get('oc').insertRow();
+  for(const value of data) tr.insertCell().textContent=value.toLocaleString('en-US');
+}
+const rates=[
+  ['Sonnet 5.5 / 5.6',2,.1,10],['GPT-6.2 Sol',2,.1,10],['Opus 5.5 / 5.6',4,.2,20],
+  ['GPT-6.3 Astra',8,.4,40],['Fable 5.2',8,.2,40],
+  ['DeepSeek V4.1 Flash 1214 · off-peak',.15,.003,.6],['DeepSeek V4.1 Flash 1214 · peak',.3,.006,1.2],
+  ['DeepSeek V4 Pro 0813 · off-peak',.66,.022,1.98],['DeepSeek V4 Pro 0813 · peak',1.32,.044,3.96]
+];
+const counts=['newTokens','cached','output'].map(get);
+function apiCost(){
+  const valid=counts.every(el=>el.value!==''&&el.validity.valid&&Number.isSafeInteger(el.valueAsNumber));
+  get('invalid').textContent=valid?'':'Use nonnegative whole token counts in all three fields.';
+  get('rates').replaceChildren();
+  for(const [model,...prices] of rates){
+    const row=get('rates').insertRow();
+    row.insertCell().textContent=model;
+    for(const price of prices) row.insertCell().textContent='$'+price;
+    const cost=prices.reduce((sum,v,i)=>sum+counts[i].valueAsNumber*v,0)/1e6;
+    row.insertCell().textContent=valid?(cost>0&&cost<.0001?'<$0.0001':'$'+cost.toFixed(4)):'—';
+  }
+}
+for(const el of counts) el.oninput=apiCost;
+apiCost();

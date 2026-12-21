@@ -1,15 +1,18 @@
 'use strict';
 const get = id => document.getElementById(id);
 const levels = ['Low', 'Medium', 'High', 'Xhigh', 'Max'];
-const tests = ['code', 'general', 'materials'];
-const views = ['effort', 'pair', 'model', 'peak'];
+const tests = ['code', 'general', 'materials','frontier'];
+const views = ['effort', 'pair', 'model', 'peak','limit'];
 const params = new URLSearchParams(location.search);
-const money = n => '$' + n.toFixed(2);
 const notes = [
   'Cognition uses 132 tasks derived from real pull requests. The score averages five attempts per task. Blocking failures earn zero. Weighted checks include correctness, scope and test coverage. A score of 56% does not predict 56 successful fixes in 100 requests. Cost covers one autonomous attempt, including the work of reading, editing and testing. Anthropic repriced Claude runs using reported token counts.',
   'Artificial Analysis combines nine evaluations across four equally weighted areas — coding, knowledge work, science and general knowledge. The score is an index. Anthropic estimated both 5.6 costs from AA token counts, so live AA prices may differ. For example, the AA release listing spans $1.42–$11.37 for Opus 5.6 on Dec 21, versus $1.69–$12.39 in the launch chart.',
   'Anthropic tested only Claude models without tools and averaged five trials. Four sections receive equal weight even though they contain different numbers of problems. Costs assume perfect caching. These results cannot rank GPT or Gemini, or predict day-to-day coding quality.'
 ];
+notes.push(notes[0].split('Anthropic repriced')[0]+' Cognition uses public API rates and discounts. Tests use different coding tools. The CSV includes pass rates and output token counts. Only reported effort settings appear in the table.');
+const datasets=series.map(group=>Object.entries(group).flatMap(([model,points])=>
+  points.map(([score,cost],i)=>({model,level:levels[i],score,cost}))));
+datasets.push(frontier.map(([model,level,score,cost])=>({model,level,score,cost})));
 const byEffort = get('levels');
 let effort = levels.includes(params.get('effort')) ? params.get('effort') : 'Medium';
 get('test').selectedIndex = Math.max(0, tests.indexOf(params.get('test')));
@@ -19,15 +22,16 @@ function options(id, items, requested, fallback) {
   el.replaceChildren(...items.map(item => new Option(item, item)));
   el.value = items.includes(requested) ? requested : fallback;
 }
+if(params.has('limit')) get('limit').value=params.get('limit');
 function syncModels(initial = false) {
-  const points = series[get('test').selectedIndex];
-  const models = Object.keys(points);
+  const data=datasets[get('test').selectedIndex];
+  const models=[...new Set(data.map(row=>row.model))].sort();
   for (const id of ['a','b']) {
     const pick = key => initial ? params.get(key) : get(key).value;
-    const second = points['GPT-6.2 Sol'] ? 'GPT-6.2 Sol' : 'Fable 5.2';
+    const second = models.includes('GPT-6.2 Sol') ? 'GPT-6.2 Sol' : 'Fable 5.2';
     options(id, models, pick(id), id === 'a' ? 'Opus 5.6' : second);
-    const range = levels.slice(0, points[get(id).value].length);
-    options('e'+id, range, pick('e'+id), 'Medium');
+    const range = data.filter(r=>r.model===get(id).value).map(r=>r.level);
+    options('e'+id, range, pick('e'+id),range.includes('Medium')?'Medium':range[0]);
   }
   draw();
 }
@@ -41,69 +45,69 @@ function metric(row, value, ratio, type) {
 }
 function draw() {
   const k = get('test').selectedIndex, mode = get('mode').selectedIndex;
-  const group = series[k], rows = [];
+  const all=datasets[k], limit=get('limit').valueAsNumber;
+  const expanded=k===3, coding=k===0||expanded;
+  const price=n=>'$'+n.toFixed(expanded?3:2);
+  const format=n=>n.toFixed(expanded?2:k===1?0:1)+(coding?'%':'');
+  const order=(x,y)=>y.score-x.score || x.cost-y.cost;
   byEffort.hidden = mode !== 0;
+  get('limitBox').hidden=mode!==4;
   get('pair').hidden = mode !== 1 && mode !== 2;
   get('second').hidden = get('eaLabel').hidden = mode !== 1;
   for (const b of byEffort.children) b.setAttribute('aria-pressed', b.textContent === effort);
-  const add = (model, i) => {
-    const point = group[model][i];
-    if (point) rows.push({model, level:levels[i], score:point[0], cost:point[1]});
-  };
-  if (mode === 1) {
-    for (const id of ['a','b']) add(get(id).value, get('e'+id).selectedIndex);
-  } else if (mode === 2) {
-    levels.forEach((_, i) => add(get('a').value, i));
-  } else {
-    for (const [model, points] of Object.entries(group)) {
-      const best = Math.max(...points.map(p => p[0]));
-      add(model, mode === 0 ? levels.indexOf(effort) : points.findIndex(p => p[0] === best));
-    }
-    rows.sort((x,y) => y.score - x.score || x.cost - y.cost);
+  let rows;
+  if(mode===0) rows=all.filter(r=>r.level===effort).sort(order);
+  if(mode===1) rows=['a','b'].map(id=>all.find(r=>r.model===get(id).value && r.level===get('e'+id).value));
+  if(mode===2) rows=all.filter(r=>r.model===get('a').value);
+  if(mode>=3) {
+    const eligible=all.filter(r=>mode===3||r.cost<=limit).sort(order);
+    rows=eligible.filter((r,i)=>eligible.findIndex(v=>v.model===r.model)===i);
   }
-  const top = rows.reduce((x,y) => x.score >= y.score ? x : y);
   const max = Math.max(...rows.map(r => r.cost));
-  const format = n => n.toFixed(k === 1 ? 0 : 1) + (k === 0 ? '%' : '');
-  const gap = (a,b) => Math.abs(a.score-b.score).toFixed(k===1?0:1) + (k===0?' percentage points':' points');
-  const label = row => row.model+' '+row.level;
-  let insight = '';
-  if (mode === 1) {
-    const [a,b] = rows;
-    const direction = a.score === b.score ? 'ties B' : 'scores '+gap(a,b)+(a.score>b.score?' above':' below')+' B';
-    insight = 'A '+direction+' and costs '+(a.cost/b.cost).toFixed(2)+'× as much per task.';
-  } else if (mode === 2) {
-    const last = rows.at(-1), medium = rows[1];
-    insight = last.level+' costs '+(last.cost/medium.cost).toFixed(2)+'× as much as Medium. Highest observed score at '+top.level+'.';
+  const gap = (a,b) => Math.abs(a.score-b.score).toFixed(expanded?2:k===1?0:1)+(coding?' percentage points':' points');
+  let insight;
+  if(!rows.length){
+    insight=Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
+  } else if(mode===1){
+    const [a,b]=rows;
+    const direction=a.score===b.score?'has the same score as B':'scores '+gap(a,b)+(a.score>b.score?' above':' below')+' B';
+    const delta=(a.cost/b.cost-1)*100;
+    insight='A '+direction+' and costs '+(delta===0?'the same.':Math.abs(delta).toFixed(1)+'% '+(delta>0?'more.':'less.'));
   } else {
-    const prev = rows.find(r => r.model==='Opus 5.5');
-    const current = rows.find(r => r.model==='Opus 5.6');
-    const change = (current.cost / prev.cost - 1) * 100;
-    insight = label(top)+' leads at '+format(top.score)+'. Opus 5.6 gains '+gap(current,prev)+' over 5.5 and costs '+Math.abs(change).toFixed(1)+'% '+(change>0?'more':'less')+'.';
+    const best=[...rows].sort(order)[0];
+    const cheap=[...rows].sort((a,b)=>a.cost-b.cost)[0];
+    const title=r=>mode===2?r.level:mode===0?r.model:r.model+' '+r.level;
+    insight=title(best)+' scored highest ('+format(best.score)+'). '+title(cheap)+' cost the least ('+price(cheap.cost)+').';
+    if(mode===4) insight=title(best)+' scored highest within this limit ('+format(best.score)+' at '+price(best.cost)+').';
   }
-  get('finding').textContent = insight;
-  get('dimension').textContent = ['Model','Configuration','Effort','Highest score'][mode];
-  get('unit').textContent = k===1?'Index ↑':'Score ↑';
-  get('costUnit').textContent = k===0?'USD / attempt ↓':'USD / task ↓';
-  const body = get('rows');
+  get('finding').textContent=insight;
+  get('dimension').textContent=['Model','Configuration','Effort','Model & effort','Model & effort'][mode];
+  get('unit').textContent=k===1?'Index ↑':'Score ↑';
+  get('costUnit').textContent=coding?'Cost / attempt ↓':'Cost / task ↓';
+  const body=get('rows');
   body.replaceChildren();
-  rows.forEach((r,i) => {
-    const tr=body.insertRow(), title=tr.insertCell();
-    title.textContent = mode===2 ? r.level : (mode===1 ? (i?'B · ':'A · ') : '') + r.model;
-    if (mode===1 || mode===3) {
-      const desc=document.createElement('small');
-      desc.textContent=r.level;
-      title.append(desc);
+  rows.forEach((r,i)=>{
+    const row=body.insertRow(), title=row.insertCell();
+    title.textContent=mode===2?r.level:(mode===1?(i?'B · ':'A · '):'')+r.model;
+    if(mode===1 || mode>=3){
+      const hint=document.createElement('small');
+      hint.textContent=r.level;title.append(hint);
     }
-    metric(tr,format(r.score),r.score/70,'score');
-    metric(tr,money(r.cost),r.cost/max,'cost');
+    metric(row,format(r.score),r.score/70,'score');
+    metric(row,price(r.cost),r.cost/max,'cost');
   });
-  const warn = ['USD estimates use API prices. Subscription meters are measured separately.'];
-  if (mode===0 && effort==='Max' && k<2) warn.push('Gemini Max was not listed.');
-  if (k===0 && rows.some(r=>r.level==='Max' && r.model==='Opus 5.6')) warn.push('Opus 5.6 Max includes 629 of 660 attempts. The other 31 were ungraded.');
-  get('warning').textContent = warn.join(' ');
-  get('explain').textContent = notes[k];
+  const warn=[];
+  if(mode===0) warn.push(rows.length+' of '+new Set(all.map(r=>r.model)).size+' models report this effort.');
+  if(mode===4) warn.push('One result per model. Cost limit applies to the average test run, not a monthly plan.');
+  if(coding && rows.some(r=>r.level==='Max' && r.model==='Opus 5.6')) warn.push('Opus 5.6 Max includes 629 of 660 attempts. The other 31 were ungraded.');
+  get('warning').textContent=warn.join(' ');
+  get('explain').textContent=notes[k];
+  get('origin').href=expanded?'https://cognition.com/frontiercode':'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6';
+  get('origin').textContent=expanded?'Source · Cognition':'Source · Anthropic';
+  get('export').href=expanded?'frontier.csv':'benchmarks.csv';
   get('copyResult').replaceChildren();
 }
+get('limit').oninput=draw;
 for (const name of levels) {
   const button=document.createElement('button');
   button.textContent=name;
@@ -117,6 +121,7 @@ get('share').onclick=async()=>{
   const url=new URL(location.href);
   const mode=get('mode').selectedIndex;
   url.search=new URLSearchParams({test:tests[get('test').selectedIndex], view:views[mode]});
+  if(mode===4) url.searchParams.set('limit',get('limit').value);
   if(mode===0) url.searchParams.set('effort',effort);
   for(const key of mode===1?['a','ea','b','eb']:mode===2?['a']:[]) url.searchParams.set(key,get(key).value);
   url.hash='compare';
@@ -131,39 +136,77 @@ get('share').onclick=async()=>{
   }
 };
 const monthly100 = [
-  ['Opus 5.5','Low','10%','1%','23m 43s'],
-  ['Opus 5.5','Medium','16%','1%','40m 35s'],
-  ['Opus 5.5','High','31%','2%','66m 26s'],
-  ['Sonnet 5.5','Medium','14%','1%','39m 00s'],
-  ['Sonnet 5.5','High','19%','1%','52m 41s'],
-  ['Fable 5.2','Medium','71%','5%','64m 39s'],
-  ['GPT-6.2 Sol','Low','No cap','<1%','34m 32s'],
-  ['GPT-6.2 Sol','Medium','No cap','<1%','68m 53s'],
-  ['GPT-6.2 Sol','High','No cap','1%','109m 41s']
+  ["Fable 5.2", "Medium", "71%", "5%", "64m 39s"],
+  ["Opus 5.5", "Low", "10%", "1%", "23m 43s"],
+  ["Opus 5.5", "Medium", "16%", "1%", "40m 35s"],
+  ["Opus 5.5", "High", "31%", "2%", "66m 26s"],
+  ["Sonnet 5.5", "Medium", "14%", "1%", "39m 00s"],
+  ["Sonnet 5.5", "High", "19%", "1%", "52m 41s"],
+  ["Haiku 5.5", "Medium", "2%", "<1%", "50m 38s"],
+  ["Haiku 5.5", "High", "3%", "<1%", "78m 52s"],
+  ["GPT-6.2 Sol", "Low", "No cap", "<1%", "34m 32s"],
+  ["GPT-6.2 Sol", "Medium", "No cap", "<1%", "68m 53s"],
+  ["GPT-6.2 Sol", "High", "No cap", "1%", "109m 41s"],
+  ["GPT-6.2 Astra", "Medium", "No cap", "2%", "46m 36s"],
+  ["GPT-6.2 Astra", "High", "No cap", "3%", "113m 07s"],
+  ["GPT-6.1 Terra", "Medium", "No cap", "<1%", "15m 34s"],
+  ["GPT-6.1 Terra", "High", "No cap", "<1%", "20m 39s"],
+  ["GPT-6.1 Terra", "Xhigh", "No cap", "<1%", "36m 00s"],
+  ["GPT-6.1 Terra", "Max", "No cap", "1%", "172m 16s"],
+  ["GPT-6 Luna", "Medium", "No cap", "<1%", "18m 02s"],
+  ["GPT-6 Luna", "High", "No cap", "<1%", "35m 34s"],
+  ["GPT-6 Luna", "Xhigh", "No cap", "<1%", "85m 18s"],
+  ["GPT-6 Luna", "Max", "No cap", "1%", "100m 40s"]
 ];
 const monthly20 = [
-  ['Opus 5.5','Low','46%','4%','29m 47s'],
-  ['Opus 5.5','Medium','68%','6%','47m 14s'],
-  ['Opus 5.5','High','99%','9%','70m 31s'],
-  ['Sonnet 5.5','Medium','33%','3%','22m 06s'],
-  ['Sonnet 5.5','High','53%','4%','38m 40s'],
-  ['GPT-6.2 Sol','Low','31%','5%','36m 00s'],
-  ['GPT-6.2 Sol','Medium','48%','8%','67m 55s'],
-  ['GPT-6.2 Sol','High','64%','10%','111m 15s'],
-  ['GPT-6.3 Astra','Low','32%','4%','33m 55s'],
-  ['GPT-6.3 Astra','Medium','42%','6%','38m 23s'],
-  ['GPT-6.3 Astra','High','85%','12%','92m 48s']
+  ["Opus 5.5", "Low", "46%", "4%", "29m 47s"],
+  ["Opus 5.5", "Medium", "68%", "6%", "47m 14s"],
+  ["Opus 5.5", "High", "99%", "9%", "70m 31s"],
+  ["Sonnet 5.5", "Medium", "33%", "3%", "22m 06s"],
+  ["Sonnet 5.5", "High", "53%", "4%", "38m 40s"],
+  ["Haiku 5.5", "Medium", "10%", "<1%", "58m 04s"],
+  ["Haiku 5.5", "High", "13%", "1%", "83m 12s"],
+  ["GPT-6.2 Sol", "Low", "31%", "5%", "36m 00s"],
+  ["GPT-6.2 Sol", "Medium", "48%", "8%", "67m 55s"],
+  ["GPT-6.2 Sol", "High", "64%", "10%", "111m 15s"],
+  ["GPT-6.3 Astra", "Low", "32%", "4%", "33m 55s"],
+  ["GPT-6.3 Astra", "Medium", "42%", "6%", "38m 23s"],
+  ["GPT-6.3 Astra", "High", "85%", "12%", "92m 48s"],
+  ["GPT-6.2 Astra", "Medium", "120%", "20%", "53m 45s"],
+  ["GPT-6.2 Astra", "High", "225%", "35%", "83m 25s"],
+  ["GPT-6.1 Terra", "Medium", "16%", "2%", "29m 07s"],
+  ["GPT-6.1 Terra", "High", "18%", "2%", "31m 15s"],
+  ["GPT-6.1 Terra", "Xhigh", "27%", "5%", "58m 47s"],
+  ["GPT-6.1 Terra", "Max", "95%", "14%", "208m 39s"],
+  ["GPT-6 Luna", "Medium", "2%", "<1%", "36m 32s"],
+  ["GPT-6 Luna", "High", "3%", "1%", "62m 08s"],
+  ["GPT-6 Luna", "Xhigh", "7%", "2%", "153m 12s"],
+  ["GPT-6 Luna", "Max", "9%", "2%", "184m 09s"],
+  ["Gemini 4 Helium", "Medium", "10%", "3%", "21m 05s"],
+  ["Gemini 4 Helium", "High", "20%", "7%", "44m 50s"],
+  ["Gemini 4 Helium", "Xhigh", "37%", "9%", "62m 15s"],
+  ["Gemini 4 Neon", "Medium", "40%", "11%", "79m 03s"],
+  ["Gemini 4 Neon", "High", "72%", "18%", "148m 34s"],
+  ["Gemini 4 Neon", "Xhigh", "118%", "28%", "240m 44s"],
+  ["Gemini 4 Hydrogen", "Medium", "16%", "5%", "35m 07s"],
+  ["Gemini 4 Hydrogen", "High", "29%", "8%", "73m 05s"],
+  ["Gemini 4 Hydrogen", "Xhigh", "59%", "15%", "127m 42s"],
+  ["Gemini 4 Carbon", "Medium", "256%", "66%", "242m 47s"]
 ];
+let meterTier=0;
 function plan(index){
+  meterTier=index;
   [...get('tiers').children].forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
   const target=get('measures');target.replaceChildren();
   for(const [name,eff,...values] of index?monthly20:monthly100) {
+    if(get('meterLevel').selectedIndex && get('meterLevel').value!==eff) continue;
     const row=target.insertRow(), model=row.insertCell(), hint=document.createElement('small');
     model.textContent=name;hint.textContent=eff;model.append(hint);
     for(const value of values) row.insertCell().textContent=value;
   }
-  get('planNote').textContent=(index?'Claude Pro and ChatGPT Plus.':'Claude Max and ChatGPT Pro 100. No five-hour cap on Pro 100. Astra 6.3 was absent from this tier.')+' No matched Opus or Sonnet 5.6 readings. Xhigh and Max effort are unreported for these models.';
+  get('planNote').textContent=(index?'Claude Pro, ChatGPT Plus and Google AI Pro ($19.99). A result above 100% spans multiple windows.':'Claude Max and ChatGPT Pro 100. No five-hour cap on Pro 100. Astra 6.3 was absent from this tier.')+' Only reported results appear. No matched Claude 5.6 readings.';
 }
+get('meterLevel').onchange=()=>plan(meterTier);
 [...get('tiers').children].forEach((b,i)=>b.onclick=()=>plan(i));
 plan(0);
 function calculate(){
@@ -182,9 +225,36 @@ function calculate(){
 }
 for (const id of ['session','week','minutes','double']) get(id).oninput=calculate;
 calculate();
-function billing(){
-  const total=Number(get('claude').value)+Number(get('gpt').value);
-  get('bill').textContent='$'+total+' / month · $'+(total*12).toLocaleString('en-US')+' / year · $'+((200-total)*12).toLocaleString('en-US')+' saved per year vs. two $100 plans';
+
+function theme(light) {
+  document.documentElement.dataset.theme=light?'light':'dark';
+  get('theme').textContent=light?'Dark mode':'Light mode';
 }
-get('claude').onchange=get('gpt').onchange=billing;
-billing();
+try {theme(localStorage.getItem('compare-theme')==='light')} catch {theme(false)}
+get('theme').onclick=()=>{
+  theme(document.documentElement.dataset.theme!=='light');
+  try {localStorage.setItem('compare-theme',document.documentElement.dataset.theme)} catch {}
+};
+function route(){
+  const hash=location.hash.slice(1);
+  const target=get(hash)?.closest('section')||get('compare');
+  for(const panel of document.querySelectorAll('section')) panel.hidden=panel!==target;
+  for(const link of document.querySelectorAll('nav a')) {
+    if(link.hash==='#'+target.id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if(hash==='adjust') get('adjust').scrollIntoView();
+  else window.scrollTo(0,0);
+}
+get('top').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+document.querySelectorAll('a[href^="#"]:not(#top)').forEach(link=>{
+  link.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(location.hash!==link.hash) history.pushState(null,'',link.hash);
+    route();
+  };
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('load',()=>requestAnimationFrame(route));
+route();
