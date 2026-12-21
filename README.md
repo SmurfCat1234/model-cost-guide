@@ -40,9 +40,17 @@ The current DeepSeek API rate card lists Flash 1214. The leaderboard evaluated F
 - [AI Coding Daily](https://aicodingdaily.com/subscription-usage) reports meter changes for 20 prompts. Runs took place on different dates. The table is a historical snapshot. No subscription experiments were conducted by this site.
 - [Holiday rules](https://support.claude.com/en/articles/19096155) and [Codex pricing](https://learn.chatgpt.com/docs/pricing) explain limits. See the [source list](https://smurfcat1234.github.io/model-cost-guide/#sources) for more.
 
-Open `index.html` in a browser. No build, API key, analytics scripts or external libraries are required. Shared comparison URLs include only benchmark settings. The theme preference is saved locally. Calculator entries stay in the browser.
+Open `index.html` in a browser. No build, API key or external libraries are required. Shared comparison URLs include only benchmark settings. The theme preference is saved locally. Calculator entries stay in the browser.
 
 For a new measurement, please report the plan, date, effort, speed, task, pass criteria, retries, duration, both meter deltas and promotion status. Remove private code, personal information, credentials and account identifiers before sharing.
+
+## Stars and optional analytics
+
+The public site displays the repository’s star count from GitHub. Selecting **Star on GitHub** opens the project. A signed-in reader can choose Star there. A failed count request leaves the link available. No public write token is used.
+
+Website analytics are disabled when `goatCode` is empty in [engagement.js](engagement.js). To enable them, create a private [GoatCounter](https://www.goatcounter.com/signup) dashboard. In `engagement.js` set `goatCode` to just the public subdomain, for example `example` for `example.goatcounter.com`. Never put credentials in this repository. Publish and verify a production page load in that dashboard.
+
+When enabled, the site sends one [page view](https://www.goatcounter.com/help/pixel) per document load, skipping local previews, automated browser tests, Do Not Track and Global Privacy Control. Internal section switches do not add views. The request uses a fixed page path and title and, when available, the external referring origin. It omits incoming query parameters, calculator values and referrer paths. Referrer data only describes some visits. It cannot identify every link to the site or name individual visitors. See [GoatCounter privacy](https://www.goatcounter.com/help/privacy) for processing of network metadata.
 
 ## Data updates
 
