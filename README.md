@@ -43,3 +43,14 @@ The current DeepSeek API rate card lists Flash 1214. The leaderboard evaluated F
 Open `index.html` in a browser. No build, API key, analytics scripts or external libraries are required. Shared comparison URLs include only benchmark settings. The theme preference is saved locally. Calculator entries stay in the browser.
 
 For a new measurement, please report the plan, date, effort, speed, task, pass criteria, retries, duration, both meter deltas and promotion status. Remove private code, personal information, credentials and account identifiers before sharing.
+
+## Data updates
+
+Use **Bars** to compare values or [**Plot**](https://smurfcat1234.github.io/model-cost-guide/?chart=plot#compare) to explore score versus cost. The plot uses linear axes. The selection menu reaches overlapping points. Shared links preserve the view and filters.
+
+The date on each dataset refers to its snapshot. A scheduled check can leave the site unchanged. This site does not stream live prices.
+
+- Check vendor documentation for current policies and prices. Keep historical benchmarks at their original rates. Attribute each new dataset to a dated, public source.
+- Check AI Coding Daily and community reports for controlled usage tests. A Reddit post is a lead. Require independent verification before adding community data to a comparison.
+- Keep the December 19 usage snapshot separate. Add a distinct cohort for a new test protocol. Match the task, plan, effort, version, speed and repeat count. Record duration, both allowance changes, test date and promotion status. Separate rounded readings and missing limits. Exclude resets, holiday boosts and unknown conditions from standard usage comparisons.
+- Before publishing, run `node check-data.cjs` and `git diff --check`. The script checks the two CSV exports against chart inputs, validates the chart range and checks meter formats and duplicates. It cannot verify original sources. Review changes against the linked sources, exercise affected views in a browser and check the deployed files.
