@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code vs. Codex • The $100 question</title>
+<meta name="description" content="Compare Claude Opus and Sonnet 5.6, GPT-6.2 Sol and GPT-6.3 Astra. Explore 111 score and cost pairs, measured plan usage and a holiday adjustment calculator.">
+<meta property="og:title" content="Claude Code vs. Codex — What does $100 buy?">
+<meta property="og:description" content="Compare effort levels, check real subscription readings and calculate normal usage during the 2× holiday offer.">
+<meta property="og:type" content="article">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to the report</a>
+<header><nav><a class="brand" href="#main"><img src="mark.svg" alt="" width="31" height="31">Model Ledger</a>
+<div><a href="#compare">Compare</a><a href="#usage">Usage</a><a href="#plans">Plans</a><a href="#sources">Sources</a></div></nav></header>
+<main id="main">
+<div class="intro"><div class="eyebrow"><i></i> Field guide &nbsp; / &nbsp; 21 Dec 2026</div>
+<h1>Claude Code vs. Codex</h1>
+<p class="deck">What does $100 a month buy? Compare the quality of a code change, the cost of one attempt and the limits on your subscription.</p>
+</div>
+<aside class="lead">
+<div><b>For complex changes</b><p>Start with <strong>Opus 5.6 Medium</strong>. It tied Max on FrontierCode at about one ninth of the cost per attempt.</p></div>
+<div><b>For everyday edits</b><p>Try <strong>Sonnet 5.6 Medium</strong>. It beat Sol Medium on coding at a lower cost. Sol cost less on general tasks.</p></div>
+<div><b>For a $100 subscription</b><p><strong>5.6 usage is still unverified.</strong> A temporary 2× offer can hide normal usage. <a href="#adjust">Adjust your reading ↓</a></p></div>
+</aside>
+<noscript>Enable JavaScript for the comparison controls, or read the <a href="https://github.com/SmurfCat1234/model-cost-guide#readme">text summary</a>.</noscript>
+<section id="compare">
+<div class="heading"><div><div class="eyebrow">01 &nbsp; / &nbsp; Benchmark explorer</div><h2>Score and cost per task</h2></div>
+<button id="share" type="button">Copy comparison link ↗</button></div>
+<div id="copyResult" role="status"></div>
+<div class="panel">
+<div class="inputs"><label>Benchmark<select id="test"><option>FrontierCode 2.0 · Coding</option><option>Intelligence Index v5.1 · General</option><option>Computational materials science</option></select></label>
+<label>Compare by<select id="mode"><option>Same effort</option><option>Two configurations</option><option>One model, all efforts</option><option>Best score per model</option></select></label></div>
+<div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
+<div id="pair" hidden><div class="inputs" id="first"><label>Model A<select id="a"></select></label><label id="eaLabel">Effort A<select id="ea"></select></label></div>
+<div class="inputs" id="second"><label>Model B<select id="b"></select></label><label>Effort B<select id="eb"></select></label></div></div>
+<div class="summary" aria-live="polite" id="finding"></div>
+<table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score ↑</th><th id="costUnit">USD per attempt ↓</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small" id="warning"></p>
+<div class="foot"><span>Source · <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic launch charts</a></span><a href="benchmarks.csv" download>Download 111 points ↓</a></div>
+</div>
+<p>On the original plot, <strong>up means a better score and left means lower cost</strong>. Each dot is an effort setting. The horizontal axis is logarithmic, so $1 to $2 takes the same space as $10 to $20. Here, both bar scales start at zero. The cost scale adjusts to the selected rows.</p>
+<details open><summary>What the selected benchmark measures</summary><p id="explain"></p></details>
+<details><summary>Where does more reasoning pay off?</summary>
+<p>On FrontierCode, Opus 5.6 goes from 56.0% at Medium to 57.6% at Xhigh for 2.3× the cost. Max falls back to 56.0%. The full spread is small enough to be noise. Test Xhigh when a specific failure remains after Medium.</p>
+<p>Sonnet 5.6 climbs from 42.1% at Low to 49.5% at High. Before paying $1.61 for Xhigh, compare Opus Medium at $1.35 and 56.0%. On the general index, Opus High matches Astra Max at 61 points for about one third of the estimated cost.</p>
+<p>Effort names are vendor settings. Matching names do not guarantee equal token budgets or runtime.</p></details>
+<details><summary>What else changed with Claude 5.6?</summary>
+<p>Anthropic reports Opus 5.6 at 91.4% on tool-assisted BenchCAD, up from 65.3% for 5.5. Try it for visual debugging and prototypes. Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1 versus 68.8% for Sonnet 5.5. Results vary by task.</p>
+<p>Both new models support a 1M-token context and always-on thinking. Claude Code 2.1.354 or later supports both. Check <code>/model</code> and <code>/effort</code>. Some requests may fall back to earlier models. The launch also introduces 3D Builds for creating and refining 3D objects.</p>
+<p>OpenAI reports 48.4% for Astra on FrontierCode-AA 2.0. This page uses 44.1% from FrontierCode 2.0 Main. These are different evaluations. <a href="#sources">Compare the sources</a>.</p></details>
+</section>
+<section id="usage">
+<div class="eyebrow">02 &nbsp; / &nbsp; Subscription evidence</div>
+<h2>How far did 20 prompts go?</h2>
+<p><strong>No matched Claude 5.6 meter test found as of Dec 21.</strong> We looked for the same workload on Opus 5.6, Opus 5.5 and Sonnet 5.6 with both limits recorded. The closest repeatable comparison predates the launch.</p>
+<div class="panel">
+<div class="pills" id="tiers" role="group" aria-label="Monthly plan"><button aria-pressed="true">$100 plans</button><button aria-pressed="false">$20 plans</button></div>
+<table id="meter"><thead><tr><th>Model &amp; effort</th><th>5 hours</th><th>Week</th><th>Run time</th></tr></thead><tbody id="measures"></tbody></table>
+<p class="small" id="planNote"></p>
+<div class="foot"><span><a href="https://aicodingdaily.com/subscription-usage">AI Coding Daily</a> · Dec 19 snapshot</span><span>Before the holiday offer</span></div>
+</div>
+<p>Four coding prompts repeated five times, with meter readings before and after. Each row comes from the latest run listed for that model in the snapshot. Dates differ across models. “&lt;1%” means no visible movement. An integer meter can hide a sizable relative difference. The times describe the run, not how long a subscription lasts.</p>
+<p>On the $100 Claude plan, six full Opus 5.5 Medium batches would fit within a fresh five-hour window (about 244 minutes), versus three High batches (about 199 minutes). Both examples assume identical runs with no other usage. Treat the weekly 1% and 2% changes as coarse observations.</p>
+<details><summary>What Reddit users reported</summary>
+<p><a href="https://www.reddit.com/r/ClaudeAI/comments/1yqhohe/">Dec 21 · Claude Max</a> — One $100 subscriber reported reaching 50% on the five-hour meter in an hour using Opus 5.6. Effort, initial reading, weekly change and promotion status were unclear. Excluded from estimates.</p>
+<p><a href="https://www.reddit.com/r/claude/comments/1yqgo3j/">Dec 21 · Opus Max effort</a> — Early impressions describe different debugging behavior. No paired meter readings were supplied.</p>
+<p><a href="https://www.reddit.com/r/codex/comments/1yj0nph/">Dec 12 · ChatGPT Plus</a> — A five-minute Medium test on the same dashboard prompt showed Sol at 2% and Astra at 4% of the five-hour meter. Weekly readings moved 1% each. The larger study above reverses that short-window ranking. One run cannot establish a lasting advantage.</p></details>
+<div class="offer" id="adjust"><div class="eyebrow">Claude holiday offer &nbsp; / &nbsp; Pacific time</div>
+<h3>Twice the usage, same model speed</h3>
+<p>Dec 21, 2026 at 11 am through Jan 3, 2027 at 4 pm. Eligible Claude accounts created before Dec 21 at 10 am PT get half-rate metering for new included usage. Existing usage stays on the meter. API calls and purchased credits are excluded.</p>
+<p>Qualifying plans active before the cutoff also get one reset under <strong>Settings → Usage</strong>. Use it by <strong>Dec 24 at 11:59 pm PT</strong>. It clears session and weekly use without moving regular reset times. <a href="https://support.claude.com/en/articles/19096155">Eligibility and exceptions ↗</a></p>
+</div>
+<div class="panel calculator">
+<h3>Estimate normal usage</h3>
+<p>Enter the percentage-point increase during one isolated batch. A move from 30% to 38% is 8 points. The starting values are fictional.</p>
+<div class="inputs"><label>Five-hour change (points)<input id="session" type="number" min="0" max="100" value="8" step="any"></label>
+<label>Weekly change (points)<input id="week" type="number" min="0" max="100" value="1" step="any"></label>
+<label>Batch time (minutes)<input id="minutes" type="number" min="0.01" max="300" value="40" step="any"></label></div>
+<label class="toggle"><input type="checkbox" id="double" checked> Entire batch had Claude’s 2× holiday benefit</label>
+<div id="normal" role="status"></div>
+<p class="small">We double eligible changes only. Discard batches spanning a reset or a rate change. A zero reading gives no reliable estimate. Five-hour capacity assumes a fresh window, sequential work and the same pace. Weekly usage can still stop you sooner. Inputs stay in this tab.</p>
+</div>
+<details><summary>How to run a fair test yourself</summary>
+<ol><li>Use the same repository revision, clean worktree, prompt, acceptance tests, tools and time budget. Fix the speed setting. Change one variable at a time.</li>
+<li>Record the plan, actual model, effort, promotion status and both meters. Stop background runs and parallel sessions. Keep cache conditions comparable.</li>
+<li>Alternate model order across several tasks. Count retries and failed runs. Check the final patch and run hidden tests where possible.</li>
+<li>Record the settled meter changes, elapsed time and human corrections. Divide total meter changes by accepted results. Repeat after Jan 3 to check the holiday adjustment.</li></ol></details>
+</section>
+<section id="plans">
+<div class="eyebrow">03 &nbsp; / &nbsp; Buying guide</div>
+<h2>Which plan earns its place?</h2>
+<ul><li><b>Occasional use.</b> Start with free Sonnet 5.6 for everyday questions and drafts. Upgrade when a missing feature or a recurring limit costs you time.</li>
+<li><b>Regular development.</b> Try a $20 plan first. Move up when the limit interrupts real work. Claude Max has five times Pro’s five-hour and weekly allocation. ChatGPT Pro 100 uses a weekly allowance without a five-hour cap.</li>
+<li><b>Two coding tools.</b> If Claude is your main editor, try Max plus ChatGPT Plus for independent review. Reverse the split if Codex does most of the work. Keep two $100 plans only if both remove frequent bottlenecks.</li></ul>
+<div class="panel">
+<div class="inputs"><label>Claude<select id="claude"><option value="0">Free · $0</option><option value="20">Pro · $20</option><option value="100" selected>Max · $100</option></select></label>
+<label>ChatGPT<select id="gpt"><option value="0">Free · $0</option><option value="20" selected>Plus · $20</option><option value="100">Pro 100 · $100</option></select></label></div>
+<div id="bill" role="status"></div><small>US monthly list prices, before tax. Annual totals assume 12 monthly payments. Extra usage excluded.</small>
+</div>
+<p>Claude and Claude Code draw from shared limits. ChatGPT higher reasoning and Codex also share usage. OpenAI’s 3× included usage comparison for Astra 6.3 is against <strong>Astra 6.2</strong> at Standard speed on eligible plans. It does not compare Astra with Sol.</p>
+<h3>For developers paying by token</h3>
+<p>Standard US dollar prices per million tokens. A large context, fresh cache writes, tool calls and long outputs can change the bill.</p>
+<table><thead><tr><th>Model</th><th>Input</th><th>Cached read</th><th>Output</th></tr></thead><tbody>
+<tr><td>Sonnet 5.5 / 5.6</td><td>$2</td><td>$0.10</td><td>$10</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>$2</td><td>$0.10</td><td>$10</td></tr>
+<tr><td>Opus 5.5 / 5.6</td><td>$4</td><td>$0.20</td><td>$20</td></tr>
+<tr><td>GPT-6.3 Astra</td><td>$8</td><td>$0.40</td><td>$40</td></tr>
+<tr><td>Fable 5.2</td><td>$8</td><td>$0.20</td><td>$40</td></tr>
+</tbody></table>
+<p>Sonnet 5.6 kept the previous token prices. Anthropic estimates about 10% more cost at default settings in Claude Code. On FrontierCode Medium the increase is about 61%. The workload matters.</p>
+<p>Eligible Claude Max users can claim $100 in monthly API credits after seven days. The balance expires each billing cycle. It covers eligible API work, including some self-run Agent SDK jobs, and excludes interactive Claude Code sessions and subscription overages. <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">Check restrictions</a>.</p>
+</section>
+<section id="sources">
+<div class="eyebrow">04 &nbsp; / &nbsp; Reading list</div><h2>Sources and limitations</h2>
+<p>Independent analysis of public data, reviewed Dec 21, 2026. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
+<ul>
+<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic launch charts</a> · Displayed values rounded to cents. <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=221">System card</a> · pp. 221–225 and 268–269.</li>
+<li><a href="https://cognition.com/blog/frontier-code-2.0">Cognition scoring</a> · <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1">AA methodology</a> · <a href="https://artificialanalysis.ai/models/releases?sort=intelligence">Live AA listings</a> · <a href="https://openai.com/index/introducing-gpt-6-3-astra/">Astra results</a>.</li>
+<li><a href="https://aicodingdaily.com/subscription-usage">Povilas Korop, AI Coding Daily</a> · Third-party subscription readings. The live table may change. Reddit reports are linked in the usage section.</li>
+<li>Anthropic · <a href="https://claude.com/pricing">Plans</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">API pricing</a> · <a href="https://code.claude.com/docs/en/model-config">Claude Code settings</a> · <a href="https://support.claude.com/en/articles/11145838">Shared limits</a> · <a href="https://support.claude.com/en/articles/19096155">Holiday terms</a>.</li>
+<li>OpenAI · <a href="https://learn.chatgpt.com/docs/pricing">Codex pricing</a> · <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">Plus</a> · <a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">Pro tiers</a> · <a href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt">Shared limits</a>.</li>
+</ul></section>
+<footer><a href="https://github.com/SmurfCat1234/model-cost-guide">View on GitHub ↗</a><a href="#main">Back to top ↑</a></footer>
+</main></body></html>
