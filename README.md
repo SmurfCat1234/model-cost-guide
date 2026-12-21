@@ -48,7 +48,7 @@ For a new measurement, please report the plan, date, effort, speed, task, pass c
 
 The public site displays the repository’s star count from GitHub. Selecting **Star on GitHub** opens the project. A signed-in reader can choose Star there. A failed count request leaves the link available. No public write token is used.
 
-Website analytics are disabled when `goatCode` is empty in [engagement.js](engagement.js). To enable them, create a private [GoatCounter](https://www.goatcounter.com/signup) dashboard. In `engagement.js` set `goatCode` to just the public subdomain, for example `example` for `example.goatcounter.com`. Never put credentials in this repository. Publish and verify a production page load in that dashboard.
+The public GitHub Pages site uses the owner’s hosted [GoatCounter](https://www.goatcounter.com/) account. The public site code in [engagement.js](engagement.js) only identifies the counter. No login password or API key is needed. Clear the code to disable reporting.
 
 When enabled, the site sends one [page view](https://www.goatcounter.com/help/pixel) per document load, skipping local previews, automated browser tests, Do Not Track and Global Privacy Control. Internal section switches do not add views. The request uses a fixed page path and title and, when available, the external referring origin. It omits incoming query parameters, calculator values and referrer paths. Referrer data only describes some visits. It cannot identify every link to the site or name individual visitors. See [GoatCounter privacy](https://www.goatcounter.com/help/privacy) for processing of network metadata.
 

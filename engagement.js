@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   // Set only the public site code after the owner has created the dashboard.
-  const goatCode = '';
+  const goatCode = 'sloth7';
   if (location.origin !== 'https://smurfcat1234.github.io' ||
       !location.pathname.startsWith('/model-cost-guide/')) return;
 
