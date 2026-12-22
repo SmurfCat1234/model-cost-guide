@@ -55,7 +55,7 @@ function image(names,rows){
     for(const [i,r] of rows.entries()){
       const y=150+(i+.5)*h;
       rect(32,150+i*h,816,1,0,'#414559');
-      brand(r.model,32,y,rows.length>2?38:50,385);
+      brand(r.model,32,y,rows.length>2?38:68,385);
       rect(435,y-6,73,12,6,'#373e54');
       if(r.score>0)rect(435,y-6,73*r.score/100,12,6,'#81c8ff');
       text(r.score.toFixed(2)+'%',630,y,28,'#83d4ff',116,'right');
@@ -63,7 +63,7 @@ function image(names,rows){
     }
   }else if(names.length){
     const cols=names.length>5?2:1,h=320/Math.ceil(names.length/cols);
-    names.forEach((name,i)=>brand(name,36+(i%cols)*417,105+(Math.floor(i/cols)+.5)*h,Math.min(h*.67,64),cols===2?390:795));
+    names.forEach((name,i)=>brand(name,36+(i%cols)*417,105+(Math.floor(i/cols)+.5)*h,Math.min(h*.67,72),cols===2?390:795));
   }else{
     text('What does a coding task cost?',38,210,46,'#f5f6ff',800);
     text('Compare scores, reasoning effort and API spend.',38,292,31,'#94cfff',800);

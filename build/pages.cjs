@@ -34,9 +34,9 @@ function page(id,names,rows){
   // A crawler reads the static head. Browser navigation has a fixed, same-site destination.
   const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const tags={'og:type':'website','og:title':title,'og:description':summary,'og:url':url+'.html',
-    'og:image':url+'.jpg','og:image:width':String(width),'og:image:height':String(height),
+    'og:image':url+'.jpg?v=2','og:image:width':String(width),'og:image:height':String(height),
     'og:image:type':'image/jpeg','og:image:alt':alt,'twitter:card':'summary_large_image',
-    'twitter:title':title,'twitter:description':summary,'twitter:image':url+'.jpg','twitter:image:alt':alt};
+    'twitter:title':title,'twitter:description':summary,'twitter:image':url+'.jpg?v=2','twitter:image:alt':alt};
   return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">'+
     '<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title>\n'+
     Object.entries(tags).map(([k,v])=>'<meta '+(k.startsWith('og:')?'property':'name')+'="'+k+'" content="'+esc(v)+'">').join('\n')+

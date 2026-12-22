@@ -98,12 +98,15 @@ function metric(row, value, ratio, type) {
   bar.style.setProperty('--bar', ratio * 100 + '%');
   cell.append(bar);
 }
-function highlight(icon,label,name,value){
+function highlight(icon,label,name,value,results){
   const card=document.createElement('div');
   card.innerHTML=icon+'<div><small></small><strong></strong></div><b></b>';
   card.querySelector('small').textContent=label;
   card.querySelector('strong').textContent=name;
-  mark(card.querySelector('strong'),name);
+  const representatives=new Map(results.map(r=>[brandFor(r.model)?.[1],r.model]));
+  for(const model of [...representatives.values()].slice(0,3).reverse()){
+    mark(card.querySelector('strong'),model);
+  }
   card.querySelector('b').textContent=value;
   return card;
 }
@@ -279,6 +282,14 @@ function draw() {
     insight=mode===0?'No selected model reports this effort. Try a different effort or reset the filters.':Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
   } else if(mode===1){
     const [a,b]=rows;
+    rows.forEach((r,i)=>{
+      const panel=highlight('',(i?'B':'A')+' · '+r.level,r.model,format(r.score),[r]);
+      panel.className='pairResult';
+      const cost=document.createElement('span');
+      cost.textContent=price(r.cost)+(coding?' / attempt':' / task');
+      panel.querySelector('b').append(cost);
+      summary.append(panel);
+    });
     const direction=a.score===b.score?'has the same score as B':'scores '+gap(a,b)+(a.score>b.score?' above':' below')+' B';
     const delta=(a.cost/b.cost-1)*100;
     insight='A '+direction+' and costs '+(delta===0?'the same.':Math.abs(delta).toFixed(1)+'% '+(delta>0?'more.':'less.'));
@@ -290,10 +301,14 @@ function draw() {
     const cheapest=rows.filter(r=>r.cost===cheap.cost);
     const label=list=>list.length>1?list.length+' tied':title(list[0]);
     summary.append(
-      highlight('<svg class="ico cup" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 6m11-6h4q0 7-5 6m-5 4v5m-4 1h8"/></svg>',k===1?'Highest index':'Highest score',label(winners),format(best.score)),
-      highlight('<svg class="ico coin" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/></svg>',expanded && ranked && rows.length>previewCount?'Lowest cost across '+rows.length:'Lowest cost',label(cheapest),price(cheap.cost)));
+      highlight('<svg class="ico cup" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 6m11-6h4q0 7-5 6m-5 4v5m-4 1h8"/></svg>',k===1?'Highest index':'Highest score',label(winners),format(best.score),winners),
+      highlight('<svg class="ico coin" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/></svg>',expanded && ranked && rows.length>previewCount?'Lowest cost across '+rows.length:'Lowest cost',label(cheapest),price(cheap.cost),cheapest));
   }
-  if(insight)summary.textContent=insight;
+  if(insight && summary.childElementCount){
+    const note=document.createElement('p');
+    note.textContent=insight;
+    summary.append(note);
+  }else if(insight)summary.textContent=insight;
   drawPlot(rows,format,price,coding);
   const body=get('rows');
   body.replaceChildren();
@@ -350,6 +365,7 @@ get('share').onclick=async()=>{
   if(plot)url.searchParams.set('chart','plot');
   url.hash='compare';
   const link=document.querySelector('meta[name="comparison-cards"]')?shareCards.link(url,datasets[dataIndex()]):url;
+  if(link!==url)link.searchParams.set('card','2');
   const result=get('copyResult');
   try {
     await navigator.clipboard.writeText(link.href);
