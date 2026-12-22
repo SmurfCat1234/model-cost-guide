@@ -24,7 +24,7 @@ const {chromium}=require('playwright');
     await page.goto(url);
     assert.equal(await page.getAttribute('#costUnit','aria-sort'),'ascending');
     assert.equal(await page.locator('#rows tr:visible').count(),10);
-    assert.equal(await page.innerText('#rows tr:first-child td:last-child'),'$0.092');
+    assert.equal(await page.innerText('#rows tr:first-child td:nth-child(3)'),'$0.092');
 
     for(const benchmark of ['frontier','general','materials','code']){
       await page.goto(base+'?test='+benchmark);
@@ -52,6 +52,26 @@ const {chromium}=require('playwright');
         assert.equal(results,'OK',benchmark+' view '+mode+' · '+results);
       }
     }
+    await page.goto(base);
+    await page.click('#pickModels');
+    await page.click('#quickFour');
+    await page.click('#donePicking');
+    await page.click('#valueUnit button');
+    const modelNames=()=>page.locator('#rows td:first-child').allTextContents();
+    assert.deepEqual(await modelNames(),['Sonnet 5.6','GPT-6.2 Sol','Opus 5.6','GPT-6.3 Astra']);
+    await page.click('#plot');
+    assert.equal(await page.locator('#space .dot').count(),4);
+    await page.check('#efficient');
+    await page.click('#share');
+    await page.goto(await page.evaluate(()=>window.copied));
+    assert.equal(await page.locator('#space .dot').count(),2);
+    await page.click('#bars');
+    assert.deepEqual(await modelNames(),['Sonnet 5.6','Opus 5.6']);
+    await page.goto(base+'?provider=google#usage');
+    assert.equal(await page.locator('#measures tr').count(),10);
+    await page.selectOption('#usageProvider','Cursor');
+    assert.equal(await page.isVisible('#measuredUsage'),false);
+    assert.match(await page.innerText('#officialRows'),/monthly pools/);
     await page.goto(base+'#usage');
     const clickColumn=(table,n)=>page.click(table+' th:nth-child('+n+') button');
     const values=selector=>page.locator(selector).allTextContents();
@@ -64,6 +84,13 @@ const {chromium}=require('playwright');
     await clickColumn('#meter',4);
     assert.equal((await values('#measures td:last-child'))[0],'15m 34s');
     await page.goto(base+'#api');
+    assert.equal(await page.locator('#rates a').count(),31);
+    for(const [input,name,rate] of [[100000,'Haiku','$0.1'],[100001,'Haiku','$0.5'],
+      [199999,'Grok 4.7','$2'],[200000,'Grok 4.7','$4'],[272000,'GPT-6 Luna','$0.1'],[272001,'GPT-6 Luna','$0.2']]){
+      await page.fill('#cached',String(input-10000));
+      const row=page.locator('#rates tr').filter({hasText:name});
+      assert.equal(await row.locator('td').nth(1).textContent(),rate);
+    }
     await clickColumn('.api',5);
     await clickColumn('.api',5);
     await page.locator('#examples button').nth(1).click();

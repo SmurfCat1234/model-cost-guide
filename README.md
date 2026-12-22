@@ -10,12 +10,12 @@ The [Claude holiday allowance](https://smurfcat1234.github.io/model-cost-guide/#
 
 ## Tools
 
-Select a column heading to sort, then select it again to reverse. Bars sorts the entire filtered set before showing the first ten. Copy link preserves the selected column and direction. Usage and API prices start in their original table order.
+Select a column heading to sort, then select it again to reverse. Bars sorts the entire filtered set before showing the first ten. Copy link preserves the selected models, efficiency filter, chart and sort direction. Usage and API prices start in their original table order.
 
-- [Models](https://smurfcat1234.github.io/model-cost-guide/#compare) — Compare scores at the same effort, pick two configurations, or set a maximum average task cost.
+- [Models](https://smurfcat1234.github.io/model-cost-guide/#compare) — Search and select multiple models in ranking views. Try the [four-model comparison](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=effort&effort=Medium&model=Opus+5.6&model=Sonnet+5.6&model=GPT-6.2+Sol&model=GPT-6.3+Astra&sort=value&dir=desc#compare). Points per dollar favors inexpensive attempts. Efficient only shows the Pareto frontier within the filtered results, keeping exact ties.
 - [Plans and budget](https://smurfcat1234.github.io/model-cost-guide/#plans) — Combine individual subscriptions across 12 providers. Each provider links to its own terms. Some offers have regional restrictions.
-- [Usage](https://smurfcat1234.github.io/model-cost-guide/#usage) — Filter 54 third-party measurements by tier and effort. Adjust a personal meter change during Claude’s holiday promotion.
-- [API prices](https://smurfcat1234.github.io/model-cost-guide/#api) — Estimate token charges separately from subscriptions.
+- [Usage](https://smurfcat1234.github.io/model-cost-guide/#usage) — Filter 54 third-party measurements by provider, tier and effort, including [10 Gemini results](https://smurfcat1234.github.io/model-cost-guide/?provider=google#usage). A separate table covers all plan providers and legacy Cursor accounts. Adjust a personal meter change during Claude’s holiday promotion.
+- [API prices](https://smurfcat1234.github.io/model-cost-guide/#api) — Compare 31 direct API rate rows across 10 providers. Model names link to published rates. Extra fees and cache writes are excluded.
 
 ## Compare sources
 

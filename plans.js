@@ -127,11 +127,39 @@ function showGo(){
   }
 }
 showGo();
+// Direct standard API rates. Limits check the combined window and any listed per-side caps.
+const claudeRate={url:'https://platform.claude.com/docs/en/about-claude/pricing',window:1e6,out:128000};
+const deepRate={url:'https://api-docs.deepseek.com/quick_start/pricing/',window:1e6,out:384000};
+const gptRate=(id,max=922000)=>({
+  url:'https://developers.openai.com/api/docs/models/gpt-'+id,window:1050000,in:max,out:128000,
+  threshold:272001,multiplier:[2,2,1.5]
+});
+const googleRate={url:'https://ai.google.dev/gemini-api/docs/pricing',window:1048576,out:65536};
+const grokRate={url:'https://docs.grok.com/developers/pricing',window:500000,threshold:200000,multiplier:[2,2,2]};
+const museRate={url:'https://dev.meta.ai/docs/pricing-rate-limits',window:1048576};
+const glmRate={url:'https://docs.z.ai/guides/overview/pricing',window:1e6,out:128000};
+const miniRate={url:'https://platform.minimax.io/docs/guides/pricing-paygo',window:1e6};
+const mistralRate={url:'https://docs.mistral.ai/inference/pricing',window:1e6};
+const qwenRate={url:'https://www.alibabacloud.com/help/en/model-studio/qwen4-max',window:1e6,in:983616,out:262144};
 const rates=[
-  ['Sonnet 5.5 / 5.6',2,.1,10],['GPT-6.2 Sol',2,.1,10],['Opus 5.5 / 5.6',4,.2,20],
-  ['GPT-6.3 Astra',8,.4,40],['Fable 5.2',8,.2,40],
-  ['DeepSeek V4.1 Flash 1214 · off-peak',.15,.003,.6],['DeepSeek V4.1 Flash 1214 · peak',.3,.006,1.2],
-  ['DeepSeek V4 Pro 0813 · off-peak',.66,.022,1.98],['DeepSeek V4 Pro 0813 · peak',1.32,.044,3.96]
+  ['Sonnet 5.5 / 5.6',2,.1,10,claudeRate],['GPT-6.2 Sol',2,.1,10,gptRate('6.2-sol')],
+  ['Opus 5.5 / 5.6',4,.2,20,claudeRate],['GPT-6.3 Astra',8,.4,40,gptRate('6.3-astra')],
+  ['Fable 5.2',8,.2,40,claudeRate],
+  ['DeepSeek V4.1 Flash 1214 · off-peak',.15,.003,.6,deepRate],['DeepSeek V4.1 Flash 1214 · peak',.3,.006,1.2,deepRate],
+  ['DeepSeek V4 Pro 0813 · off-peak',.66,.022,1.98,deepRate],['DeepSeek V4 Pro 0813 · peak',1.32,.044,3.96,deepRate],
+  ['Haiku 5.5',.1,.01,.5,{...claudeRate,threshold:100001,multiplier:[5,5,5]}],
+  ['GPT-6.2 Astra',8,.4,40,gptRate('6.2-astra')],
+  ['GPT-6.1 Terra',1,.05,5,gptRate('6.1-terra',1050000)],['GPT-6 Luna',.1,.01,.5,gptRate('6-luna',1050000)],
+  ['Gemini 4 Carbon',4,.2,20,googleRate],['Gemini 4 Neon',3,.15,15,googleRate],
+  ['Gemini 4 Hydrogen',1.5,.075,7.5,googleRate],['Gemini Helium',1.5,.075,7.5,googleRate],
+  ['Grok 4.7',2,.5,6,grokRate],['Grok 4.6',2,.5,6,grokRate],['Grok 4.5',2,.3,6,grokRate],
+  ['Muse Wonder 1.0',4,.2,20,museRate],['Muse Spark 1.3',1.25,.15,4.25,museRate],
+  ['Muse Ember 1.1',.07,.002,.35,{...museRate,out:524288}],
+  ['GLM-5.4',1.4,.26,4.4,glmRate],['GLM-5.3 Flash',.15,.03,.5,glmRate],
+  ['MiniMax M4',.8,.05,3.1,miniRate],['MiniMax M3.1 Flash',.15,.015,.6,miniRate],
+  ['Mistral 5 Flash',.21,.025,.60,{...mistralRate,out:256000}],
+  ['Mistral 5 Nano',.105,.0125,.3,{...mistralRate,out:256000}],
+  ['Mistral Large 4',.7,.07,2.1,mistralRate],['Qwen4 Max · SG thinking',1.5,.075,4.5,qwenRate]
 ];
 const counts=['newTokens','cached','output'].map(get);
 const examples=[[10000,0,2000],[300000,0,2000],[30000,270000,2000]];
@@ -149,25 +177,29 @@ function apiCost(){
   const valid=counts.every(el=>el.value!==''&&el.validity.valid&&Number.isSafeInteger(el.valueAsNumber));
   const [fresh,cached,output]=counts.map(el=>el.valueAsNumber);
   const input=fresh+cached;
-  const long=valid&&input>272000;
+
   exampleButtons.forEach((button,index)=>button.setAttribute('aria-pressed',
     valid&&counts.every((el,i)=>el.valueAsNumber===examples[index][i])));
-  const info=valid?[input.toLocaleString('en-US')+' total input tokens.',long?
-    'Long-context API rates apply to Sol and Astra.':'Standard short-context rates apply to Sol and Astra.']:
+  const info=valid?[input.toLocaleString('en-US')+' total input tokens.']:
     ['Use nonnegative whole token counts in all three fields.'];
+  if(valid){
+    const higher=[input>100000&&'Haiku',input>=200000&&'Grok',input>272000&&'GPT'].filter(Boolean);
+    if(higher.length)info.push('Higher input-length rates applied to '+higher.join(', ')+'.');
+  }
   get('rates').replaceChildren();
-  const estimates=rates.map(([model,...base])=>{
-    const gpt=model.startsWith('GPT-');
-    const prices=gpt&&long?[base[0]*2,base[1]*2,base[2]*1.5]:base;
-    const fits=gpt?input<=922000&&output<=128000:
-      input+output<=1000000 && output<=(model.startsWith('DeepSeek')?384000:128000);
+  const estimates=rates.map(([model,freshRate,hitRate,outRate,spec])=>{
+    const base=[freshRate,hitRate,outRate];
+    const prices=valid&&input>=spec.threshold?base.map((v,i)=>v*spec.multiplier[i]):base;
+    const fits=input+output<=spec.window&&input<=(spec.in??spec.window)&&output<=(spec.out??spec.window);
     const cost=valid&&fits?prices.reduce((sum,v,i)=>sum+counts[i].valueAsNumber*v,0)/1e6:null;
-    return {model,prices,cost};
+    return {model,prices,cost,url:spec.url};
   });
   if(valid&&estimates.some(r=>r.cost===null)) info.push('Rows over the input, output or combined window are excluded. This estimate uses 1,000,000 for a listed 1M window.');
-  for(const {model,prices,cost} of apiSort.order(estimates)){
+  for(const {model,prices,cost,url} of apiSort.order(estimates)){
     const row=get('rates').insertRow();
-    row.insertCell().textContent=model;
+    const link=document.createElement('a');
+    link.href=url;link.textContent=model;link.title='Official pricing · '+model;
+    row.insertCell().append(link);
     decorateCell(row.cells[0],model);
     for(const price of prices) row.insertCell().textContent='$'+price;
     row.insertCell().textContent=cost===null?(valid?'Over limit':'—'):

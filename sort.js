@@ -22,7 +22,8 @@ function sortableTable(bodyId, fields, render, query){
     return button;
   });
   function next(key){
-    return active?.key===key && active.dir==='asc'?'desc':'asc';
+    if(active?.key!==key)return key==='value'?'desc':'asc';
+    return active.dir==='asc'?'desc':'asc';
   }
   function order(rows,defaults=null,labels=[]){
     active=selected||defaults;

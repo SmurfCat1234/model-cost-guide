@@ -9,6 +9,7 @@ const brands = [
   [/^Inkling /, 'thinkingmachines', 'Thinking Machines', 'Thinking Machines Lab'],
   [/^Devin/, 'devin-color', 'Devin', 'Cognition'],
   [/^(Muse |Meta Muse)/, 'meta-color', 'Meta', 'Meta'],
+  [/^Cursor/, 'cursor', 'Cursor', 'Cursor'],
   [/^Grok/, 'grok', 'Grok', 'xAI'],
   [/^Kimi/, 'kimi-color', 'Kimi', 'Moonshot AI'],
   [/^DeepSeek/, 'deepseek-color', 'DeepSeek', 'DeepSeek'],

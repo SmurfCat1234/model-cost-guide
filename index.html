@@ -3,15 +3,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare AI models and plans</title>
 <meta name="description" content="Compare model scores, API costs, monthly plans and measured usage limits. Includes Claude, Codex, Gemini, Grok and open models.">
-<link rel="stylesheet" href="style.css?v=8">
-<script defer src="data.js?v=8"></script><script defer src="frontier.js?v=8"></script>
-<script defer src="brands.js?v=8"></script>
-<script defer src="sort.js?v=8"></script>
-<script defer src="app.js?v=8"></script><script defer src="plans.js?v=8"></script>
-<link rel="stylesheet" href="glass.css?v=8">
-<link rel="stylesheet" href="models.css?v=8">
-<script defer src="menus.js?v=8"></script>
-<script defer src="engagement.js?v=8"></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script defer src="data.js?v=9"></script><script defer src="frontier.js?v=9"></script>
+<script defer src="brands.js?v=9"></script>
+<script defer src="sort.js?v=9"></script>
+<script defer src="selection.js?v=9"></script>
+<script defer src="app.js?v=9"></script><script defer src="plans.js?v=9"></script>
+<link rel="stylesheet" href="glass.css?v=9">
+<link rel="stylesheet" href="models.css?v=9">
+<script defer src="usage.js?v=9"></script>
+<script defer src="menus.js?v=9"></script>
+<script defer src="engagement.js?v=9"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
@@ -41,6 +43,17 @@
 <div class="controls"><label id="limitBox" hidden>Max USD per task<input id="limit" type="number" min="0" step="0.001" value="1"></label>
 <span class="mobileEffort">Reasoning effort</span><div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
 <button id="share"><svg class="ico share" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2m-3-4a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/></svg>Copy link</button></div><div id="copyResult" role="status"></div>
+<div id="modelTools">
+<details id="modelFilter"><summary id="pickModels">Select models <span id="selectionCount"></span></summary>
+<div class="pickActions"><input type="search" id="searchModels" placeholder="Search models" aria-label="Search models">
+<button id="quickFour">Opus + Sonnet + Sol + Astra</button><button id="resetModels">Reset filters</button></div>
+<div id="modelList" role="group" aria-label="Include models"></div><p id="noMatches" hidden>No matching model names.</p>
+<div class="pickActions"><small>Check models to keep. Leave all unchecked to see every model.</small><button id="donePicking">Done</button></div>
+</details>
+<div id="chosen"></div>
+<label class="efficiency"><input type="checkbox" id="efficient">Efficient only <small>Hide results if a cheaper option scores at least as high, or a higher score costs the same.</small></label>
+<small id="selectionNote" role="status"></small>
+</div>
 <div id="pair" hidden><div class="inputs" id="first"><label>Model A<select id="a"></select></label><label id="eaLabel">Effort A<select id="ea"></select></label></div>
 <div class="inputs" id="second"><label>Model B<select id="b"></select></label><label>Effort B<select id="eb"></select></label></div></div>
 </div>
@@ -55,10 +68,14 @@
 <p class="small" id="plotInfo">Higher scores are better. Lower costs are farther left. Select a point or use the menu to inspect overlapping points.</p>
 <label>Selected result<select id="point"></select></label>
 <div id="space" aria-describedby="plotInfo"></div><p class="small" id="axis"></p><div class="legend" aria-label="Providers in this plot"></div></div>
-<table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score</th><th id="costUnit">Cost per attempt</th></tr></thead><tbody id="rows"></tbody></table>
+<table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score</th><th id="costUnit">Cost per attempt</th><th id="valueUnit">Pts / $</th></tr></thead><tbody id="rows"></tbody></table>
 <button id="moreRows" aria-controls="rows" hidden></button>
 <div class="foot"><a id="origin"></a><a id="export" download>Download CSV</a></div></div>
 <p class="small" id="warning"></p>
+<details id="valueGuide"><summary>How to compare value</summary>
+<p><strong>Pts / $</strong> divides benchmark points by the cost of one attempt or task. A score of 45% at $0.50 gives 90 points per dollar. Select the heading for the highest ratio first. Cheap models can lead even with low scores. Compare within one benchmark only.</p>
+<p><strong>Efficient only</strong> keeps the Pareto frontier of the matching results. A result drops out if another costs no more and scores at least as high, with one strict improvement. Exact ties stay. The filter runs after effort and budget selection and before the ten-row preview.</p>
+<p>For a fixed budget, use “Best under a cost limit” and sort by score. The best-effort views select each model’s highest score before calculating its ratio. Neither measure predicts accepted fixes or subscription usage. Small differences may reflect test noise.</p></details>
 <details id="rankGuide">
 <summary>Why do rankings and prices differ?</summary>
 <p>By default, higher scores come first and lower cost breaks a tie. Select a column to sort all matching results. Select it again to reverse. Only results reported for the selected effort qualify. <button id="bestAll">See all 40 at their best effort</button></p>
@@ -130,8 +147,13 @@
 </section>
 <section id="usage">
 <h2>Subscription usage</h2>
+<div class="controls usageOptions"><label>Provider<select id="usageProvider"><option value="">All providers</option></select></label>
+<button id="seeGemini">Gemini · $20 tests</button><button id="seeLimits">Official limits ↓</button></div>
+<p id="usageIntro" class="small">The $100 test covers Claude and ChatGPT. The $20 test also includes 10 Gemini results. Select any provider to see its published limits.</p>
+<p class="notice" id="noMeasurement" hidden>No matching 20-run test in the <a href="https://aicodingdaily.com/subscription-usage">Dec 19 dataset</a>. Published allowances cannot predict how much one task uses.</p>
+<div id="measuredUsage"><h3>Measured usage</h3>
 <p>Four coding prompts, each repeated five times. The percentages show how much of each plan’s allowance those 20 runs used.</p>
-<p class="notice">No matched Claude 5.6 meter readings were available. These tests predate the <a href="#holiday">2× holiday offer</a>. <a href="#adjust">Adjust a holiday reading</a></p>
+<p id="usageHoliday" class="notice">No matched Claude 5.6 meter readings were available. These tests predate the <a href="#holiday">2× holiday offer</a>. <a href="#adjust">Adjust a holiday reading</a></p>
 <div class="panel">
 <div class="controls">
 <div class="pills" id="tiers" role="group" aria-label="Monthly plan"><button aria-pressed="true">$100 plans</button><button aria-pressed="false">$20 plans</button></div>
@@ -141,10 +163,16 @@
 <table id="meter"><thead><tr><th>Model &amp; effort</th><th>5 hours</th><th>Week</th><th>Run time</th></tr></thead><tbody id="measures"></tbody></table>
 <p class="small" id="planNote"></p>
 <p class="small">The same test has no $200 or $500 readings in this snapshot. See <a href="#plans">monthly plans</a> for prices.</p>
-<div class="foot"><span><a href="https://aicodingdaily.com/subscription-usage">AI Coding Daily</a> · Dec 19 snapshot</span><span>Before the holiday offer</span></div>
+<div class="foot"><span><a href="https://aicodingdaily.com/subscription-usage">AI Coding Daily</a> · Dec 19 snapshot</span><span>20 prompts per result</span></div>
 </div>
 <p>Each row comes from the latest run listed for that model in the snapshot. Dates differ across models. “&lt;1%” means no visible movement. An integer meter can hide a sizable relative difference. The times describe the run, not how long a subscription lasts.</p>
-<p>On the $100 Claude plan, six full Opus 5.5 Medium batches would fit within a fresh five-hour window (about 244 minutes), versus three High batches (about 199 minutes). Both examples assume identical runs with no other usage. Treat the weekly 1% and 2% changes as coarse observations.</p>
+</div>
+<div id="officialUsage"><h3 tabindex="-1">Official plan limits</h3>
+<p class="small">Monthly prices in USD. Select a product name for its terms. Each provider defines its own credits, pools and reset schedule. A multiplier applies only within the published plan family.</p>
+<table class="allowances"><thead><tr><th>Product · monthly fees</th><th>What resets and when</th></tr></thead><tbody id="officialRows"></tbody></table>
+<p id="grokAnnual" class="small">New <a href="https://grok.com/help/account-and-billing/pricing">Grok annual prices</a> are $80, $300, $1,000 and $2,000 for Plus through Ultra. Legacy Cursor accounts can have different invoices. The new allowance still resets weekly.</p>
+<p class="small"><a href="#plans">Compare budgets</a> · <a href="#api">Estimate API costs</a> · <a href="https://devin.ai/pricing">Devin pricing</a></p></div>
+<details><summary>How many batches fit on Claude Max?</summary><p>On the $100 Claude plan, six full Opus 5.5 Medium batches would fit within a fresh five-hour window (about 244 minutes), versus three High batches (about 199 minutes). Both examples assume identical runs with no other usage. Treat the weekly 1% and 2% changes as coarse observations.</p></details>
 <details><summary>What Reddit users reported</summary>
 <p><a href="https://www.reddit.com/r/ClaudeAI/comments/1yqhohe/">Dec 21 · Claude Max</a> — One $100 subscriber reported reaching 50% on the five-hour meter in an hour using Opus 5.6. Effort, initial reading, weekly change and promotion status were unclear. Excluded from estimates.</p>
 <p><a href="https://www.reddit.com/r/claude/comments/1yqgo3j/">Dec 21 · Opus Max effort</a> — Early impressions describe different debugging behavior. No paired meter readings were supplied.</p>
@@ -185,14 +213,17 @@
 <details><summary>How to compare plans fairly</summary><p>Identify the tool you need, then compare its limits with the work you do. For occasional use, check model access and file limits. For coding, record the hours lost to limits, how many changes passed review and how often you had to fix them. The same dollar price buys different kinds of access.</p></details>
 </section>
 <section id="api"><h2>API prices</h2>
-<p>USD per million tokens. Enter counts for <strong>one API request</strong>. New and cached input are separate. For a batch, price each call individually.</p>
+<p>USD per million tokens at standard rates. Cache writes, storage and tools cost extra where applicable. Enter counts for <strong>one API request</strong>. New and cached input are separate. For a batch, price each call individually.</p>
 <div class="inputs"><label>New input tokens<input type="number" min="0" value="10000" id="newTokens"></label><label>Cached input tokens<input type="number" min="0" value="0" id="cached"></label><label>Output tokens<input type="number" min="0" value="2000" id="output"></label></div>
 <div class="pills" id="examples" aria-label="Sample requests"><button>Short request</button><button>300K input</button><button>300K with 90% cached</button></div>
 <p id="invalid" role="status"></p>
-<p class="small">Prices start in the original list order. Select a heading to sort, then select it again to reverse. Sample cost sorts before rounding, with over-limit requests last.</p>
+<p class="small">Model names link to official rates. Select a heading to sort, then select it again to reverse. Sample cost sorts before rounding, with over-limit requests last.</p>
 <table class="api"><thead><tr><th>Model</th><th>Input</th><th>Cache hit</th><th>Output</th><th>Sample cost</th></tr></thead><tbody id="rates"></tbody></table>
 <p class="small">Standard service. Excludes cache writes, tools, extra regional fees and discounts. Check your own tokenizer and reasoning output. DeepSeek peak times are weekdays 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. <a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek pricing</a></p>
-<p><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">Sol 6.2</a> and <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra 6.3</a> charge twice the input and cached rates and 1.5× the output rate above 272,000 input tokens for the full API request. The Claude models shown keep <a href="https://platform.claude.com/docs/en/about-claude/pricing">standard rates</a> across their 1M windows. <a href="#context">How context works</a></p>
+<details><summary>Long prompts, limits and billing assumptions</summary>
+<p>New and cached tokens both count toward pricing thresholds. <a href="https://platform.claude.com/docs/en/about-claude/pricing">Haiku 5.5</a> charges 5× above 100,000 input tokens. <a href="https://docs.grok.com/developers/pricing">Grok 4.5–4.7</a> doubles rates at 200,000. The GPT models shown double input and cache rates and multiply output by 1.5 above 272,000. Each change applies to the entire request.</p>
+<p>Standard text inference only. Include billed reasoning tokens in output. Gemini uses the default 65,536 output limit. Qwen4 Max uses Singapore International thinking mode and <a href="https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-and-at-a-price-that-scales_603806">implicit cache hits</a>. Rates exclude storage and cache writes. A cache hit means an actual provider-confirmed hit.</p>
+<p>Window checks use published combined and separate limits where available. For a window listed only as 1M we use 1,000,000 tokens. Additional endpoint limits may apply. This is a cost estimate, not a guarantee that a request will run. <a href="#context">How context works</a></p></details>
 <p>Sonnet 5.6 kept the previous token prices. Anthropic estimates about 10% more cost at default settings in Claude Code. At Medium the increase is 22% in Cognition’s results ($0.482 to $0.590), versus roughly 61% in Anthropic’s release estimate. The workload matters.</p>
 </section>
 <section id="sources">

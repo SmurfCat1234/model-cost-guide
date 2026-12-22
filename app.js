@@ -129,7 +129,10 @@ function drawPlot(rows,format,price,coding){
   document.querySelector('.chart').hidden=show;
   get('plot').setAttribute('aria-pressed',plot);
   get('bars').setAttribute('aria-pressed',!plot);
-  if(!show) return;
+  if(!show){
+    get('space').replaceChildren();get('point').replaceChildren();
+    return;
+  }
   const space=get('space'), pick=get('point');
   space.replaceChildren();
   const caption=r=>r.model+' · '+r.level+' · '+format(r.score)+' · '+price(r.cost);
@@ -192,8 +195,10 @@ function configuration(model,level){
   const rank=effortOrder.indexOf(level);
   return model+' / '+(rank<0?99:rank);
 }
+const filterModels=modelFilter(params,draw);
+const pointsPerDollar=r=>r.cost>0?r.score/r.cost:null;
 const barSort=sortableTable('rows',{
-  name:r=>configuration(r.model,r.level),score:r=>r.score,cost:r=>r.cost
+  name:r=>configuration(r.model,r.level),score:r=>r.score,cost:r=>r.cost,value:pointsPerDollar
 },draw,params);
 const previewCount=10;
 let expandedRows=params.get('rows')==='all';
@@ -220,13 +225,14 @@ get('showAll').onclick=get('moreRows').onclick=toggleRows;
 get('bestAll').onclick=()=>{
   get('test').value='frontier';
   get('mode').selectedIndex=3;
-  plot=false;expandedRows=true;
+  filterModels.clear();plot=false;expandedRows=true;
   get('test').dispatchEvent(new Event('change',{bubbles:true}));
   get('rankBar').scrollIntoView({block:'center'});
 };
 function draw() {
   const k = dataIndex(), mode = get('mode').selectedIndex;
-  const all=datasets[k], limit=get('limit').valueAsNumber;
+  const ranked=mode===0 || mode>=3;
+  const all=filterModels.filter(k,datasets[k],ranked), limit=get('limit').valueAsNumber;
   const expanded=k===3, coding=k===0||expanded;
   const price=n=>'$'+(expanded ? n.toFixed(4).replace(/0$/,'') : n.toFixed(2));
   const format=n=>n.toFixed(expanded?2:k===1?0:1)+(coding?'%':'');
@@ -244,19 +250,20 @@ function draw() {
     const eligible=all.filter(r=>mode===3||r.cost<=limit).sort(order);
     rows=eligible.filter((r,i)=>eligible.findIndex(v=>v.model===r.model)===i);
   }
+  const matched=rows.length;
+  rows=filterModels.frontier(rows,ranked);
   const max = Math.max(...rows.map(r => r.cost));
   const gap = (a,b) => Math.abs(a.score-b.score).toFixed(expanded?2:k===1?0:1)+(coding?' percentage points':' points');
   const summary=get('finding');
   summary.replaceChildren();
   get('rankGuide').hidden=!coding;
   get('rankBar').hidden=!coding;
-  const ranked=mode===0 || mode>=3;
   // Sort only the bar display. Plot selection, A/B identity and winners use the original rows.
   const labels=[['Model','Configuration','Effort','Model & effort','Model & effort'][mode],
     k===1?'Index':'Score',coding?'Cost / attempt':'Cost / task'];
   const ordered=barSort.order(rows.map((r,index)=>({...r,index})),ranked?{key:'score',dir:'desc'}:null,labels);
   const modelCount=new Set(all.map(r=>r.model)).size;
-  const scope=mode===0 ? effort+' · '+rows.length+' of '+modelCount+' models report this effort'
+  const scope=mode===0 ? effort+' · '+matched+' of '+modelCount+' models report this effort'
     : mode===1 ? 'Selected configurations'
     : mode===2 ? get('a').value+' · Reported efforts'
     : mode===3 ? 'Highest score per model across reported efforts'
@@ -264,12 +271,12 @@ function draw() {
   const sort=barSort.active;
   const direction=sort?.dir==='asc'?'ascending':'descending';
   const sortNote=plot||!sort?'':ranked&&sort.key==='score'&&sort.dir==='desc'?' · Higher score first, then lower cost':
-    ' · '+({name:labels[0],score:labels[1],cost:'Cost'})[sort.key]+' '+direction;
+    ' · '+({name:labels[0],score:labels[1],cost:'Cost',value:'Points per dollar'})[sort.key]+' '+direction;
   get('rankScope').textContent=scope+sortNote+(expanded?' · Cognition':' · Anthropic launch prices');
   get('resultTitle').textContent=['FrontierCode · Launch archive','Intelligence Index','Materials science','FrontierCode 2.0'][k];
   let insight;
   if(!rows.length){
-    insight=Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
+    insight=mode===0?'No selected model reports this effort. Try a different effort or reset the filters.':Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
   } else if(mode===1){
     const [a,b]=rows;
     const direction=a.score===b.score?'has the same score as B':'scores '+gap(a,b)+(a.score>b.score?' above':' below')+' B';
@@ -301,10 +308,11 @@ function draw() {
     decorateCell(title,r.model);
     metric(row,format(r.score),r.score/70,'score');
     metric(row,price(r.cost),r.cost/max,'cost');
+    row.insertCell().textContent=pointsPerDollar(r)?.toFixed(2)??'—';
   });
   setRowScope(rows.length,expanded && ranked && !plot);
   const warn=[];
-  if(mode===0 && !coding) warn.push(rows.length+' of '+new Set(all.map(r=>r.model)).size+' models report this effort.');
+  if(mode===0 && !coding) warn.push(matched+' of '+new Set(all.map(r=>r.model)).size+' models report this effort.');
   if(mode===4) warn.push('One result per model. Cost limit applies to the average test run, not a monthly plan.');
   if(coding && rows.some(r=>r.level==='Max' && r.model==='Opus 5.6')) warn.push('Opus 5.6 Max includes 629 of 660 attempts. The other 31 were ungraded.');
   get('warning').textContent=warn.join(' ');
@@ -334,6 +342,7 @@ get('share').onclick=async()=>{
   if(mode===0) url.searchParams.set('effort',effort);
   for(const key of mode===1?['a','ea','b','eb']:mode===2?['a']:[]) url.searchParams.set(key,get(key).value);
   if(expandedRows && !get('showAll').hidden)url.searchParams.set('rows','all');
+  filterModels.share(url);
   if(barSort.selected){
     url.searchParams.set('sort',barSort.selected.key);
     url.searchParams.set('dir',barSort.selected.dir);
@@ -422,13 +431,23 @@ function plan(index){
   meterTier=index;
   [...get('tiers').children].forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
   const target=get('measures');target.replaceChildren();
+  const provider=get('usageProvider').value;
+  const product={Claude:'Claude','Google AI':'Gemini',ChatGPT:'OpenAI'}[provider];
   for(const [name,eff,...values] of usageSort.order(index?monthly20:monthly100)) {
+    if(provider && brandFor(name)?.[2]!==product)continue;
     if(get('meterLevel').selectedIndex && get('meterLevel').value!==eff) continue;
     const row=target.insertRow(), model=row.insertCell(), hint=document.createElement('small');
     model.textContent=name;hint.textContent=eff;model.append(hint);decorateCell(model,name);
     for(const value of values) row.insertCell().textContent=value;
   }
-  get('planNote').textContent=(index?'Claude Pro, ChatGPT Plus and Google AI Pro ($19.99). A result above 100% spans multiple windows.':'Claude Max and ChatGPT Pro 100. No five-hour cap on Pro 100. Astra 6.3 was absent from this tier.')+' Only reported results appear. No matched Claude 5.6 readings.';
+  get('meter').hidden=target.rows.length===0;
+  const google=provider==='Google AI';
+  const note=index?'Claude Pro, ChatGPT Plus and Google AI Pro ($19.99).':'Claude Max and ChatGPT Pro 100.';
+  get('planNote').textContent=!target.rows.length?
+    (google&&!index?'No $100 Google reading. Select $20 plans for the measured Gemini runs.':'No matching runs. Try another effort or plan.'):
+    (google?'Google AI Pro ($19.99). These Gemini readings do not establish the cost of every Antigravity session.':
+    provider?provider+' · '+(index?'$20':'$100')+' tier.':note)+
+    (index?' Over 100% spans multiple windows.':provider==='Claude'?'':' No five-hour cap on ChatGPT Pro 100. Astra 6.3 was absent from this tier.');
 }
 get('meterLevel').onchange=()=>plan(meterTier);
 [...get('tiers').children].forEach((b,i)=>b.onclick=()=>plan(i));

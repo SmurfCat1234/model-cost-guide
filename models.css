@@ -122,3 +122,66 @@ th .sortColumn:is(:hover,:focus-visible){color:var(--ink);text-decoration:underl
   .api th:first-child .sortColumn,#meter th:first-child .sortColumn{align-items:start;margin-left:0}
   .chart .sortColumn{gap:3px}
 }
+#modelFilter{margin:0;border-color:var(--edge)}
+#modelFilter summary{font-size:15px;color:var(--ink)}
+#selectionCount{margin-left:6px;color:var(--accent);font-size:14px}
+.pickActions,#chosen,.efficiency,#modelList label{display:flex;align-items:center;gap:8px}
+.pickActions,#chosen,.efficiency{flex-wrap:wrap}
+.pickActions{justify-content:space-between}
+#searchModels{min-width:130px;flex:1;margin:0}
+#modelList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr));gap:4px;margin:10px 0;padding:3px;max-height:260px;overflow:auto;overscroll-behavior:contain}
+#modelList label{padding:8px;cursor:pointer;line-height:1.25;border-radius:9px}
+#modelList label:hover{background:var(--hover)}
+#modelList label:has(:checked){color:var(--ink);background:var(--track)}
+#modelTools input[type=checkbox]{margin:0;flex:none;width:17px;height:17px;accent-color:var(--accent)}
+#modelTools .brandMark{margin:0;width:20px;height:20px}
+#chosen:not(:empty){margin:6px 0 14px}
+#chosen button{padding:5px 9px;font-size:13px;min-height:34px;border-radius:18px;color:var(--ink)}
+#donePicking{color:var(--accent);margin-left:auto}
+.efficiency{color:var(--ink);cursor:pointer;width:fit-content}
+#modelTools small{font-weight:400;font-size:13px;color:var(--sub)}
+#selectionNote:not(:empty){display:block;margin-top:6px;color:var(--accent)}
+.chart th:last-child,.chart td:last-child{width:14%;text-align:right;color:var(--accent)}
+.chart th:last-child .sortColumn{white-space:nowrap}
+@media(min-width:721px) and (max-width:900px){
+  .chart .cost,.chart .score{right:89px;left:10px}
+  .chart th:last-child,.chart td:last-child{padding-left:3px}
+}
+@media(max-width:720px){
+  .chart th:last-child,.chart td:last-child{width:18%;padding-left:1px}
+  .chart th .sortColumn{font-size:12px;gap:2px}
+  .chart th:last-child .sortColumn{white-space:normal}
+  .efficiency small{width:100%}
+  .chart td:nth-child(n+2){white-space:nowrap;font-size:clamp(11px,3.2vw,14px)}
+  #modelList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #modelList label{padding:7px 4px;gap:5px;font-size:13px}
+}
+@media(max-width:480px){
+  .chart th .sortColumn{flex-direction:column;align-items:end;justify-content:end;gap:4px}
+  .chart th:first-child .sortColumn{align-items:start}
+  .chart th{vertical-align:bottom}
+  .chart th:first-child{width:34%}
+  .chart th:last-child,.chart td:last-child{width:18%;padding-right:7px}
+  .chart th:nth-child(2){width:21%}
+  .chart td+td,.chart th+th{padding-left:1%}
+  .pickActions #searchModels{flex-basis:100%}
+  .pickActions button{padding:6px 7px;font-size:13px}
+}
+.usageOptions{justify-content:start;align-items:end;gap:8px}
+.usageOptions label{flex:1;min-width:min(100%,260px)}
+.usageOptions button{min-height:44px}
+.allowances th,.allowances td{text-align:left}
+.allowances th:first-child{width:34%}
+.allowances small{display:block;line-height:1.5;margin-top:4px}
+#officialUsage h3{scroll-margin-top:30px}
+.api td a{color:inherit;text-decoration:underline dotted var(--outline);text-underline-offset:3px}
+.api td a:hover{color:var(--accent)}
+@media(max-width:640px){
+  .usageOptions label{flex-basis:100%}
+  .usageOptions>button{padding:8px 6px;flex:1;font-size:13px}
+  .allowances th:first-child{width:39%}
+  .allowances :is(th,td){line-height:1.5;font-size:13px}
+  .allowances td:first-child.named{padding-left:0}
+  .allowances td.named>.brandMark{position:static;transform:none;margin-right:4px}
+  .allowances small{font-size:12px}
+}
