@@ -23,7 +23,7 @@ function check(query,expected){
   const file=url.href.slice(root.length).split('?')[0];
   assert.equal(file,'s/'+expected+'.html');
   const html=read(file);
-  assert(html.includes('property="og:image" content="'+root+'s/'+expected+'.jpg?v=2"'));
+  assert(html.includes('property="og:image" content="'+root+'s/'+expected+'.jpg?v=3"'));
   assert(!html.includes('Sonnet 5.6'));
   return html;
 }
@@ -53,16 +53,17 @@ console.log(pages+' preview pages with corresponding images checked.');
 async function checkMarks(){
   const {createCanvas,loadImage}=require('@napi-rs/canvas');
   const ctx=createCanvas(880,440).getContext('2d');
-  for(const [path,x,ys] of [['medium',66,[221,363]],['picks',72,[185,345]]]){
+  for(const [path,x,ys] of [['medium',57,[221,363]],['picks',68,[185,345]]]){
     ctx.drawImage(await loadImage(out+'/s/'+path+'/'+suffix+'.jpg'),0,0);
     for(const y of ys){
-      const rgba=ctx.getImageData(x-24,y-24,48,48).data;
+      // Sample inside the tile so the dark backdrop cannot pass as a logo.
+      const rgba=ctx.getImageData(x-17,y-17,34,34).data;
       let ink=0,white=0;
       for(let i=0;i<rgba.length;i+=4){
         if(rgba[i+1]<185)ink++;
         if(rgba[i+1]>230)white++;
       }
-      assert(ink>180 && white>180,'Missing brand in '+path+' at '+y);
+      assert(ink>90 && white>90,'Missing brand in '+path+' at '+y);
     }
   }
 }
