@@ -22,6 +22,7 @@ jobs:
       - name: Check data and site behavior
         run: |
           node check-data.cjs
+          node check-efficiency.cjs
           node build/snapshot.cjs
           node check-engagement.cjs
       - name: Build share pages and validate generated files
