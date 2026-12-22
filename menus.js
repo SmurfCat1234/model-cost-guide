@@ -15,7 +15,7 @@
       const text = select.selectedOptions[0]?.text || 'Select';
       if (button.textContent !== text) {
         button.textContent = text;
-        if (['a','b','point'].includes(select.id)) mark(button,text);
+        if (['a','b','point','effExcluded'].includes(select.id)) mark(button,text);
       }
     }
   }
@@ -70,7 +70,7 @@
       item.id = 'choice-'+index;
       item.role = 'option';
       item.textContent = option.text;
-      if (['a','b','point'].includes(select.id)) mark(item,option.text);
+      if (['a','b','point','effExcluded'].includes(select.id)) mark(item,option.text);
       item.setAttribute('aria-selected', option.selected);
       item.onmousedown = e => e.preventDefault();
       item.onpointermove = e => {if(e.pointerType==='mouse' && active!==index)highlight(index)};
@@ -84,7 +84,7 @@
     const key = event.key;
     if (event.ctrlKey || event.metaKey) return;
     if (key === 'Tab') return close();
-    if (key === 'Escape') {close();return}
+    if (key === 'Escape') {if(current)event.preventDefault();close();return}
     if (['Enter',' '].includes(key) && !(key===' ' && prefix && Date.now()-lastKey<650)) {
       event.preventDefault();
       return current ? choose(active) : open(select);

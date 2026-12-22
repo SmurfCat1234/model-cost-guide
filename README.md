@@ -31,7 +31,12 @@ Select a column heading to sort, then select it again to reverse. Bars sorts the
 
 ## Sharing comparisons
 
-Open **Select models** to compare any combination of models or versions. **Show all models** clears the selection and efficiency filter. **Efficient only** hides a result when another has a higher score at equal or lower cost, or the same score at lower cost. Missing effort results stay missing.
+Open **Select models** to compare any combination of models or versions. **Show all models** clears the selection and efficiency filter. **Efficient only** defaults to strict comparison across all providers. Open the gear for advanced settings. Editing a setting enables filtering. **Why hidden?** opens the same panel to inspect the alternative, score gap and savings for an excluded model.
+
+- The minimum score applies after effort, model and budget matching. The panel shows the least expensive result meeting that minimum.
+- Scope can restrict competitors to the same provider. This still uses benchmark API costs, even when comparing models offered in a subscription.
+- Strict mode removes lower scores at the same cost and higher costs for an equal or lower score. Exact ties stay. With a positive premium, keep options priced within the chosen percentage of the lowest cost for at least the same score. This includes equal-price options. A $0.685 result costs 16.1017% more than $0.590, so it needs 16.11% at 0.01% precision. The savings in the other direction are 13.87%.
+- Shared links preserve filters. Share images show the original selection. **Reset settings** restores strict rules and preserves selected models. Missing effort results stay missing.
 
 Open **Preview & save comparison image** on FrontierCode in **Same effort** mode when every selection has a result. The image includes every selected model in score order. For groups without a prebuilt score card, the browser creates a downloadable PNG locally. The image itself is not uploaded.
 
@@ -112,4 +117,4 @@ The date on each dataset refers to its snapshot. A scheduled check can leave the
 - Check vendor documentation for current policies and prices. Keep historical benchmarks at their original rates. Attribute each new dataset to a dated, public source.
 - Check AI Coding Daily and community reports for controlled usage tests. A Reddit post is a lead. Require independent verification before adding community data to a comparison.
 - Keep the December 19 usage snapshot separate. Add a distinct cohort for a new test protocol. Match the task, plan, effort, version, speed and repeat count. Record duration, both allowance changes, test date and promotion status. Separate rounded readings and missing limits. Exclude resets, holiday boosts and unknown conditions from standard usage comparisons.
-- Before publishing, run `node check-data.cjs` and `git diff --check`. The script checks the two CSV exports against chart inputs, validates the chart range and checks meter formats and duplicates. It cannot verify original sources. Review changes against the linked sources, exercise affected views in a browser and check the deployed files.
+- Before publishing, run `node check-efficiency.cjs`, `node check-data.cjs` and `git diff --check`. The script checks the two CSV exports against chart inputs, validates the chart range and checks meter formats and duplicates. It cannot verify original sources. Review changes against the linked sources, exercise affected views in a browser and check the deployed files.

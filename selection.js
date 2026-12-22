@@ -3,10 +3,11 @@
 function modelFilter(params,render){
   const panel=get('modelFilter'),list=get('modelList'),search=get('searchModels');
   const efficient=get('efficient'),selected=new Set(),items=new Map();
+  const settings=efficiencySettings(efficient,render);
   let current;
   function clear(){
     selected.clear();
-    efficient.checked=false;
+    settings.clear();
     search.value='';
   }
   function update(){
@@ -53,7 +54,7 @@ function modelFilter(params,render){
       list.append(label);items.set(name,input);
     }
     for(const name of requested)if(items.has(name))selected.add(name);
-    efficient.checked=initial&&params.get('efficient')==='1';
+    settings.init(k,initial?params:null);
   }
   search.oninput=update;
   get('resetModels').onclick=()=>{clear();render()};
@@ -67,19 +68,16 @@ function modelFilter(params,render){
     update();
     return selected.size?data.filter(r=>selected.has(r.model)):data;
   }
-  function frontier(rows,ranked){
-    const on=ranked&&efficient.checked;
-    const result=on?rows.filter(a=>!rows.some(b=>b.cost<=a.cost&&b.score>=a.score&&
-      (b.cost<a.cost||b.score>a.score))):rows;
+  function frontier(rows,ranked,format,price){
+    if(!ranked)return rows;
     const absent=[...selected].filter(name=>!rows.some(r=>r.model===name));
     const note=absent.length?'No matching result for '+absent.join(', ')+'. ':'';
-    get('selectionNote').textContent=note+(on?'Showing '+result.length+' of '+rows.length+' results.':'');
-    return result;
+    return settings.filter(rows,format,price,note);
   }
   function share(url){
     if(get('modelTools').hidden)return;
     for(const name of selected) url.searchParams.append('model',name);
-    if(efficient.checked)url.searchParams.set('efficient','1');
+    settings.share(url.searchParams);
   }
   return {clear,filter,frontier,share};
 }

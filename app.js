@@ -256,7 +256,7 @@ function draw() {
   // Preview the selection before applying the optional efficiency filter, as Copy link does.
   comparisonPreview(expanded && mode===0 && get('chosen').childElementCount>0 && rows.length===get('chosen').childElementCount,rows);
   const matched=rows.length;
-  rows=filterModels.frontier(rows,ranked);
+  rows=filterModels.frontier(rows,ranked,format,price);
   const max = Math.max(...rows.map(r => r.cost));
   const gap = (a,b) => Math.abs(a.score-b.score).toFixed(expanded?2:k===1?0:1)+(coding?' percentage points':' points');
   const summary=get('finding');
@@ -281,7 +281,7 @@ function draw() {
   get('resultTitle').textContent=['FrontierCode · Launch archive','Intelligence Index','Materials science','FrontierCode 2.0'][k];
   let insight;
   if(!rows.length){
-    insight=mode===0?'No selected model reports this effort. Try a different effort or reset the filters.':Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
+    insight=matched?'No results meet the minimum score. Lower it in efficiency settings or turn off Efficient only.':mode===0?'No selected model reports this effort. Try a different effort or reset the filters.':Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
   } else if(mode===1){
     const [a,b]=rows;
     const direction=a.score===b.score?'has the same score as B':'scores '+gap(a,b)+(a.score>b.score?' above':' below')+' B';

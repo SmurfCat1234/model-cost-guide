@@ -142,9 +142,9 @@ th .sortColumn:is(:hover,:focus-visible){color:var(--ink);text-decoration:underl
 #chosen button{padding:5px 9px;font-size:13px;min-height:34px;border-radius:18px;color:var(--ink)}
 #donePicking{color:var(--accent);margin-left:auto}
 #modelTools small{font-weight:400;font-size:13px;color:var(--sub)}
-.efficiency{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:3px 12px;min-height:44px;width:fit-content;cursor:pointer}
-#efficientLabel{color:var(--ink);font-size:16px;font-weight:620;white-space:nowrap}
-#modelTools #efficientHint{font-size:14px;line-height:1.45;text-wrap:pretty}
+.efficiency{display:grid;grid-template-columns:auto auto auto 1fr;align-items:center;gap:3px 10px;min-height:44px;width:fit-content}
+#efficientLabel{cursor:pointer;color:var(--ink);font-size:16px;font-weight:620;white-space:nowrap}
+#modelTools #efficientHint{cursor:pointer;color:var(--sub);font-weight:400;font-size:14px;line-height:1.45;text-wrap:pretty}
 #modelTools #efficient{
   appearance:none;display:flex;align-items:center;width:42px;height:24px;
   border:1px solid var(--sub);border-radius:18px;background:var(--track);padding:3px
@@ -161,7 +161,48 @@ th .sortColumn:is(:hover,:focus-visible){color:var(--ink);text-decoration:underl
   #modelTools #efficient{appearance:auto;width:22px;height:22px}
   #efficient::before{display:none}
 }
-#selectionNote:not(:empty){display:block;margin-top:6px;color:var(--accent)}
+#modelTools #selectionNote:not(:empty){display:block;color:var(--accent)}
+#effGear{color:var(--sub);background:none;border:1px solid transparent;padding:6px;min-height:34px;min-width:34px;margin-inline:-4px;border-radius:10px}
+#effGear .ico{width:19px;height:19px;stroke-width:1.7}
+#effGear:is(:hover,[aria-expanded=true]){background:var(--hover);color:var(--accent);border-color:var(--edge)}
+.effStatus,.effHead,.effEnd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#effWhy,#effReset{color:var(--accent);border:0;background:none;font-size:14px;min-height:32px;padding:4px}
+#effWhy{text-decoration:underline;text-underline-offset:3px}
+#effPanel{margin:8px 0 4px;padding:12px 16px;border-radius:14px;border:1px solid var(--edge);background:var(--well)}
+.effHead{justify-content:space-between;margin-bottom:8px}
+.effFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.effFields input{height:45px}
+.effFields label,#effReasons label{min-width:0}
+#modelTools #effExcluded-picker .brandMark{margin-right:7px}
+@media(min-width:781px) and (max-width:940px){
+  .effFields:has(#effCustomBox:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  body:has(#compare:not([hidden]) #effPanel:not([hidden])) #up{display:none}
+}
+#effPanel small:not(:empty),#effInfo:not(:empty){display:block;margin-top:10px;line-height:1.5}
+#effPanel #effError{color:var(--warn)}
+#effInfo{font-size:14px;color:var(--accent)}
+#effReasons:not([hidden]){display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr);gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.effRow{display:grid;grid-template-columns:1fr auto minmax(76px,auto);gap:12px;align-items:center;padding:6px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.effRow strong{font-weight:550;overflow-wrap:anywhere}
+.effRow b{font-weight:600;text-align:right;color:var(--score)}
+.effRow b:last-child{color:var(--cost)}
+#modelTools .effRow .brandMark{margin-right:8px}
+#effEvidence p{margin:8px 0;font-size:14px;color:var(--ink)}
+#effEvidence button{margin-top:10px;color:var(--accent);min-height:34px;padding:5px 10px}
+.effEnd{justify-content:flex-end;margin-top:6px}
+#effDone{color:var(--active);background:var(--selected);border:none}
+@media(max-width:780px){
+  #effReasons:not([hidden]){grid-template-columns:1fr;gap:8px}
+  #effPanel{padding:12px}
+}
+@media(max-width:520px){
+  .effRow{grid-template-columns:1fr auto;gap:2px}
+  .effRow strong{grid-column:1/-1}
+  .effRow b:first-of-type{text-align:left}
+  .effHead{font-size:14px}
+}
 .chart th:last-child,.chart td:last-child{width:14%;text-align:right;color:var(--accent)}
 .chart th:last-child .sortColumn{white-space:nowrap}
 @media(min-width:721px) and (max-width:900px){

@@ -23,15 +23,17 @@
 <script defer src="data.js?v=9"></script><script defer src="frontier.js?v=9"></script>
 <script defer src="brands.js?v=9"></script>
 <script defer src="sort.js?v=9"></script>
-<script defer src="selection.js?v=15"></script>
+<script defer src="efficiency.js?v=16"></script>
+<script defer src="efficiency-ui.js?v=16"></script>
+<script defer src="selection.js?v=16"></script>
 <script defer src="cards.js?v=14"></script>
 <script defer src="card-art.js?v=14"></script>
 <script defer src="preview.js?v=14"></script>
-<script defer src="app.js?v=14"></script><script defer src="plans.js?v=9"></script>
+<script defer src="app.js?v=16"></script><script defer src="plans.js?v=9"></script>
 <link rel="stylesheet" href="glass.css?v=9">
-<link rel="stylesheet" href="models.css?v=15">
+<link rel="stylesheet" href="models.css?v=16">
 <script defer src="usage.js?v=9"></script>
-<script defer src="menus.js?v=9"></script>
+<script defer src="menus.js?v=16"></script>
 <script defer src="engagement.js?v=12"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
@@ -70,12 +72,31 @@
 <div class="pickActions"><small>Check models to keep. Leave all unchecked to see every model.</small><button id="donePicking">Done</button></div>
 </details>
 <div class="selectionLine"><div id="chosen"></div><button id="allModels" hidden>Show all models</button></div>
-<label class="efficiency">
+<div class="efficiency">
 <input type="checkbox" role="switch" id="efficient" aria-labelledby="efficientLabel" aria-describedby="efficientHint">
-<span id="efficientLabel">Efficient only</span>
-<small id="efficientHint">Hide models that score lower at the same price or cost more for no gain.</small>
-</label>
-<small id="selectionNote" role="status"></small>
+<label id="efficientLabel" for="efficient">Efficient only</label>
+<button id="effGear" type="button" aria-label="Efficiency settings" aria-controls="effPanel" aria-expanded="false" title="Efficiency settings">
+<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.11 9.05 20.03 10.34 22.10 10.56 22.10 13.44 20.03 13.66 19.11 14.95 18.85 16.50 20.16 18.12 18.12 20.16 16.50 18.85 14.95 19.11 13.66 20.03 13.44 22.10 10.56 22.10 10.34 20.03 9.05 19.11 7.50 18.85 5.88 20.16 3.84 18.12 5.15 16.50 4.89 14.95 3.97 13.66 1.90 13.44 1.90 10.56 3.97 10.34 4.89 9.05 5.15 7.50 3.84 5.88 5.88 3.84 7.50 5.15 9.05 4.89 10.34 3.97 10.56 1.90 13.44 1.90 13.66 3.97 14.95 4.89 16.50 5.15 18.12 3.84 20.16 5.88 18.85 7.50Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+<label id="efficientHint" for="efficient">Hide models that score lower at the same price or cost more for no gain.</label>
+</div>
+<div class="effStatus"><small id="selectionNote" role="status"></small><button id="effWhy" aria-controls="effPanel" hidden>Why hidden?</button></div>
+<div id="effPanel" role="region" aria-label="Efficiency settings" hidden>
+<div class="effHead"><strong>Efficiency settings</strong><button id="effReset">Reset settings</button></div>
+<div class="effFields">
+<label>Compare within<select id="effScope"><option value="all">All providers</option><option value="provider">Each provider</option></select></label>
+<label>Allowed premium<select id="effPremium"><option value="0">Strict · 0%</option><option value="10">10%</option><option value="20">20%</option><option value="30">30%</option><option value="custom">Custom</option></select></label>
+<label id="effCustomBox" hidden>Custom premium (%)<input id="effCustom" type="number" min="0" max="1000000" step="0.01" placeholder="0" inputmode="decimal"></label>
+<label><span id="effMinLabel">Minimum score (%)</span><input id="effMin" type="number" min="0" max="100" step="0.01" placeholder="Any" inputmode="decimal"></label>
+</div>
+<small id="effError" role="alert"></small>
+<small id="effRule">Premium is measured from the cheapest qualifying result with an equal or higher score.</small>
+<div id="effInfo" role="status"></div>
+<div id="effReasons" hidden>
+<label>Why was this model hidden?<select id="effExcluded"></select></label>
+<div id="effEvidence" aria-live="polite"></div>
+</div>
+<div class="effEnd"><button id="effDone">Done</button></div>
+</div>
 <details id="cardPreview" hidden><summary>Preview &amp; save comparison image</summary>
 <small id="previewNote"></small><div id="previewBody" role="status"></div></details>
 </div>
@@ -99,7 +120,8 @@
 <p class="small" id="warning"></p>
 <details id="valueGuide"><summary>How to compare value</summary>
 <p><strong>Pts / $</strong> divides benchmark points by the cost of one attempt or task. A score of 45% at $0.50 gives 90 points per dollar. Select the heading for the highest ratio first. Cheap models can lead even with low scores. Compare within one benchmark only.</p>
-<p><strong>Efficient only</strong> keeps the Pareto frontier of the matching results. A result drops out if another costs no more and scores at least as high, with one strict improvement. Exact ties stay. The filter runs after effort and budget selection and before the ten-row preview.</p>
+<p><strong>Efficient only</strong> keeps the Pareto frontier of the matching results. A result drops out if another costs no more and scores at least as high, with one strict improvement. Exact ties stay. The filter runs after effort and budget selection and before the ten-row preview. Open the gear to set a minimum score, compare within each provider or inspect a hidden result.</p>
+<p>A positive premium keeps results within that percentage of the cheapest option that reaches the same score or higher. At a 20% premium, a $0.60 result qualifies against a $0.50 alternative. Strict mode also hides lower scores at exactly the same price. The minimum applies first. Missing efforts never count as zero.</p>
 <p>For a fixed budget, use “Best under a cost limit” and sort by score. The best-effort views select each model’s highest score before calculating its ratio. Neither measure predicts accepted fixes or subscription usage. Small differences may reflect test noise.</p></details>
 <details id="rankGuide">
 <summary>Why do rankings and prices differ?</summary>
