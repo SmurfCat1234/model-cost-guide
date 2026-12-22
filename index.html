@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://smurfcat1234.github.io/model-cost-guide/">
+<meta name="google-site-verification" content="SOlrkY6BcKLmmb7HJ78pf0SsXw_V1G9AgCbOWODBzmY" />
 <title>Compare AI coding models and costs</title>
 <meta name="description" content="Compare Claude, GPT and Gemini on coding tasks. Check API prices, monthly plans and usage limits.">
 <meta property="og:type" content="website">
@@ -28,14 +30,14 @@
 <link rel="stylesheet" href="models.css?v=12">
 <script defer src="usage.js?v=9"></script>
 <script defer src="menus.js?v=9"></script>
-<script defer src="engagement.js?v=9"></script>
+<script defer src="engagement.js?v=12"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
 <div class="mast">
 <header><div class="intro"><div>
 <h1>Compare AI models and plans</h1>
-<small>Data snapshot · December 21, 2026 · USD</small>
+<small>Data snapshot · December 21, 2026 · USD · <a href="history.html">Trends &amp; updates</a></small>
 </div>
 <div class="tools"><a class="star" href="https://github.com/SmurfCat1234/model-cost-guide" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub to star this project"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.2L7 14.3l-5-4.9 6.9-1Z"/></svg>Star on GitHub <b id="stars" hidden></b></a>
 <button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></div></div>
@@ -228,7 +230,7 @@
 <details><summary>How to compare plans fairly</summary><p>Identify the tool you need, then compare its limits with the work you do. For occasional use, check model access and file limits. For coding, record the hours lost to limits, how many changes passed review and how often you had to fix them. The same dollar price buys different kinds of access.</p></details>
 </section>
 <section id="api"><h2>API prices</h2>
-<p>USD per million tokens at standard rates. Cache writes, storage and tools cost extra where applicable. Enter counts for <strong>one API request</strong>. New and cached input are separate. For a batch, price each call individually.</p>
+<p><a href="history.html#track">Price history</a> · USD per million tokens at standard rates. Cache writes, storage and tools cost extra where applicable. Enter counts for <strong>one API request</strong>. New and cached input are separate. For a batch, price each call individually.</p>
 <div class="inputs"><label>New input tokens<input type="number" min="0" value="10000" id="newTokens"></label><label>Cached input tokens<input type="number" min="0" value="0" id="cached"></label><label>Output tokens<input type="number" min="0" value="2000" id="output"></label></div>
 <div class="pills" id="examples" aria-label="Sample requests"><button>Short request</button><button>300K input</button><button>300K with 90% cached</button></div>
 <p id="invalid" role="status"></p>

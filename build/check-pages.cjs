@@ -6,7 +6,11 @@ const out=process.argv.includes('--sample')?'_sample':'_site';
 const read=path=>fs.readFileSync(out+'/'+path,'utf8');
 const home=read('index.html');
 assert(home.includes('name="comparison-cards"'));
-for(const [,asset] of home.matchAll(/(?:src|href)="([\w-]+\.(?:js|css))\?/g))assert(read(asset).length>0,asset);
+for(const [file,url] of [['index.html',root],['history.html',root+'history.html']]){
+  assert(read(file).includes('rel="canonical" href="'+url+'"'));
+  assert(read('sitemap.xml').includes('<loc>'+url+'</loc>'));
+  for(const [,asset] of read(file).matchAll(/(?:src|href)="([\w-]+\.(?:js|css))\?/g))assert(read(asset).length>0,asset);
+}
 const data=read('frontier.csv').trim().split(/\r?\n/).slice(1).map(line=>{
   const [model,level]=line.split(',');
   return {model,level};

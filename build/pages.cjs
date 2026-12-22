@@ -73,7 +73,7 @@ async function build(){
   for(const row of read('benchmarks.csv').split(/\r?\n/).slice(1))assert(models.includes(row.split(',')[1]));
   await prepare(models);
   fs.mkdirSync(out,{recursive:true});
-  for(const file of fs.readdirSync('.').filter(f=>/\.(css|js|csv|svg|png)$/.test(f)||f==='.nojekyll')){
+  for(const file of fs.readdirSync('.').filter(f=>/\.(css|js|csv|svg|png)$/.test(f)||['.nojekyll','history.html','sitemap.xml'].includes(f))){
     fs.copyFileSync(file,path.join(out,file));
   }
   fs.cpSync('marks',path.join(out,'marks'),{recursive:true});

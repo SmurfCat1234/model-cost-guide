@@ -95,6 +95,12 @@ Run `node check-engagement.cjs` to test with a fake clock and an in-memory recor
 
 ## Data updates
 
+[Trends and updates](https://smurfcat1234.github.io/model-cost-guide/history.html) separates release comparisons, launch prices and changes to a single model over time. Dates are observation dates. Rates cover the base tier only.
+
+- After verifying changes to FrontierCode Main or API base prices, run `node build/snapshot.cjs --record YYYY-MM-DD "Short description of the change."` once for the reviewed batch. Review the generated snapshot, bump the snapshots.js version in history.html and run `node build/snapshot.cjs`. The Pages build checks that the latest archive matches both datasets.
+- Update the version list for new releases and add other material changes to the update log with dated sources. Preserve earlier entries. For new benchmark protocols, start a separate series.
+- Search engines can use [sitemap.xml](sitemap.xml). Only the guide and history page are listed. Generated preview links keep their noindex directive.
+
 Use **Bars** to compare values or [**Plot**](https://smurfcat1234.github.io/model-cost-guide/?chart=plot#compare) to explore score versus cost. The plot uses linear axes. The selection menu reaches overlapping points. Shared links preserve the view and filters.
 
 The date on each dataset refers to its snapshot. A scheduled check can leave the site unchanged. This site does not stream live prices.

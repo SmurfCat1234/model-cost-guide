@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI model price history and coding scores by version</title>
+<meta name="description" content="Compare Opus, Sonnet, GPT Sol and Astra releases at the same effort. Check standard API prices, dated FrontierCode results and the update log.">
+<link rel="canonical" href="https://smurfcat1234.github.io/model-cost-guide/history.html">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="models.css?v=12">
+<link rel="stylesheet" href="history.css?v=1">
+<script defer src="brands.js?v=9"></script>
+<script defer src="snapshots.js?v=1"></script>
+<script defer src="history.js?v=1"></script>
+<script defer src="engagement.js?v=12"></script>
+</head><body><main>
+<div class="back"><a href="./#compare">← Model comparison</a><a href="#updates">Update log ↓</a></div>
+<h1>Prices and performance over time</h1>
+<p>Did a newer model score higher? Did it cost less to run?</p>
+<section>
+<h2>Compare releases</h2>
+<p>One <a href="https://cognition.com/frontiercode">FrontierCode 2.0 Main</a> snapshot, <span id="date"></span>. Versions run from oldest to newest. Scores use a 0–100 scale. The longest cost bar marks the most expensive result shown.</p>
+<div class="filters">
+<label>Model family<select id="family"><option>Opus</option><option>Sonnet</option><option>GPT Sol</option><option>GPT Astra</option></select></label>
+<label>Effort<select id="effort"></select></label>
+</div>
+<div id="release" aria-live="polite"></div>
+<p id="gap"></p>
+<small>Score is a weighted benchmark result. Cost covers one attempt. Tools and token use vary. A matching effort name does not guarantee equal compute or subscription usage.</small>
+</section>
+<section>
+<h2>Claude launch prices</h2>
+<p>Standard USD per million tokens at release. Select a date for the announcement.</p>
+<div class="rate"><b>2026</b><b>Model</b><b>Input</b><b>Output</b></div>
+<div class="rate"><a href="https://www.anthropic.com/news/claude-opus-4-8">May 28</a><span>Opus 4.8</span><b>$5</b><b>$25</b></div>
+<div class="rate"><a href="https://www.anthropic.com/news/claude-opus-5">Jul 24</a><span>Opus 5</span><b>$5</b><b>$25</b></div>
+<div class="rate"><a href="https://www.anthropic.com/claude-opus-5-5">Sep 22</a><span>Opus 5.5</span><b>$4</b><b>$20</b></div>
+<div class="rate"><a href="https://www.anthropic.com/claude-sonnet-5-5">Sep 28</a><span>Sonnet 5.5</span><b>$2</b><b>$10</b></div>
+<div class="rate"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Dec 21</a><span>Opus 5.6</span><b>$4</b><b>$20</b></div>
+<div class="rate"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Dec 21</a><span>Sonnet 5.6</span><b>$2</b><b>$10</b></div>
+<p>Opus and Sonnet kept the same token prices from 5.5 to 5.6. At Medium, the cost per coding attempt fell for Opus and rose for Sonnet in the December 21 snapshot.</p>
+</section>
+<section id="track">
+<h2>Track a single model</h2>
+<p id="coverage"></p>
+<div class="filters">
+<label>Measure<select id="measure"><option>API prices</option><option>FrontierCode</option></select></label>
+<label>Model<select id="model"></select></label>
+<label id="levelLabel">Effort<select id="level"></select></label>
+</div>
+<div id="archive" aria-live="polite"></div>
+<small id="units"></small>
+</section>
+<section id="updates">
+<h2>Update log</h2>
+<ul id="notes"></ul>
+<ul>
+<li><time>2026-12-21</time> Added <a href="https://github.com/SmurfCat1234/model-cost-guide/commit/e8267c4">shareable previews</a> and <a href="https://github.com/SmurfCat1234/model-cost-guide/commit/5f190c1">model filters and efficiency sorting</a>.</li>
+<li><time>2026-12-21</time> Switched to <a href="https://github.com/SmurfCat1234/model-cost-guide/commit/5ebba7a">Cognition’s full leaderboard</a>. The <a href="./?test=code#compare">launch chart</a> uses different prices for some models.</li>
+</ul>
+<p><a href="./#usage">Subscription readings</a> have their own dates. Usage during promotions can differ from regular allowances.</p>
+<a href="frontier.csv" download>Download latest benchmark CSV</a> · <a href="https://github.com/SmurfCat1234/model-cost-guide/commits/main/">All changes</a>
+</section>
+<small id="analyticsNotice" hidden>GoatCounter measures visits and visible time in ranges. <a href="./#sources">Details</a></small>
+<noscript>Turn on JavaScript for the comparison charts or download the CSV above.</noscript>
+</main></body></html>

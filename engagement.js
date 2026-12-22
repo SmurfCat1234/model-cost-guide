@@ -18,10 +18,11 @@
       stars.hidden = false;
     } catch { /* The link works even if the API is blocked. */ }
   }
-  showStars();
+  const historyPage=location.pathname==='/model-cost-guide/history.html';
+  if(!historyPage)showStars();
   let checked = Date.now();
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && Date.now()-checked>30000) {
+    if (!historyPage && !document.hidden && Date.now()-checked>30000) {
       checked=Date.now();
       showStars();
     }
@@ -34,7 +35,8 @@
   const sections = new Map(Object.entries({
     compare:'Models', plans:'Plans', usage:'Usage', api:'API prices', holiday:'Holiday', sources:'Sources'
   }));
-  const models = new Set(datasets.flat().map(row=>row.model));
+  if(historyPage)sections.set('history','Trends and updates');
+  const models = new Set(historyPage?[]:datasets.flat().map(row=>row.model));
   let origin='';
   try {
     const from = new URL(document.referrer);
@@ -86,13 +88,13 @@
   }
   function routeView(){
     if(document.hidden)return;
-    const id=document.querySelector('nav a[aria-current]')?.hash.slice(1);
+    const id=historyPage?'history':document.querySelector('nav a[aria-current]')?.hash.slice(1);
     if(!sections.has(id))return;
     if(current!==id){
       pause();
       current=id;
       lastChoice='';
-      send('/model-cost-guide/#'+id,sections.get(id));
+      send(historyPage?location.pathname:'/model-cost-guide/#'+id,sections.get(id));
     }
     if(since===null){
       since=performance.now();
