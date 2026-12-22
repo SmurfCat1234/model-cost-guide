@@ -349,13 +349,15 @@ get('share').onclick=async()=>{
   }
   if(plot)url.searchParams.set('chart','plot');
   url.hash='compare';
+  const link=document.querySelector('meta[name="comparison-cards"]')?shareCards.link(url,datasets[dataIndex()]):url;
   const result=get('copyResult');
   try {
-    await navigator.clipboard.writeText(url.href);
-    result.textContent='Comparison link copied.';
+    await navigator.clipboard.writeText(link.href);
+    result.textContent=link.pathname.endsWith('/picks/comparison.html')?
+      'Link copied. This selection uses a general preview.':'Comparison link copied.';
   } catch {
     const field=document.createElement('input');
-    field.readOnly=true;field.value=url.href;field.setAttribute('aria-label','Comparison link');
+    field.readOnly=true;field.value=link.href;field.setAttribute('aria-label','Comparison link');
     result.replaceChildren(field);field.select();
   }
 };

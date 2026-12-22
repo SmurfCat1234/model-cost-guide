@@ -1,0 +1,47 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {link}=require('../cards.js');
+const root='https://smurfcat1234.github.io/model-cost-guide/';
+const out=process.argv.includes('--sample')?'_sample':'_site';
+const read=path=>fs.readFileSync(out+'/'+path,'utf8');
+const home=read('index.html');
+assert(home.includes('name="comparison-cards"'));
+for(const [,asset] of home.matchAll(/(?:src|href)="([\w-]+\.(?:js|css))\?/g))assert(read(asset).length>0,asset);
+const data=read('frontier.csv').trim().split(/\r?\n/).slice(1).map(line=>{
+  const [model,level]=line.split(',');
+  return {model,level};
+});
+const a='Opus 5.6',b='GPT-6.3 Astra',models=[...new Set(data.map(r=>r.model))];
+function check(query,expected){
+  const url=link(new URL('?'+query+'#compare',root),data);
+  assert.equal(url.search,'?'+query);
+  assert.equal(url.hash,'#compare');
+  const file=url.href.slice(root.length).split('?')[0];
+  assert.equal(file,'s/'+expected+'.html');
+  const html=read(file);
+  assert(html.includes('property="og:image" content="'+root+'s/'+expected+'.jpg"'));
+  assert(!html.includes('Sonnet 5.6'));
+  return html;
+}
+const suffix='gpt-6-3-astra--opus-5-6';
+const params=new URLSearchParams({test:'frontier',view:'effort',effort:'Medium'});
+params.append('model',a);params.append('model',b);
+const pair=check(params.toString(),'medium/'+suffix);
+assert(pair.includes(a)&&pair.includes(b)&&pair.includes('55.99%')&&pair.includes('35.3%'));
+check(new URLSearchParams({test:'frontier',view:'pair',a:b,b:a,ea:'High',eb:'Medium'}).toString(),'picks/'+suffix);
+check('test=general&'+params.toString().split('&').slice(1).join('&'),'picks/'+suffix);
+let pages=0;
+for(const dir of fs.readdirSync(out+'/s')){
+  const files=fs.readdirSync(out+'/s/'+dir);
+  const images=new Set(files.filter(f=>f.endsWith('.jpg')));
+  for(const file of files.filter(f=>f.endsWith('.html'))){
+    assert(images.delete(file.replace(/\.html$/,'.jpg')),file);
+    pages++;
+  }
+  assert.equal(images.size,0);
+}
+if(out==='_site'){
+  const total=models.length;
+  assert(pages>=total*(total-1)*(total-2)/6);
+}
+console.log(pages+' preview pages with corresponding images checked.');

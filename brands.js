@@ -45,4 +45,5 @@ function decorateCell(cell,model){
   cell.classList.add('named');
   mark(cell,model,true);
 }
-document.querySelectorAll('.windows tbody td:first-child').forEach(td=>decorateCell(td,td.textContent));
+if(typeof module!=='undefined')module.exports=brandFor;
+else document.querySelectorAll('.windows tbody td:first-child').forEach(td=>decorateCell(td,td.textContent));

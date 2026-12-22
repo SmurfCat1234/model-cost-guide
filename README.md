@@ -29,6 +29,16 @@ Select a column heading to sort, then select it again to reverse. Bars sorts the
 - [Usage](https://smurfcat1234.github.io/model-cost-guide/#usage) — Filter 54 third-party measurements by provider, tier and effort, including [10 Gemini results](https://smurfcat1234.github.io/model-cost-guide/?provider=google#usage). A separate table covers all plan providers and legacy Cursor accounts. Adjust a personal meter change during Claude’s holiday promotion.
 - [API prices](https://smurfcat1234.github.io/model-cost-guide/#api) — Compare 31 direct API rate rows across 10 providers. Model names link to published rates. Extra fees and cache writes are excluded.
 
+## Sharing comparisons
+
+Click **Copy link** after choosing models. GitHub Pages serves a static HTML preview with a JPEG. A browser opens the comparison with the original query, including the benchmark, effort, budget, filters, sort and chart. Copying the address bar instead uses the site's default preview.
+
+- All one-, two- and three-model selections get named artwork. Any subset of the ten models in [the core list](cards.js) also gets named artwork.
+- For FrontierCode, matching effort levels show scores and costs for one or two models and core groups of up to four. Mixed efforts, other benchmarks and larger supported sets show names only. Cards describe the selection, independent of sort order or the efficiency filter.
+- Other groups use a general preview. The shared comparison still opens with every selection. Old links continue to work. A platform may cache previously shared previews.
+
+The Pages workflow builds previews on pushes to main. To preview locally, install `@napi-rs/canvas@0.1.100` in the build directory and run `node build/pages.cjs --sample`. The sample only renders five example models and their subsets. Run without the flag in a clean checkout to build the full site. Generated files are deployment artifacts and stay out of Git.
+
 ## Compare sources
 
 The [default table](https://smurfcat1234.github.io/model-cost-guide/) shows the ten highest scores for Medium. [Show all 31](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=effort&effort=Medium&rows=all#compare) expands that same set. Each score is the Main weighted score. Cost breaks exact ties. Summary cards and the plot cover every qualifying row, even when the table is collapsed.
