@@ -3,7 +3,6 @@
 function modelFilter(params,render){
   const panel=get('modelFilter'),list=get('modelList'),search=get('searchModels');
   const efficient=get('efficient'),selected=new Set(),items=new Map();
-  const groups=Object.entries(shareCards.presets);
   let current;
   function clear(){
     selected.clear();
@@ -20,9 +19,6 @@ function modelFilter(params,render){
     }
     get('noMatches').hidden=count>0;
     get('selectionCount').textContent=selected.size?selected.size+' selected':'All '+items.size;
-    for(const [id,names] of groups){
-      get(id).setAttribute('aria-pressed',selected.size===names.length&&names.every(n=>selected.has(n)));
-    }
     get('allModels').hidden=!selected.size;
     const chips=get('chosen');
     chips.replaceChildren();
@@ -58,17 +54,10 @@ function modelFilter(params,render){
     }
     for(const name of requested)if(items.has(name))selected.add(name);
     efficient.checked=initial&&params.get('efficient')==='1';
-    for(const [id,names] of groups)get(id).hidden=!names.every(name=>items.has(name));
-    get('compareFour').hidden=groups.every(([id])=>get(id).hidden);
   }
   search.oninput=update;
   get('resetModels').onclick=()=>{clear();render()};
   get('allModels').onclick=()=>{clear();render();get('pickModels').focus()};
-  for(const [id,names] of groups){
-    const button=get(id);
-    button.title=names.join(' · ');
-    button.onclick=()=>{clear();names.forEach(name=>selected.add(name));render()};
-  }
   get('donePicking').onclick=()=>{panel.open=false;get('pickModels').focus()};
   efficient.onchange=render;
   function filter(k,data,ranked){
@@ -84,7 +73,7 @@ function modelFilter(params,render){
       (b.cost<a.cost||b.score>a.score))):rows;
     const absent=[...selected].filter(name=>!rows.some(r=>r.model===name));
     const note=absent.length?'No matching result for '+absent.join(', ')+'. ':'';
-    get('selectionNote').textContent=note+(on?result.length+' of '+rows.length+' results on the cost–score frontier.':'');
+    get('selectionNote').textContent=note+(on?'Showing '+result.length+' of '+rows.length+' results.':'');
     return result;
   }
   function share(url){

@@ -31,17 +31,17 @@ Select a column heading to sort, then select it again to reverse. Bars sorts the
 
 ## Sharing comparisons
 
-Use **Compare 4** to switch between Claude, GPT and Gemini, the original Opus/Sonnet/Sol/Astra group, and two groups comparing Claude or GPT versions. Adjust any group with **Select models**. Missing effort results stay missing.
+Open **Select models** to compare any combination of models or versions. **Show all models** clears the selection and efficiency filter. **Efficient only** hides a result when another has a higher score at equal or lower cost, or the same score at lower cost. Missing effort results stay missing.
 
 Open **Preview & save comparison image** on FrontierCode in **Same effort** mode when every selection has a result. The image includes every selected model in score order. For groups without a prebuilt score card, the browser creates a downloadable PNG locally. The image itself is not uploaded.
 
 Click **Copy link** after choosing models. GitHub Pages serves a static HTML preview with a JPEG. A browser opens the comparison with the original query, including the benchmark, effort, budget, filters, sort and chart. Copying the address bar instead uses the site's default preview.
 
 - All one-, two- and three-model selections get named artwork. Any subset of the ten models in [the core list](cards.js) also gets named artwork.
-- For FrontierCode, matching effort levels show scores and costs for one or two models and core groups of up to four, including the GPT versions preset and its subsets. Mixed efforts, other benchmarks and larger supported sets show names only. Cards describe the selection, independent of sort order or the efficiency filter.
+- For FrontierCode, matching effort levels show scores and costs for one or two models and core groups of up to four, including the GPT versions group and its subsets. Mixed efforts, other benchmarks and larger supported sets show names only. Cards describe the selection, independent of sort order or the efficiency filter.
 - Other groups use a general preview. The shared comparison still opens with every selection. Old links continue to work. A platform may cache previously shared previews.
 
-The Pages workflow builds previews on pushes to main. To preview locally, install `@napi-rs/canvas@0.1.100` in the build directory and run `node build/pages.cjs --sample`. The sample renders example groups and the four presets. Run `node check-groups.cjs` with Playwright and Chromium to exercise presets, links and image downloads. Run without the flag in a clean checkout to build the full site. Generated files are deployment artifacts and stay out of Git.
+The Pages workflow builds previews on pushes to main. To preview locally, install `@napi-rs/canvas@0.1.100` in the build directory and run `node build/pages.cjs --sample`. The sample renders example groups and four reference selections. Run `node check-groups.cjs` with Playwright and Chromium to exercise model selection, links and image downloads. Run without the flag in a clean checkout to build the full site. Generated files are deployment artifacts and stay out of Git.
 
 ## Compare sources
 

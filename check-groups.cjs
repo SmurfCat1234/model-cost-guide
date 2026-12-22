@@ -29,11 +29,18 @@ async function copied(){
 }
 const {presets}=require('./cards.js');
 await p.goto(root);
+assert.equal(await p.locator('#compareFour,#crossFour,#quickFour,#claudeFour,#gptFour').count(),0);
+assert.equal(await p.locator('#chosen button').count(),0);
+assert(!await p.isChecked('#efficient'));
 const preview=p.locator('#previewBody img');
 let levels=0;
 for(const [id,names] of Object.entries(presets)){
-  await p.click('#'+id);
-  assert.equal(await p.getAttribute('#'+id,'aria-pressed'),'true');
+  if(await p.isVisible('#allModels'))await p.click('#allModels');
+  await p.click('#pickModels');
+  for(const name of names){
+    await p.locator('#modelList label').filter({hasText:name}).locator('input').check();
+  }
+  await p.click('#donePicking');
   assert.deepEqual((await p.locator('#rows td:first-child').allTextContents()).sort(),[...names].sort());
   await p.click('#cardPreview summary');
   for(const level of ['Low','High','Xhigh','Max','Medium']){
@@ -61,7 +68,7 @@ for(const [id,names] of Object.entries(presets)){
   assert.equal(await p.locator('.dot').count(),4);
   const href=await copied();
   assert(href.includes('/s/medium/'));
-  assert.equal(await p.getAttribute('#'+id,'aria-pressed'),'true');
+  assert.equal(await p.locator('#chosen button').count(),names.length);
   await p.click('#bars');
 }
 await p.click('#allModels');
@@ -80,6 +87,6 @@ assert.equal(download.suggestedFilename(),'frontiercode-medium.png');
 assert((await copied()).includes('/picks/comparison.html'));
 assert.equal(await p.locator('#chosen button').count(),5);
 assert.deepEqual(errors,[]);
-console.log(levels+' numeric preset cards, 1 missing result, 16 layouts, 5 share round trips and custom PNG passed.');
+console.log(levels+' numeric cards, 1 missing result, 16 layouts, 5 share round trips and custom PNG passed.');
 }finally{await b.close()}
 })();

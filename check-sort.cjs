@@ -54,19 +54,33 @@ const {chromium}=require('playwright');
     }
     await page.goto(base);
     await page.click('#pickModels');
-    await page.click('#quickFour');
+    for(const name of ['Opus 5.6','Sonnet 5.6','GPT-6.2 Sol','GPT-6.3 Astra']){
+      await page.locator('#modelList label').filter({hasText:name}).locator('input').check();
+    }
     await page.click('#donePicking');
     await page.click('#valueUnit button');
     const modelNames=()=>page.locator('#rows td:first-child').allTextContents();
     assert.deepEqual(await modelNames(),['Sonnet 5.6','GPT-6.2 Sol','Opus 5.6','GPT-6.3 Astra']);
     await page.click('#plot');
     assert.equal(await page.locator('#space .dot').count(),4);
-    await page.check('#efficient');
+    const efficient=page.getByRole('switch',{name:'Efficient only'});
+    await efficient.focus();
+    await page.keyboard.press('Space');
+    assert(await efficient.isChecked());
     await page.click('#share');
     await page.goto(await page.evaluate(()=>window.copied));
     assert.equal(await page.locator('#space .dot').count(),2);
     await page.click('#bars');
     assert.deepEqual(await modelNames(),['Sonnet 5.6','Opus 5.6']);
+    assert(await efficient.isChecked());
+    await page.click('#efficientLabel');
+    assert.equal(await page.locator('#rows tr').count(),4);
+    await page.click('#efficientHint');
+    assert.equal(await page.locator('#rows tr').count(),2);
+    await page.click('#allModels');
+    assert(!await efficient.isChecked());
+    assert.equal(await page.locator('#chosen button').count(),0);
+    assert(await page.locator('#allModels').isHidden());
     await page.goto(base+'?provider=google#usage');
     assert.equal(await page.locator('#measures tr').count(),10);
     await page.selectOption('#usageProvider','Cursor');

@@ -122,11 +122,11 @@ th .sortColumn:is(:hover,:focus-visible){color:var(--ink);text-decoration:underl
   .api th:first-child .sortColumn,#meter th:first-child .sortColumn{align-items:start;margin-left:0}
   .chart .sortColumn{gap:3px}
 }
-#modelFilter{margin:0;border-color:var(--edge)}
+#modelFilter{margin:10px 0 0;border-color:var(--edge)}
 #modelFilter summary{font-size:15px;color:var(--ink)}
 #selectionCount{margin-left:6px;color:var(--accent);font-size:14px}
-.pickActions,#chosen,.efficiency,#modelList label{display:flex;align-items:center;gap:8px}
-.pickActions,#chosen,.efficiency{flex-wrap:wrap}
+.pickActions,.selectionLine,#modelList label{display:flex;align-items:center;gap:8px}
+.pickActions,.selectionLine{flex-wrap:wrap}
 .pickActions{justify-content:space-between}
 #searchModels{min-width:130px;flex:1;margin:0}
 #modelList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr));gap:4px;margin:10px 0;padding:3px;max-height:260px;overflow:auto;overscroll-behavior:contain}
@@ -135,11 +135,32 @@ th .sortColumn:is(:hover,:focus-visible){color:var(--ink);text-decoration:underl
 #modelList label:has(:checked){color:var(--ink);background:var(--track)}
 #modelTools input[type=checkbox]{margin:0;flex:none;width:17px;height:17px;accent-color:var(--accent)}
 #modelTools .brandMark{margin:0;width:20px;height:20px}
-#chosen:not(:empty){margin:6px 0 14px}
+#chosen{display:contents}
+.selectionLine:has(#chosen:not(:empty)){margin:4px 0 12px}
+#allModels{font-size:14px;min-height:34px;padding:4px 8px;color:var(--accent);border-color:transparent;background:none}
+#allModels:hover{text-decoration:underline;text-underline-offset:3px}
 #chosen button{padding:5px 9px;font-size:13px;min-height:34px;border-radius:18px;color:var(--ink)}
 #donePicking{color:var(--accent);margin-left:auto}
-.efficiency{color:var(--ink);cursor:pointer;width:fit-content}
 #modelTools small{font-weight:400;font-size:13px;color:var(--sub)}
+.efficiency{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:3px 12px;min-height:44px;width:fit-content;cursor:pointer}
+#efficientLabel{color:var(--ink);font-size:16px;font-weight:620;white-space:nowrap}
+#modelTools #efficientHint{font-size:14px;line-height:1.45;text-wrap:pretty}
+#modelTools #efficient{
+  appearance:none;display:flex;align-items:center;width:42px;height:24px;
+  border:1px solid var(--sub);border-radius:18px;background:var(--track);padding:3px
+}
+#efficient::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink)}
+#modelTools #efficient:checked{background:var(--selected);border-color:var(--selected)}
+#efficient:checked::before{transform:translateX(18px);background:var(--active)}
+#efficient:checked + #efficientLabel,.efficiency:hover #efficientLabel{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  #efficient::before{transition:transform .16s ease,background-color .16s ease}
+  #modelTools #efficient{transition:background-color .16s ease,border-color .16s ease}
+}
+@media(forced-colors:active){
+  #modelTools #efficient{appearance:auto;width:22px;height:22px}
+  #efficient::before{display:none}
+}
 #selectionNote:not(:empty){display:block;margin-top:6px;color:var(--accent)}
 .chart th:last-child,.chart td:last-child{width:14%;text-align:right;color:var(--accent)}
 .chart th:last-child .sortColumn{white-space:nowrap}
@@ -151,7 +172,7 @@ th .sortColumn:is(:hover,:focus-visible){color:var(--ink);text-decoration:underl
   .chart th:last-child,.chart td:last-child{width:18%;padding-left:1px}
   .chart th .sortColumn{font-size:12px;gap:2px}
   .chart th:last-child .sortColumn{white-space:normal}
-  .efficiency small{width:100%}
+  #modelTools #efficientHint{grid-column:1/-1}
   .chart td:nth-child(n+2){white-space:nowrap;font-size:clamp(11px,3.2vw,14px)}
   #modelList{grid-template-columns:repeat(2,minmax(0,1fr))}
   #modelList label{padding:7px 4px;gap:5px;font-size:13px}
@@ -185,20 +206,7 @@ th .sortColumn:is(:hover,:focus-visible){color:var(--ink);text-decoration:underl
   .allowances td.named>.brandMark{position:static;transform:none;margin-right:4px}
   .allowances small{font-size:12px}
 }
-#compareFour,.selectionLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#compareFour{margin:4px 0 12px}
-#compareFour strong{font-size:14px;margin-right:4px}
-#compareFour button,#allModels{font-size:13px;min-height:36px;padding:6px 11px}
-#compareFour [aria-pressed=true]{background:var(--selected);color:var(--active);border-color:var(--selected)}
-#allModels{margin:6px 0 14px;color:var(--accent);border-color:transparent;background:none}
 #cardPreview{margin:10px 0 0;border-top:1px solid var(--line)}
 #cardPreview summary{color:var(--accent);font-size:14px}
 #previewBody{margin:12px auto 0;max-width:680px}
 #previewBody img{display:block;width:100%;height:auto;margin-bottom:10px;border-radius:12px}
-@media(max-width:760px){
-  #compareFour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  #compareFour strong{grid-column:1/-1}
-  #compareFour button{align-self:stretch;justify-content:center;white-space:normal;line-height:1.3;padding:6px;font-size:13px}
-  .selectionLine{gap:0}
-  .selectionLine #allModels{margin:0 0 8px}
-}
