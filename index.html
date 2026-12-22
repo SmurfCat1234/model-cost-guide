@@ -23,11 +23,13 @@
 <script defer src="data.js?v=9"></script><script defer src="frontier.js?v=9"></script>
 <script defer src="brands.js?v=9"></script>
 <script defer src="sort.js?v=9"></script>
-<script defer src="selection.js?v=9"></script>
-<script defer src="cards.js?v=10"></script>
-<script defer src="app.js?v=13"></script><script defer src="plans.js?v=9"></script>
+<script defer src="selection.js?v=14"></script>
+<script defer src="cards.js?v=14"></script>
+<script defer src="card-art.js?v=14"></script>
+<script defer src="preview.js?v=14"></script>
+<script defer src="app.js?v=14"></script><script defer src="plans.js?v=9"></script>
 <link rel="stylesheet" href="glass.css?v=9">
-<link rel="stylesheet" href="models.css?v=13">
+<link rel="stylesheet" href="models.css?v=14">
 <script defer src="usage.js?v=9"></script>
 <script defer src="menus.js?v=9"></script>
 <script defer src="engagement.js?v=12"></script>
@@ -61,15 +63,24 @@
 <span class="mobileEffort">Reasoning effort</span><div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
 <button id="share"><svg class="ico share" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2m-3-4a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/></svg>Copy link</button></div><div id="copyResult" role="status"></div>
 <div id="modelTools">
+<div id="compareFour" role="group" aria-label="Four-model comparisons">
+<strong>Compare 4</strong>
+<button id="crossFour">Claude, GPT &amp; Gemini</button>
+<button id="quickFour">Opus, Sonnet, Sol &amp; Astra</button>
+<button id="claudeFour">Claude versions</button>
+<button id="gptFour">GPT versions</button>
+</div>
 <details id="modelFilter"><summary id="pickModels">Select models <span id="selectionCount"></span></summary>
 <div class="pickActions"><input type="search" id="searchModels" placeholder="Search models" aria-label="Search models">
-<button id="quickFour">Opus + Sonnet + Sol + Astra</button><button id="resetModels">Reset filters</button></div>
+<button id="resetModels">Reset filters</button></div>
 <div id="modelList" role="group" aria-label="Include models"></div><p id="noMatches" hidden>No matching model names.</p>
 <div class="pickActions"><small>Check models to keep. Leave all unchecked to see every model.</small><button id="donePicking">Done</button></div>
 </details>
-<div id="chosen"></div>
+<div class="selectionLine"><div id="chosen"></div><button id="allModels" hidden>Show all models</button></div>
 <label class="efficiency"><input type="checkbox" id="efficient">Efficient only <small>Hide results if a cheaper option scores at least as high, or a higher score costs the same.</small></label>
 <small id="selectionNote" role="status"></small>
+<details id="cardPreview" hidden><summary>Preview &amp; save comparison image</summary>
+<small id="previewNote"></small><div id="previewBody" role="status"></div></details>
 </div>
 <div id="pair" hidden><div class="inputs" id="first"><label>Model A<select id="a"></select></label><label id="eaLabel">Effort A<select id="ea"></select></label></div>
 <div class="inputs" id="second"><label>Model B<select id="b"></select></label><label>Effort B<select id="eb"></select></label></div></div>

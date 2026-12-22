@@ -2,7 +2,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const {core,key,slug}=require('../cards.js');
+const {core,key,slug,presets,supported}=require('../cards.js');
 const {image,prepare,width,height}=require('./card-image.cjs');
 const root='https://smurfcat1234.github.io/model-cost-guide/';
 const sample=process.argv.includes('--sample');
@@ -47,7 +47,8 @@ function card(names,level){
   const id=key(names,level);
   assert(!visited.has(id),'Duplicate preview '+id);
   visited.add(id);
-  if(sample && names.length && !names.every(n=>['Opus 5.6','Sonnet 5.6','GPT-6.3 Astra','GPT-6.2 Sol','Gemini 4 Neon'].includes(n)))return;
+  if(sample && names.length && !Object.values(presets).some(group=>names.every(n=>group.includes(n))) &&
+    !names.every(n=>[...presets.quickFour,'Gemini 4 Neon'].includes(n)))return;
   const rows=level?names.map(n=>available.get(n+'|'+level)).sort((a,b)=>b.score-a.score||a.cost-b.cost):null;
   if(rows)charts++;
   put('s/'+id+'.html',page(id,names,rows));
@@ -56,7 +57,7 @@ function card(names,level){
 }
 function combinations(picks=[],start=0){
   card(picks);
-  const common=picks.every(m=>core.includes(m));
+  const common=supported(picks);
   if(picks.length && (picks.length<=2 || common&&picks.length<=4)){
     for(const level of ['Low','Medium','High','Xhigh','Max','Minimal','None','Na']){
       if(picks.every(name=>available.has(name+'|'+level)))card(picks,level);
@@ -64,12 +65,12 @@ function combinations(picks=[],start=0){
   }
   if(!common && picks.length>=3)return;
   for(let i=start;i<models.length;i++){
-    if(picks.length<3 || core.includes(models[i]))combinations([...picks,models[i]],i+1);
+    if(picks.length<3 || supported([...picks,models[i]]))combinations([...picks,models[i]],i+1);
   }
 }
 async function build(){
   assert.equal(new Set(models.map(slug)).size,models.length);
-  for(const model of core)assert(models.includes(model),model);
+  for(const model of new Set([...core,...Object.values(presets).flat()]))assert(models.includes(model),model);
   for(const row of read('benchmarks.csv').split(/\r?\n/).slice(1))assert(models.includes(row.split(',')[1]));
   await prepare(models);
   fs.mkdirSync(out,{recursive:true});

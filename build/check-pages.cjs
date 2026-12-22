@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {link}=require('../cards.js');
+const {link,presets}=require('../cards.js');
 const root='https://smurfcat1234.github.io/model-cost-guide/';
 const out=process.argv.includes('--sample')?'_sample':'_site';
 const read=path=>fs.readFileSync(out+'/'+path,'utf8');
@@ -34,6 +34,19 @@ const pair=check(params.toString(),'medium/'+suffix);
 assert(pair.includes(a)&&pair.includes(b)&&pair.includes('55.99%')&&pair.includes('35.3%'));
 check(new URLSearchParams({test:'frontier',view:'pair',a:b,b:a,ea:'High',eb:'Medium'}).toString(),'picks/'+suffix);
 check('test=general&'+params.toString().split('&').slice(1).join('&'),'picks/'+suffix);
+// A preset must never silently fall back to generic artwork at a shared effort.
+for(const names of Object.values(presets)){
+  assert.equal(new Set(names).size,4);
+  for(const level of ['Low','Medium','High','Xhigh','Max']){
+    const query=new URLSearchParams({test:'frontier',view:'effort',effort:level});
+    for(const name of names)query.append('model',name);
+    const url=link(new URL('?'+query,root),data);
+    const complete=names.every(name=>data.some(r=>r.model===name&&r.level===level));
+    assert(url.pathname.includes('/s/'+(complete?level.toLowerCase():'picks')+'/'));
+    const page=read(url.pathname.slice(new URL(root).pathname.length));
+    assert(names.every(name=>page.includes(name)));
+  }
+}
 let pages=0;
 for(const dir of fs.readdirSync(out+'/s')){
   const files=fs.readdirSync(out+'/s/'+dir);

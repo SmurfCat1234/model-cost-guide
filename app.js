@@ -253,6 +253,8 @@ function draw() {
     const eligible=all.filter(r=>mode===3||r.cost<=limit).sort(order);
     rows=eligible.filter((r,i)=>eligible.findIndex(v=>v.model===r.model)===i);
   }
+  // Preview the selection before applying the optional efficiency filter, as Copy link does.
+  comparisonPreview(expanded && mode===0 && get('chosen').childElementCount>0 && rows.length===get('chosen').childElementCount,rows);
   const matched=rows.length;
   rows=filterModels.frontier(rows,ranked);
   const max = Math.max(...rows.map(r => r.cost));
