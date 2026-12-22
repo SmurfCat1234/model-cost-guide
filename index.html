@@ -3,14 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare AI models and plans</title>
 <meta name="description" content="Compare model scores, API costs, monthly plans and measured usage limits. Includes Claude, Codex, Gemini, Grok and open models.">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="data.js"></script><script defer src="frontier.js?v=2"></script>
-<script defer src="brands.js?v=6"></script>
-<script defer src="app.js?v=6"></script><script defer src="plans.js?v=6"></script>
-<link rel="stylesheet" href="glass.css?v=6">
-<link rel="stylesheet" href="models.css?v=6">
-<script defer src="menus.js?v=6"></script>
-<script defer src="engagement.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="data.js?v=7"></script><script defer src="frontier.js?v=7"></script>
+<script defer src="brands.js?v=7"></script>
+<script defer src="app.js?v=7"></script><script defer src="plans.js?v=7"></script>
+<link rel="stylesheet" href="glass.css?v=7">
+<link rel="stylesheet" href="models.css?v=7">
+<script defer src="menus.js?v=7"></script>
+<script defer src="engagement.js?v=7"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
@@ -35,7 +35,7 @@
 <section id="compare">
 <div class="chapter"><h2>Model comparison</h2><a href="#findings">Key findings ↓</a></div>
 <div class="filters"><div class="inputs"><label>Benchmark<select id="test">
-<option>FrontierCode · 9 models</option><option>General intelligence · AA v5.1</option><option>Materials science · Claude</option><option>FrontierCode · 40 models</option></select></label>
+<option value="frontier">FrontierCode 2.0 · 40 models</option><option value="general">General intelligence · AA v5.1</option><option value="materials">Materials science · Claude</option></select></label>
 <label>Compare by<select id="mode"><option>Same effort</option><option>Two configurations</option><option>One model, all efforts</option><option>Best score per model</option><option>Best under a cost limit</option></select></label></div>
 <div class="controls"><label id="limitBox" hidden>Max USD per task<input id="limit" type="number" min="0" step="0.001" value="1"></label>
 <span class="mobileEffort">Reasoning effort</span><div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
@@ -46,13 +46,25 @@
 <div class="summary" aria-live="polite" id="finding"></div>
 <div class="results">
 <div class="toolbar"><h2 id="resultTitle">Results</h2><div class="pills" id="display" role="group" aria-label="Chart type"><button id="bars" aria-pressed="true"><svg class="ico bars" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13M3 12h18M3 19h9"/></svg>Bars</button><button id="plot" aria-pressed="false"><svg class="ico plot" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 11h1v1H7zM12 15h1v1h-1zM12 6h1v1h-1zM18 9h1v1h-1z"/></svg>Plot</button></div></div>
+<div id="rankBar" hidden>
+<div><span id="rankStatus" role="status"></span><small id="rankScope"></small></div>
+<button id="showAll" aria-controls="rows" hidden></button>
+</div>
 <div id="scatter" hidden>
 <p class="small" id="plotInfo">Higher scores are better. Lower costs are farther left. Select a point or use the menu to inspect overlapping points.</p>
 <label>Selected result<select id="point"></select></label>
 <div id="space" aria-describedby="plotInfo"></div><p class="small" id="axis"></p><div class="legend" aria-label="Providers in this plot"></div></div>
 <table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score ↑</th><th id="costUnit">Cost per attempt ↓</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="moreRows" aria-controls="rows" hidden></button>
 <div class="foot"><a id="origin"></a><a id="export" download>Download CSV</a></div></div>
 <p class="small" id="warning"></p>
+<details id="rankGuide">
+<summary>Why do rankings and prices differ?</summary>
+<p>The main table ranks Cognition’s weighted scores, highest first. Lower cost breaks an exact tie. Only results reported for the selected effort qualify. <button id="bestAll">See all 40 at their best effort</button></p>
+<p>Anthropic’s launch chart selected nine models. All 43 overlapping scores agree at its displayed precision. At Medium, GPT-6.2 Astra (42.20%) and Gemini 4 Carbon (40.90%) enter above Fable 5.2, moving it from third to fifth. Fable still beats GPT-6.2 Sol by 0.49 percentage points. Sol and Astra are separate models.</p>
+<p>At Medium, GPT-6.3 Astra scored 35.30% at $1.340 versus 42.20% at $2.469 for GPT-6.2 Astra. At Max the scores are 44.12% and 44.19%. Effort names do not fix a token budget across models. Small differences may reflect run variability.</p>
+<p>Cognition reports cost per attempt at listed API rates including public discounts. Anthropic recalculated Claude costs for its release. Fable 5.2 Medium costs $3.103 here and $2.48 in the release chart. A price cap can change which models qualify. <a href="?test=code&amp;view=effort&amp;effort=Medium#compare">Inspect the launch snapshot</a> or <a href="?test=frontier#compare">return to Cognition</a>.</p>
+</details>
 <p>These prices estimate API spend per task. For subscription limits, see <a href="#usage">measured usage</a>.</p>
 <div class="jump" aria-label="In this guide"><a href="#findings">Key findings</a><a href="#context">Context &amp; caching</a><a href="#strategy">How to choose</a><a href="#holiday">Claude holiday offer</a></div>
 <article id="findings" class="guide">
@@ -60,7 +72,7 @@
 <p class="small" id="evidenceLabel"></p>
 <ul id="evidence"></ul>
 <details><summary>How to read the charts</summary><p>On the original chart, up means higher scores and left means lower costs. Equal distances along the log scale represent equal ratios. Here the bars and the plot use linear scales that start at zero. Scores use a fixed 0–70 scale. The cost scale adjusts to the largest visible cost. A rollout is one full attempt, including tool use and revisions.</p>
-<p>The 9-model chart uses Anthropic’s launch prices. The 40-model chart uses Cognition’s own cost calculations and includes different coding tools. For example, Fable 5.2 Xhigh costs $14.19 in the former and $17.73 in the latter. These views overlap. Never add their sample sizes.</p></details>
+<p>The default FrontierCode table uses Cognition’s full leaderboard. The archived launch chart uses Anthropic’s cost estimates. For example, Fable 5.2 Xhigh costs $14.19 in the launch chart and $17.734 on Cognition. These views overlap. Never add their sample sizes.</p></details>
 <details><summary>What the selected benchmark measures</summary><p id="explain"></p></details>
 <details><summary>What else changed with Claude 5.6?</summary>
 <p>Anthropic reports Opus 5.6 at 91.4% on tool-assisted BenchCAD, up from 65.3% for 5.5. Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1 versus 68.8% for Sonnet 5.5. Results vary by task.</p>
@@ -177,7 +189,7 @@
 <table class="api"><thead><tr><th>Model</th><th>Input</th><th>Cache hit</th><th>Output</th><th>Sample cost</th></tr></thead><tbody id="rates"></tbody></table>
 <p class="small">Standard service. Excludes cache writes, tools, extra regional fees and discounts. Check your own tokenizer and reasoning output. DeepSeek peak times are weekdays 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. <a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek pricing</a></p>
 <p><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">Sol 6.2</a> and <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra 6.3</a> charge twice the input and cached rates and 1.5× the output rate above 272,000 input tokens for the full API request. The Claude models shown keep <a href="https://platform.claude.com/docs/en/about-claude/pricing">standard rates</a> across their 1M windows. <a href="#context">How context works</a></p>
-<p>Sonnet 5.6 kept the previous token prices. Anthropic estimates about 10% more cost at default settings in Claude Code. On FrontierCode Medium the increase is about 61%. The workload matters.</p>
+<p>Sonnet 5.6 kept the previous token prices. Anthropic estimates about 10% more cost at default settings in Claude Code. At Medium the increase is 22% in Cognition’s results ($0.482 to $0.590), versus roughly 61% in Anthropic’s release estimate. The workload matters.</p>
 </section>
 <section id="sources">
 <h2>Sources and limitations</h2>
@@ -193,6 +205,6 @@
 <li>OpenAI · <a href="https://learn.chatgpt.com/docs/pricing">Codex pricing</a> · <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">Plus</a> · <a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">Pro tiers</a> · <a href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt">Shared limits</a>.</li>
 </ul></section>
 <a id="up" href="#main" hidden>↑ Sections</a>
-<p class="small" id="analyticsNotice" hidden>We use <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count page loads and referring sites. The site sends no calculator values or search parameters.</p>
+<p class="small" id="analyticsNotice" hidden><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> records section views, navigation clicks, visible time ranges, model comparisons and referring sites. We exclude calculator values and raw URLs. <a href="https://github.com/SmurfCat1234/model-cost-guide#analytics">How this works</a>.</p>
 <footer><a href="https://github.com/SmurfCat1234/model-cost-guide">View on GitHub ↗</a><a href="#main" id="top">Back to top ↑</a></footer>
 </main></body></html>

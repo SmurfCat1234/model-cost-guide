@@ -87,3 +87,22 @@ h1{font-size:clamp(25px,3vw,36px);max-width:none}
   .summary strong{font-size:14px}
   #point-picker{font-size:12px}
 }
+#rankBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 21px 6px;padding:11px 0;border-block:1px solid var(--edge)}
+#rankStatus{font-size:15px;font-weight:620}
+#rankScope{font-size:13px}
+#showAll,#moreRows,#bestAll{color:var(--accent);font-weight:600}
+#showAll{flex:none}
+#moreRows{display:block;margin:14px auto;min-width:160px}
+#bestAll{display:inline;padding:0;background:none;border:0;min-height:0;font-size:inherit;text-decoration:underline}
+#rankGuide summary{color:var(--accent)}
+table.chart td:first-child.named[data-rank]{padding-left:82px}
+table.chart td:first-child.named[data-rank] .brandMark{left:49px}
+.chart td[data-rank]:before{content:attr(data-rank);font-size:13px;font-weight:500;width:24px;text-align:right;color:var(--sub);position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+@media(max-width:720px){
+  #rankBar{margin:0 12px 5px;gap:6px}
+  #rankScope{font-size:12px}
+  #showAll{padding:6px 9px;font-size:13px}
+  table.chart td:first-child.named[data-rank]{padding-left:49px}
+  table.chart td:first-child.named[data-rank] .brandMark{left:25px}
+  .chart td[data-rank]:before{width:17px;left:4px;font-size:11px}
+}

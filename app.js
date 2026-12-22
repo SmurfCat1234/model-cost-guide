@@ -29,12 +29,12 @@ const findings = [
     ['Only Claude models were tested.', 'The runs used no tools and assumed perfect caching. This comparison cannot establish a winner across vendors.']
   ],[
     ['A score and a pass rate answer different questions.', 'Opus 5.6 Xhigh scored 57.60%, with a 62.27% pass rate. Passing the required checks still leaves room to lose points on quality. The CSV contains both measures.'],
-    ['A narrow gap can hide a large price difference.', 'At Max, GPT-6.2 Sol and GPT-6.3 Astra finished within one percentage point. Astra cost more than three times as much per attempt. This comparison covers coding only.'],
+    ['At Medium, Opus improved on both measures.', 'Opus 5.6 scored 55.99% at $1.348 versus 31.43% at $1.699 for 5.5. That is 24.56 percentage points higher at about 21% lower cost. Subscription savings remain unmeasured.'],
     ['Missing effort settings affect the ranking.', 'GLM 5.3 and DeepSeek V4.1 Flash 1017 have no Medium entry. Choose “Best score per model” to see all 40 models. The DeepSeek API calculator covers the later Flash 1214 revision.']
   ]
 ];
 function showFindings(k){
-  get('evidenceLabel').textContent=get('test').options[k].text+' · Full results, including settings outside the current selection.';
+  get('evidenceLabel').textContent=get('test').selectedOptions[0].text+' · Full results, including settings outside the current selection.';
   get('evidence').replaceChildren(...findings[k].map(([title,body])=>{
     const item=document.createElement('li'), lead=document.createElement('strong');
     lead.textContent=title;
@@ -67,7 +67,10 @@ showPeriod();
 document.addEventListener('visibilitychange',showPeriod);
 const byEffort = get('levels');
 let effort = levels.includes(params.get('effort')) ? params.get('effort') : 'Medium';
-get('test').selectedIndex = Math.max(0, tests.indexOf(params.get('test')));
+// Archived links keep the original pricing. New comparisons start with Cognition.
+if(params.get('test')==='code') get('test').add(new Option('Launch archive · Anthropic','code'));
+get('test').value=tests.includes(params.get('test')) ? params.get('test') : 'frontier';
+const dataIndex=()=>tests.indexOf(get('test').value);
 get('mode').selectedIndex = Math.max(0, views.indexOf(params.get('view')));
 function options(id, items, requested, fallback) {
   const el = get(id);
@@ -76,7 +79,7 @@ function options(id, items, requested, fallback) {
 }
 if(params.has('limit')) get('limit').value=params.get('limit');
 function syncModels(initial = false) {
-  const data=datasets[get('test').selectedIndex];
+  const data=datasets[dataIndex()];
   const models=[...new Set(data.map(row=>row.model))].sort();
   for (const id of ['a','b']) {
     const pick = key => initial ? params.get(key) : get(key).value;
@@ -133,7 +136,7 @@ function drawPlot(rows,format,price,coding){
   pick.replaceChildren(...rows.map((r,i)=>new Option(caption(r),i)));
   const cap=Math.max(...rows.map(r=>r.cost));
   const xMax=Math.ceil(cap*10)/10;
-  const unit=get('test').selectedIndex===1?'Index':'Score'+(coding?' (%)':'');
+  const unit=dataIndex()===1?'Index':'Score'+(coding?' (%)':'');
   get('axis').textContent=(coding?'Cost per attempt':'Cost per task')+' (USD, linear scale)';
   function tick(x,y,text,cls){
     const el=document.createElement('span');
@@ -149,7 +152,8 @@ function drawPlot(rows,format,price,coding){
     mark(dot,r.model);
     dot.setAttribute('aria-label',caption(r));
     dot.style.left=r.cost/xMax*100+'%';dot.style.bottom=r.score/70*100+'%';
-    dot.onfocus=dot.onclick=()=>selectPoint(i);
+    dot.onfocus=()=>selectPoint(i);
+    dot.onclick=()=>{selectPoint(i);inspect(i)};
     dot.onpointerenter=e=>{if(e.pointerType==='mouse')selectPoint(i)};
     space.append(dot);
     return dot;
@@ -174,17 +178,48 @@ function drawPlot(rows,format,price,coding){
     positionLabel(tooltip,dots[i]);
     dots.forEach((d,j)=>d.setAttribute('aria-pressed',j===i));
   }
-  pick.onchange=()=>selectPoint(pick.selectedIndex);
+  function inspect(i){
+    window.dispatchEvent(new CustomEvent('guide:inspect',{detail:rows[i].model}));
+  }
+  pick.onchange=()=>{selectPoint(pick.selectedIndex);inspect(pick.selectedIndex)};
   selectPoint(0);
 }
 for(const id of ['bars','plot'])get(id).onclick=()=>{
   plot=id==='plot';draw();
 };
+const previewCount=10;
+let expandedRows=params.get('rows')==='all';
+function setRowScope(total, canExpand){
+  const shortened=canExpand && total>previewCount && !expandedRows;
+  for(const [i,row] of Array.from(get('rows').rows).entries())row.hidden=shortened && i>=previewCount;
+  for(const button of [get('showAll'),get('moreRows')]){
+    button.hidden=!canExpand || total<=previewCount;
+    button.setAttribute('aria-expanded',String(!shortened));
+    button.textContent=shortened?'Show all '+total:'Show top '+previewCount;
+  }
+  get('rankStatus').textContent=shortened?'Top '+previewCount+' of '+total+' results':total+' results';
+}
+function toggleRows(e){
+  expandedRows=!expandedRows;
+  setRowScope(get('rows').rows.length,true);
+  if(!expandedRows && e.currentTarget===get('moreRows')){
+    get('rankBar').scrollIntoView({block:'center'});
+    get('showAll').focus({preventScroll:true});
+  }
+}
+get('showAll').onclick=get('moreRows').onclick=toggleRows;
+get('bestAll').onclick=()=>{
+  get('test').value='frontier';
+  get('mode').selectedIndex=3;
+  plot=false;expandedRows=true;
+  get('test').dispatchEvent(new Event('change',{bubbles:true}));
+  get('rankBar').scrollIntoView({block:'center'});
+};
 function draw() {
-  const k = get('test').selectedIndex, mode = get('mode').selectedIndex;
+  const k = dataIndex(), mode = get('mode').selectedIndex;
   const all=datasets[k], limit=get('limit').valueAsNumber;
   const expanded=k===3, coding=k===0||expanded;
-  const price=n=>'$'+n.toFixed(expanded?3:2);
+  const price=n=>'$'+(expanded ? n.toFixed(4).replace(/0$/,'') : n.toFixed(2));
   const format=n=>n.toFixed(expanded?2:k===1?0:1)+(coding?'%':'');
   const order=(x,y)=>y.score-x.score || x.cost-y.cost;
   byEffort.hidden = mode !== 0;
@@ -204,7 +239,17 @@ function draw() {
   const gap = (a,b) => Math.abs(a.score-b.score).toFixed(expanded?2:k===1?0:1)+(coding?' percentage points':' points');
   const summary=get('finding');
   summary.replaceChildren();
-  get('resultTitle').textContent=['FrontierCode 2.0','Intelligence Index','Materials science','FrontierCode 2.0'][k];
+  get('rankGuide').hidden=!coding;
+  get('rankBar').hidden=!coding;
+  const ranked=mode===0 || mode>=3;
+  const modelCount=new Set(all.map(r=>r.model)).size;
+  const scope=mode===0 ? effort+' · '+rows.length+' of '+modelCount+' models report this effort'
+    : mode===1 ? 'A and B in your selected order'
+    : mode===2 ? get('a').value+' · Reported efforts'
+    : mode===3 ? 'Highest score per model across reported efforts'
+    : 'Highest score per model within your cost limit';
+  get('rankScope').textContent=scope+(ranked?' · Higher score first, then lower cost':'')+(expanded?' · Cognition':' · Anthropic launch prices');
+  get('resultTitle').textContent=['FrontierCode · Launch archive','Intelligence Index','Materials science','FrontierCode 2.0'][k];
   let insight;
   if(!rows.length){
     insight=Number.isFinite(limit)&&limit>=0?'No result within this limit. Lowest listed cost is '+price(Math.min(...all.map(r=>r.cost)))+'.':'Enter a nonnegative dollar amount.';
@@ -222,7 +267,7 @@ function draw() {
     const label=list=>list.length>1?list.length+' tied':title(list[0]);
     summary.append(
       highlight('<svg class="ico cup" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 6m11-6h4q0 7-5 6m-5 4v5m-4 1h8"/></svg>',k===1?'Highest index':'Highest score',label(winners),format(best.score)),
-      highlight('<svg class="ico coin" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/></svg>','Lowest cost',label(cheapest),price(cheap.cost)));
+      highlight('<svg class="ico coin" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/></svg>',expanded && ranked && rows.length>previewCount?'Lowest cost across '+rows.length:'Lowest cost',label(cheapest),price(cheap.cost)));
   }
   if(insight)summary.textContent=insight;
   drawPlot(rows,format,price,coding);
@@ -238,12 +283,14 @@ function draw() {
       const hint=document.createElement('small');
       hint.textContent=r.level;title.append(hint);
     }
+    if(expanded && ranked)title.dataset.rank=i+1;
     decorateCell(title,r.model);
     metric(row,format(r.score),r.score/70,'score');
     metric(row,price(r.cost),r.cost/max,'cost');
   });
+  setRowScope(rows.length,expanded && ranked && !plot);
   const warn=[];
-  if(mode===0) warn.push(rows.length+' of '+new Set(all.map(r=>r.model)).size+' models report this effort.');
+  if(mode===0 && !coding) warn.push(rows.length+' of '+new Set(all.map(r=>r.model)).size+' models report this effort.');
   if(mode===4) warn.push('One result per model. Cost limit applies to the average test run, not a monthly plan.');
   if(coding && rows.some(r=>r.level==='Max' && r.model==='Opus 5.6')) warn.push('Opus 5.6 Max includes 629 of 660 attempts. The other 31 were ungraded.');
   get('warning').textContent=warn.join(' ');
@@ -253,6 +300,7 @@ function draw() {
   get('origin').textContent=expanded?'Source · Cognition':'Source · Anthropic';
   get('export').href=expanded?'frontier.csv':'benchmarks.csv';
   get('copyResult').replaceChildren();
+  window.dispatchEvent(new Event('guide:comparison'));
 }
 get('limit').oninput=draw;
 for (const name of levels) {
@@ -267,10 +315,11 @@ syncModels(true);
 get('share').onclick=async()=>{
   const url=new URL(location.href);
   const mode=get('mode').selectedIndex;
-  url.search=new URLSearchParams({test:tests[get('test').selectedIndex], view:views[mode]});
+  url.search=new URLSearchParams({test:tests[dataIndex()], view:views[mode]});
   if(mode===4) url.searchParams.set('limit',get('limit').value);
   if(mode===0) url.searchParams.set('effort',effort);
   for(const key of mode===1?['a','ea','b','eb']:mode===2?['a']:[]) url.searchParams.set(key,get(key).value);
+  if(expandedRows && !get('showAll').hidden)url.searchParams.set('rows','all');
   if(plot)url.searchParams.set('chart','plot');
   url.hash='compare';
   const result=get('copyResult');
@@ -392,6 +441,7 @@ function route(){
     else link.removeAttribute('aria-current');
   }
   showPeriod();
+  window.dispatchEvent(new Event('guide:section'));
   document.title=target.id==='compare'?'Compare AI models and plans':target.querySelector('h2').innerText+' · Compare AI models and plans';
   if(['adjust','findings','context','strategy'].includes(hash)) get(hash).scrollIntoView();
   else window.scrollTo(0,0);
@@ -422,7 +472,7 @@ for(const model of ['Opus 5.6','Sonnet 5.6','GPT-6.2 Sol','Gemini 4 Neon']){
   mark(shortcut,model);
   shortcut.title='FrontierCode 2.0 · '+model+' · All reported efforts';
   shortcut.onclick=()=>{
-    get('test').selectedIndex=0;
+    get('test').value='frontier';
     get('mode').selectedIndex=2;
     plot=false;
     syncModels();

@@ -17,15 +17,19 @@ The [Claude holiday allowance](https://smurfcat1234.github.io/model-cost-guide/#
 
 ## Compare sources
 
-The [launch chart data](benchmarks.csv) include 111 score and cost pairs across three benchmarks. The [Cognition data](frontier.csv) include 163 FrontierCode 2.0 Main rows for 40 models. These views overlap. Cognition and Anthropic calculate costs differently. Some models have no Medium setting in the results. Use the [40-model view by highest score](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=peak#compare) to see every model.
+The [default table](https://smurfcat1234.github.io/model-cost-guide/) shows the ten highest scores for Medium. [Show all 31](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=effort&effort=Medium&rows=all#compare) expands that same set. Each score is the Main weighted score. Cost breaks exact ties. Summary cards and the plot cover every qualifying row, even when the table is collapsed.
+
+In the December 21 snapshot all 43 matched coding scores agree to within 0.05 percentage points and the common models keep their relative order at each effort. Eleven prices differ by over half a cent. The [original launch pricing](https://smurfcat1234.github.io/model-cost-guide/?test=code#compare) remains available for old links.
+
+The [launch chart data](benchmarks.csv) include 111 score and cost pairs across three benchmarks. The [Cognition data](frontier.csv) include 163 FrontierCode 2.0 Main rows for 40 models. These views overlap. Cognition and Anthropic calculate costs differently. Some models have no Medium setting in the results. Use the [40-model view by highest score](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=peak&rows=all#compare) to see every model.
 
 The current DeepSeek API rate card lists Flash 1214. The leaderboard evaluated Flash 1017. OpenCode request estimates and GLM plan credits have different units. We do not convert them to scores, hours or quotas.
 
 ## Try a comparison
 
-- [Opus 5.6 Medium vs. Sol High](https://smurfcat1234.github.io/model-cost-guide/?test=code&view=pair&a=Opus+5.6&ea=Medium&b=GPT-6.2+Sol&eb=High#compare)
-- [Sonnet 5.6 vs. Sol, both on High](https://smurfcat1234.github.io/model-cost-guide/?test=code&view=pair&a=Sonnet+5.6&ea=High&b=GPT-6.2+Sol&eb=High#compare)
-- [All five Opus 5.6 efforts](https://smurfcat1234.github.io/model-cost-guide/?test=code&view=model&a=Opus+5.6#compare)
+- [Opus 5.6 Medium vs. Sol High](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=pair&a=Opus+5.6&ea=Medium&b=GPT-6.2+Sol&eb=High#compare)
+- [Sonnet 5.6 vs. Sol, both on High](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=pair&a=Sonnet+5.6&ea=High&b=GPT-6.2+Sol&eb=High#compare)
+- [All five Opus 5.6 efforts](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=model&a=Opus+5.6#compare)
 - [General intelligence at Xhigh](https://smurfcat1234.github.io/model-cost-guide/?test=general&view=effort&effort=Xhigh#compare)
 - [Materials science at Max](https://smurfcat1234.github.io/model-cost-guide/?test=materials&view=effort&effort=Max#compare)
 
@@ -44,13 +48,26 @@ Open `index.html` in a browser. No build, API key or external libraries are requ
 
 For a new measurement, please report the plan, date, effort, speed, task, pass criteria, retries, duration, both meter deltas and promotion status. Remove private code, personal information, credentials and account identifiers before sharing.
 
-## Stars and optional analytics
+## Analytics
 
 The public site displays the repository’s star count from GitHub. Selecting **Star on GitHub** opens the project. A signed-in reader can choose Star there. A failed count request leaves the link available. No public write token is used.
 
 The public GitHub Pages site uses the owner’s hosted [GoatCounter](https://www.goatcounter.com/) account. The public site code in [engagement.js](engagement.js) only identifies the counter. No login password or API key is needed. Clear the code to disable reporting.
 
-When enabled, the site sends one [page view](https://www.goatcounter.com/help/pixel) per document load, skipping local previews, automated browser tests, Do Not Track and Global Privacy Control. Internal section switches do not add views. The request uses a fixed page path and title and, when available, the external referring origin. It omits incoming query parameters, calculator values and referrer paths. Referrer data only describes some visits. It cannot identify every link to the site or name individual visitors. See [GoatCounter privacy](https://www.goatcounter.com/help/privacy) for processing of network metadata.
+The site follows GoatCounter’s [single-page navigation](https://www.goatcounter.com/help/spa) and [event](https://www.goatcounter.com/help/events) conventions. Open the dashboard and filter pages and events by the labels below. Events are separate from page views. Exclude events when you only want page totals.
+
+| Look for | What it measures |
+| --- | --- |
+| `/model-cost-guide/#compare`, `#plans`, `#usage`, `#api`, `#holiday`, `#sources` | One page view for the first visible section and each change of section. Links to subsections such as Context stay under Models. Repeated navigation within the same section adds no view. |
+| `Nav · Plans` | Main navigation clicks, including repeat clicks. A direct arrival does not generate a click. |
+| `Pair · GPT-6.2 Sol vs Opus 5.6` | View of a two-model comparison stable for two visible seconds. The order of the models, effort levels and benchmarks are pooled. Changing the effort alone does not add another pair. |
+| `Model ·` and `Efforts ·` | One model across all efforts, or two configurations of the same model, respectively. |
+| `Plot ·` | Deliberate plot selections by click, keyboard activation or menu. Hover and the initial selection are excluded. |
+| `Time · Usage · 30-59s` | A completed visible interval ends on a section change, tab hide or page exit. The ranges are under 10s, 10–29s, 30–59s, 1 to under 3 min, 3 to under 10 min and 10 min or more. Returning from a hidden tab starts another interval without adding a page view. |
+
+Visible time includes idle time. These ranges cannot give an exact average reading time. Final events may be lost on browser termination. Visitor totals are [session estimates](https://www.goatcounter.com/help/sessions) and may overlap across sections. Past visits to the single root path cannot be reclassified. No raw query strings, arbitrary fragments, budget inputs, persistent identifiers or referrer paths are sent by this integration. Only the first page view can carry an external referring origin. Local previews, automated browsers, Do Not Track and Global Privacy Control are excluded. See [GoatCounter privacy](https://www.goatcounter.com/help/privacy) for processing of network metadata.
+
+Run `node check-engagement.cjs` to test with a fake clock and an in-memory recorder. No test events reach the live dashboard.
 
 ## Data updates
 
