@@ -1,6 +1,18 @@
-# Compare AI models and plans
+# AI coding model comparison and API pricing calculator
 
-[Open the comparison tool](https://smurfcat1234.github.io/model-cost-guide/) · December 21, 2026 snapshot · USD
+**[Open the interactive comparison](https://smurfcat1234.github.io/model-cost-guide/)** · [API prices](https://smurfcat1234.github.io/model-cost-guide/#api) · [Subscription limits](https://smurfcat1234.github.io/model-cost-guide/#usage) · [Monthly budget](https://smurfcat1234.github.io/model-cost-guide/#plans)
+
+Compare Claude Code, OpenAI Codex, Gemini in Google Antigravity and Grok Build. See how coding scores change with reasoning effort, estimate a request's token cost and check what your subscription includes.
+
+| Question | Try it |
+| --- | --- |
+| Which models score highest under $1 per coding attempt? | [Apply a $1 limit to FrontierCode 2.0](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=limit&limit=1#compare) |
+| Where does spending more stop helping? | [Compare Opus, Sonnet, GPT and Gemini at Medium effort](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=effort&effort=Medium&model=Opus+5.6&model=Sonnet+5.6&model=GPT-6.2+Sol&model=Gemini+4+Neon#compare) and turn on **Efficient only**. |
+| How much of a plan did the same 20 prompts use? | [Compare measured usage](https://smurfcat1234.github.io/model-cost-guide/#usage) separately from published allowances. |
+
+**Data snapshot** · December 21, 2026 · USD. Individual tests have their own dates. The site runs in your browser without a sign-in.
+
+Use **Copy link** to share a comparison with its filters. Star this repository to find it again, browse the [change history](https://github.com/SmurfCat1234/model-cost-guide/commits/main/) or [report a price or quota change](https://github.com/SmurfCat1234/model-cost-guide/issues/new?template=data-update.md) with a dated public source.
 
 ## Reading the results
 
