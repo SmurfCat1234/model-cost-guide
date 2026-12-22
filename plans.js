@@ -107,15 +107,37 @@ function total(){
 budget.oninput=total;
 get('clear').onclick=()=>{for(const {menu} of selections) menu.selectedIndex=0;budget.value='';total()};
 total();
-const goEstimates=[
-  ['Kimi K3',98,392],['Gemini 4 Argon',142,566],['Qwen3.8 Max',162,647],['Grok 4.7',169,676],
-  ['GLM-5.4',198,792],['Step 5',426,1700],['Qwen4 Max',463,1850],['Kimi K3.1 Pro',588,1180],
-  ['MiniMax M4',790,3160],['DeepSeek V4 Pro',1040,4180],['GPT-5.6 Luna',2050,8200],['GLM-5.3',2640,5280],
-  ['Hy4',2710,10800],['MiniMax-M3',3210,9620],['MiMo-V2.6-Pro',3260,13000],['Claude Haiku 5.5',3850,15400],
-  ['MiniMax M3.1 Flash',3880,15500],['GPT-6 Luna',4230,16900],['Qwen3.7 Plus',4310,12900],['Qwen3.8 Flash',5400,16200],
-  ['GLM-5.3-Flash',6320,18900],['LongCat-2.5',11400,45700],['MiMo-V2.6-Flash',30100,60200],
-  ['Muse Ember 1.1',41200,165000],['DeepSeek V4.1 Flash 1214',43300,86700],['Muse Spark 1.2 Contributor',45300,90600],
-  ['Muse Spark 1.3 Contributor',45300,90600],['Hy4 flash',60700,121000]
+const goEstimates = [
+  ["Kimi K3", 98, 392],
+  ["GLM-5.3 Fast", 105, 418],
+  ["Kimi K3.1 Pro Fast", 117, 468],
+  ["Gemini 4 Argon", 142, 566],
+  ["Qwen3.8 Max", 162, 647],
+  ["Grok 4.7", 169, 676],
+  ["GLM-5.4", 198, 792],
+  ["Step 5", 426, 1700],
+  ["Qwen4 Max", 463, 1850],
+  ["Kimi K3.1 Pro", 588, 1180],
+  ["MiniMax M4", 790, 3160],
+  ["DeepSeek V4 Pro", 1040, 4180],
+  ["GPT-5.6 Luna", 2050, 8200],
+  ["GLM-5.3", 2640, 5280],
+  ["Kimi K3.2 Flash", 2650, 10600],
+  ["Hy4", 2710, 10800],
+  ["MiniMax-M3", 3210, 9620],
+  ["MiMo-V2.6-Pro", 3260, 13000],
+  ["Claude Haiku 5.5", 3850, 15400],
+  ["MiniMax M3.1 Flash", 3880, 15500],
+  ["GPT-6 Luna", 4230, 16900],
+  ["DeepSeek V4.1 Flash 1214 Fast", 4300, 17200],
+  ["Qwen3.7 Plus", 4310, 12900],
+  ["Qwen3.8 Flash", 5400, 16200],
+  ["GLM-5.3-Flash", 6320, 18900],
+  ["LongCat-2.5", 11400, 45700],
+  ["MiMo-V2.6-Flash", 30100, 60200],
+  ["Muse Ember 1.1", 41200, 165000],
+  ["DeepSeek V4.1 Flash 1214", 43300, 86700],
+  ["Hy4 flash", 60700, 121000]
 ];
 const goSort=sortableTable('oc',{name:r=>r[0],go:r=>r[1],plus:r=>r[2]},showGo);
 function showGo(){

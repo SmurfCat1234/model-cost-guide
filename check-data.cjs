@@ -42,6 +42,20 @@ function compare(file, rows, numeric, offset) {
 }
 compare('benchmarks.csv', launch, [3,5], 1);
 compare('frontier.csv', full, [2,3,4,5], 0);
+const estimates = read('opencode.csv').split(/\r?\n/).slice(1).map(line => line.split(','));
+const lastDate = estimates.at(-1)[0];
+const pairs = new Set();
+for (const [date, model, go, plus, source] of estimates) {
+  assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+  assert(date <= lastDate && model && !pairs.has(date + model));
+  pairs.add(date + model);
+  assert.match(go, /^[1-9]\d*$/);
+  assert.match(plus, /^[1-9]\d*$/);
+  assert.equal(source, 'https://opencode.ai/go');
+}
+const latestGo = estimates.filter(r => r[0] === lastDate).map(([, name, go, plus]) => [name, +go, +plus]);
+assert.deepEqual(parseArray('plans.js', 'goEstimates'), latestGo);
+console.log('opencode.csv', latestGo.length, 'current estimates match');
 for (const plan of ['monthly100', 'monthly20']) {
   const readings = parseArray('app.js', plan);
   const seen = new Set();

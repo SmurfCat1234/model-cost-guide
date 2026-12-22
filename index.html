@@ -29,7 +29,7 @@
 <script defer src="cards.js?v=14"></script>
 <script defer src="card-art.js?v=14"></script>
 <script defer src="preview.js?v=14"></script>
-<script defer src="app.js?v=16"></script><script defer src="plans.js?v=9"></script>
+<script defer src="app.js?v=17"></script><script defer src="plans.js?v=17"></script>
 <link rel="stylesheet" href="glass.css?v=9">
 <link rel="stylesheet" href="models.css?v=16">
 <script defer src="usage.js?v=9"></script>
@@ -41,7 +41,7 @@
 <div class="mast">
 <header><div class="intro"><div>
 <h1>Compare AI models and plans</h1>
-<small>Data snapshot · December 21, 2026 · USD · <a href="history.html">Trends &amp; updates</a></small>
+<small>Last update · December 22, 2026 · USD · <a href="history.html">Trends &amp; updates</a></small>
 </div>
 <div class="tools"><a class="star" href="https://github.com/SmurfCat1234/model-cost-guide" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub to star this project"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.2L7 14.3l-5-4.9 6.9-1Z"/></svg>Star on GitHub <b id="stars" hidden></b></a>
 <button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></div></div>
@@ -200,7 +200,7 @@
 <p class="notice" id="noMeasurement" hidden>No matching 20-run test in the <a href="https://aicodingdaily.com/subscription-usage">Dec 19 dataset</a>. Published allowances cannot predict how much one task uses.</p>
 <div id="measuredUsage"><h3>Measured usage</h3>
 <p>Four coding prompts, each repeated five times. The percentages show how much of each plan’s allowance those 20 runs used.</p>
-<p id="usageHoliday" class="notice">No matched Claude 5.6 meter readings were available. These tests predate the <a href="#holiday">2× holiday offer</a>. <a href="#adjust">Adjust a holiday reading</a></p>
+<p id="usageHoliday" class="notice"><strong>Claude 5.6 update · Dec 22.</strong> <a href="https://aicodingdaily.com/subscription-usage">AI Coding Daily</a> now lists Opus 5.6 on the $100 plan at Low, Medium and High. It does not say when the tests ran, whether <a href="#holiday">2× usage</a> applied or whether a reset occurred. We excluded these runs from the pre-offer table below. We found no matching Sonnet 5.6 batch there. <a href="#adjust">Adjust a holiday reading</a></p>
 <div class="panel">
 <div class="controls">
 <div class="pills" id="tiers" role="group" aria-label="Monthly plan"><button aria-pressed="true">$100 plans</button><button aria-pressed="false">$20 plans</button></div>
@@ -250,9 +250,10 @@
 <details id="matches"><summary>Which plans fit my budget?</summary><div id="afford"></div></details>
 <div class="bundle" id="bundle"></div>
 <p class="small">Menus show the individual options covered here. <a href="#api">DeepSeek API charges</a> are separate from free chat. An amount marked “over” would exceed the budget with your other selections. Usage units differ by provider.</p>
-<details><summary>OpenCode model limits</summary><p>These are OpenCode’s estimates of requests per five hours, based on typical traffic. Actual requests vary. All models draw from the same plan balance. The five-hour cap is 20% of monthly usage and the weekly cap is 50%.</p>
+<details><summary>OpenCode model limits</summary><p>Dec 22, 2026 · OpenCode estimates how many requests fit in five hours if you use one model exclusively. Paid models share an allowance. The five-hour cap is 20% of the monthly allowance and the weekly cap is 50%. Actual usage varies.</p>
 <table><thead><tr><th>Model</th><th>Go · $10</th><th>Go Plus · $40</th></tr></thead><tbody id="oc"></tbody></table>
-<p><a href="https://opencode.ai/go">OpenCode estimates</a> · <a href="https://opencode.ai/docs/console/go/">Limits and region settings</a>. Some models have geographic restrictions. DeepSeek requires the Global region. Model versions may differ from the coding benchmark.</p></details>
+<p><a href="https://opencode.ai/go">OpenCode estimates</a> · <a href="https://opencode.ai/docs/console/go/">Limits and region settings</a>. DeepSeek and LongCat require the Global region. Grok 4.7 and Muse Ember 1.1 have regional restrictions. Model versions may differ from the coding benchmark.</p>
+<p>We list 30 numeric estimates. OpenCode also temporarily lists Beam Contributor, Iceman Contributor Free and SubQ Savant 1.4 Free as unlimited, subject to availability. <a href="opencode.csv" download>Download dated estimates (CSV)</a></p></details>
 <details><summary>How Claude and Codex count usage</summary>
 <p>Claude and Claude Code draw from shared limits. ChatGPT higher reasoning and Codex also share usage. OpenAI’s 3× included usage comparison for Astra 6.3 is against <strong>Astra 6.2</strong> at Standard speed on eligible plans. It does not compare Astra with Sol.</p>
 <p>Eligible Claude Max users can claim $100 in monthly API credits after seven days. The balance expires each billing cycle. It covers eligible API work, including some self-run Agent SDK jobs, and excludes interactive Claude Code sessions and subscription overages. <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">Check restrictions</a>.</p>
@@ -276,7 +277,7 @@
 <section id="sources">
 <h2>Sources and limitations</h2>
 <p class="small"><a href="https://github.com/SmurfCat1234/model-cost-guide/tree/main/marks">Icon credits and licenses</a> · Brand marks identify products. This independent comparison has no vendor endorsement.</p>
-<p>Independent analysis of public data, reviewed Dec 21, 2026. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
+<p>Independent analysis of public data. The last update was Dec 22, 2026. Each dataset has its own observation date. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
 <ul>
 <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic launch charts</a> · Displayed values rounded to cents. <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=221">System card</a> · pp. 221–225 and 268–269.</li>
 <li><a href="https://cognition.com/frontiercode">FrontierCode leaderboard</a> · Separate 40-model snapshot. Uses the Main score, not pass rate. Costs can differ from Anthropic’s repriced results. The two sets include overlapping trials.</li>

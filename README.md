@@ -10,7 +10,7 @@ Compare Claude Code, OpenAI Codex, Gemini in Google Antigravity and Grok Build. 
 | Where does spending more stop helping? | [Compare Opus, Sonnet, GPT and Gemini at Medium effort](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=effort&effort=Medium&model=Opus+5.6&model=Sonnet+5.6&model=GPT-6.2+Sol&model=Gemini+4+Neon#compare) and turn on **Efficient only**. |
 | How much of a plan did the same 20 prompts use? | [Compare measured usage](https://smurfcat1234.github.io/model-cost-guide/#usage) separately from published allowances. |
 
-**Data snapshot** · December 21, 2026 · USD. Individual tests have their own dates. The site runs in your browser without a sign-in.
+**Last update** · December 22, 2026 · USD. Individual tests have their own dates. The site runs in your browser without a sign-in.
 
 Use **Copy link** to share a comparison with its filters. Star this repository to find it again, browse the [change history](https://github.com/SmurfCat1234/model-cost-guide/commits/main/) or [report a price or quota change](https://github.com/SmurfCat1234/model-cost-guide/issues/new?template=data-update.md) with a dated public source.
 
@@ -55,6 +55,10 @@ The [default table](https://smurfcat1234.github.io/model-cost-guide/) shows the 
 In the December 21 snapshot all 43 matched coding scores agree to within 0.05 percentage points and the common models keep their relative order at each effort. Eleven prices differ by over half a cent. The [original launch pricing](https://smurfcat1234.github.io/model-cost-guide/?test=code#compare) remains available for old links.
 
 The [launch chart data](benchmarks.csv) include 111 score and cost pairs across three benchmarks. The [Cognition data](frontier.csv) include 163 FrontierCode 2.0 Main rows for 40 models. These views overlap. Cognition and Anthropic calculate costs differently. Some models have no Medium setting in the results. Use the [40-model view by highest score](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=peak&rows=all#compare) to see every model.
+
+On December 22, [OpenCode](https://opencode.ai/go) listed 30 numeric five-hour estimates and three temporary unlimited options. The [Go and Go Plus CSV](opencode.csv) preserves both dates. Each estimate assumes exclusive use of one model. [Paid models share an allowance](https://opencode.ai/docs/console/go/).
+
+[AI Coding Daily](https://aicodingdaily.com/subscription-usage) listed Opus 5.6 on the $100 plan at Low, Medium and High on December 22. The update date alone cannot establish the test time, reset history or [holiday status](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion). Those results stay outside the December 19 table.
 
 The current DeepSeek API rate card lists Flash 1214. The leaderboard evaluated Flash 1017. OpenCode request estimates and GLM plan credits have different units. We do not convert them to scores, hours or quotas.
 
@@ -116,5 +120,6 @@ The date on each dataset refers to its snapshot. A scheduled check can leave the
 
 - Check vendor documentation for current policies and prices. Keep historical benchmarks at their original rates. Attribute each new dataset to a dated, public source.
 - Check AI Coding Daily and community reports for controlled usage tests. A Reddit post is a lead. Require independent verification before adding community data to a comparison.
+- For OpenCode changes, append the full dated numeric estimate set to `opencode.csv` and sync `goEstimates` in `plans.js`. Keep temporary unlimited offers separate.
 - Keep the December 19 usage snapshot separate. Add a distinct cohort for a new test protocol. Match the task, plan, effort, version, speed and repeat count. Record duration, both allowance changes, test date and promotion status. Separate rounded readings and missing limits. Exclude resets, holiday boosts and unknown conditions from standard usage comparisons.
 - Before publishing, run `node check-efficiency.cjs`, `node check-data.cjs` and `git diff --check`. The script checks the two CSV exports against chart inputs, validates the chart range and checks meter formats and duplicates. It cannot verify original sources. Review changes against the linked sources, exercise affected views in a browser and check the deployed files.
