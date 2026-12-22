@@ -3,14 +3,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare AI models and plans</title>
 <meta name="description" content="Compare model scores, API costs, monthly plans and measured usage limits. Includes Claude, Codex, Gemini, Grok and open models.">
-<link rel="stylesheet" href="style.css?v=7">
-<script defer src="data.js?v=7"></script><script defer src="frontier.js?v=7"></script>
-<script defer src="brands.js?v=7"></script>
-<script defer src="app.js?v=7"></script><script defer src="plans.js?v=7"></script>
-<link rel="stylesheet" href="glass.css?v=7">
-<link rel="stylesheet" href="models.css?v=7">
-<script defer src="menus.js?v=7"></script>
-<script defer src="engagement.js?v=7"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script defer src="data.js?v=8"></script><script defer src="frontier.js?v=8"></script>
+<script defer src="brands.js?v=8"></script>
+<script defer src="sort.js?v=8"></script>
+<script defer src="app.js?v=8"></script><script defer src="plans.js?v=8"></script>
+<link rel="stylesheet" href="glass.css?v=8">
+<link rel="stylesheet" href="models.css?v=8">
+<script defer src="menus.js?v=8"></script>
+<script defer src="engagement.js?v=8"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
@@ -54,19 +55,19 @@
 <p class="small" id="plotInfo">Higher scores are better. Lower costs are farther left. Select a point or use the menu to inspect overlapping points.</p>
 <label>Selected result<select id="point"></select></label>
 <div id="space" aria-describedby="plotInfo"></div><p class="small" id="axis"></p><div class="legend" aria-label="Providers in this plot"></div></div>
-<table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score ↑</th><th id="costUnit">Cost per attempt ↓</th></tr></thead><tbody id="rows"></tbody></table>
+<table class="chart"><thead><tr><th id="dimension">Model</th><th id="unit">Score</th><th id="costUnit">Cost per attempt</th></tr></thead><tbody id="rows"></tbody></table>
 <button id="moreRows" aria-controls="rows" hidden></button>
 <div class="foot"><a id="origin"></a><a id="export" download>Download CSV</a></div></div>
 <p class="small" id="warning"></p>
 <details id="rankGuide">
 <summary>Why do rankings and prices differ?</summary>
-<p>The main table ranks Cognition’s weighted scores, highest first. Lower cost breaks an exact tie. Only results reported for the selected effort qualify. <button id="bestAll">See all 40 at their best effort</button></p>
+<p>By default, higher scores come first and lower cost breaks a tie. Select a column to sort all matching results. Select it again to reverse. Only results reported for the selected effort qualify. <button id="bestAll">See all 40 at their best effort</button></p>
 <p>Anthropic’s launch chart selected nine models. All 43 overlapping scores agree at its displayed precision. At Medium, GPT-6.2 Astra (42.20%) and Gemini 4 Carbon (40.90%) enter above Fable 5.2, moving it from third to fifth. Fable still beats GPT-6.2 Sol by 0.49 percentage points. Sol and Astra are separate models.</p>
 <p>At Medium, GPT-6.3 Astra scored 35.30% at $1.340 versus 42.20% at $2.469 for GPT-6.2 Astra. At Max the scores are 44.12% and 44.19%. Effort names do not fix a token budget across models. Small differences may reflect run variability.</p>
 <p>Cognition reports cost per attempt at listed API rates including public discounts. Anthropic recalculated Claude costs for its release. Fable 5.2 Medium costs $3.103 here and $2.48 in the release chart. A price cap can change which models qualify. <a href="?test=code&amp;view=effort&amp;effort=Medium#compare">Inspect the launch snapshot</a> or <a href="?test=frontier#compare">return to Cognition</a>.</p>
 </details>
 <p>These prices estimate API spend per task. For subscription limits, see <a href="#usage">measured usage</a>.</p>
-<div class="jump" aria-label="In this guide"><a href="#findings">Key findings</a><a href="#context">Context &amp; caching</a><a href="#strategy">How to choose</a><a href="#holiday">Claude holiday offer</a></div>
+<div class="jump" aria-label="In this guide"><a href="#findings">Key findings</a><a href="#strategy">How to choose</a><a href="#context">Context &amp; caching</a><a href="#holiday">Claude holiday offer</a></div>
 <article id="findings" class="guide">
 <h2>Key findings</h2>
 <p class="small" id="evidenceLabel"></p>
@@ -78,6 +79,15 @@
 <p>Anthropic reports Opus 5.6 at 91.4% on tool-assisted BenchCAD, up from 65.3% for 5.5. Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1 versus 68.8% for Sonnet 5.5. Results vary by task.</p>
 <p>Both new models support a 1M-token context and always-on thinking. Claude Code 2.1.354 or later supports both. Check <code>/model</code> and <code>/effort</code>. Some requests may fall back to earlier models. The launch also introduces 3D Builds for creating and refining 3D objects.</p>
 <p>OpenAI reports 48.4% for Astra on FrontierCode-AA 2.0. This page uses 44.1% from FrontierCode 2.0 Main. These are different evaluations. <a href="#sources">Compare the sources</a>.</p></details>
+</article>
+<article id="strategy" class="guide">
+<h2>How to choose</h2>
+<p class="small">Editorial suggestions based on the results above. Choose a goal for a starting point and a way to test it.</p>
+<label class="goal">What matters most?<select id="goal">
+<option>Routine coding</option><option>Hard bugs and code review</option><option>Large repositories and long documents</option><option>Everyday writing and research</option><option>Keeping subscription costs down</option>
+</select></label>
+<div class="advice" aria-live="polite"><p><strong>Start with </strong><span id="start"></span></p><p><strong>Reconsider when </strong><span id="rethink"></span></p></div>
+<p>For a fair comparison, count retries, review time and failed attempts. Divide the total cost or quota used by the number of results you accepted. Keep each provider’s meter separate.</p>
 </article>
 <article id="context" class="guide">
 <h2>What fits in a long session?</h2>
@@ -97,15 +107,6 @@
 <p>A cache hit means the service can reuse earlier input. For 100,000 input tokens on Opus 5.6, a regular API read costs $0.40, a five-minute cache write costs $0.50 and a cache hit costs $0.02. The cached text still occupies context. Repeating a request does not guarantee a hit.</p>
 <p>For Sol 6.2 and Astra 6.3, crossing 272K input tokens changes the API rate on the entire request. With 300K new input tokens and 2K output tokens, Sol costs $1.23 in one request. Two independent calls of 150K input and 1K output each total $0.62, assuming no repeated context. Splitting can lose information that needs to be considered together.</p>
 <p><a href="#api">Try the price calculator</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API rates</a> · <a href="https://code.claude.com/docs/en/context-window">What uses context</a></p></details>
-</article>
-<article id="strategy" class="guide">
-<h2>How to choose</h2>
-<p class="small">Editorial suggestions based on the results above. Choose a goal for a starting point and a way to test it.</p>
-<label class="goal">What matters most?<select id="goal">
-<option>Routine coding</option><option>Hard bugs and code review</option><option>Large repositories and long documents</option><option>Everyday writing and research</option><option>Keeping subscription costs down</option>
-</select></label>
-<div class="advice" aria-live="polite"><p><strong>Start with </strong><span id="start"></span></p><p><strong>Reconsider when </strong><span id="rethink"></span></p></div>
-<p>For a fair comparison, count retries, review time and failed attempts. Divide the total cost or quota used by the number of results you accepted. Keep each provider’s meter separate.</p>
 </article>
 </section>
 <section id="holiday">
@@ -136,8 +137,10 @@
 <div class="pills" id="tiers" role="group" aria-label="Monthly plan"><button aria-pressed="true">$100 plans</button><button aria-pressed="false">$20 plans</button></div>
 <label>Filter by effort<select id="meterLevel"><option>All efforts</option><option>Low</option><option>Medium</option><option>High</option><option>Xhigh</option><option>Max</option></select></label>
 </div>
+<p class="small">Rows start grouped by model. Select a heading to sort, then select it again to reverse. “No cap” stays last. Run time covers all 20 runs.</p>
 <table id="meter"><thead><tr><th>Model &amp; effort</th><th>5 hours</th><th>Week</th><th>Run time</th></tr></thead><tbody id="measures"></tbody></table>
 <p class="small" id="planNote"></p>
+<p class="small">The same test has no $200 or $500 readings in this snapshot. See <a href="#plans">monthly plans</a> for prices.</p>
 <div class="foot"><span><a href="https://aicodingdaily.com/subscription-usage">AI Coding Daily</a> · Dec 19 snapshot</span><span>Before the holiday offer</span></div>
 </div>
 <p>Each row comes from the latest run listed for that model in the snapshot. Dates differ across models. “&lt;1%” means no visible movement. An integer meter can hide a sizable relative difference. The times describe the run, not how long a subscription lasts.</p>
@@ -171,7 +174,7 @@
 <div id="bill" role="status"></div>
 <details id="matches"><summary>Which plans fit my budget?</summary><div id="afford"></div></details>
 <div class="bundle" id="bundle"></div>
-<p class="small">Each menu shows all monthly tiers. An amount marked “over” would exceed the budget with your other selections. Usage units differ by provider.</p>
+<p class="small">Menus show the individual options covered here. <a href="#api">DeepSeek API charges</a> are separate from free chat. An amount marked “over” would exceed the budget with your other selections. Usage units differ by provider.</p>
 <details><summary>OpenCode model limits</summary><p>These are OpenCode’s estimates of requests per five hours, based on typical traffic. Actual requests vary. All models draw from the same plan balance. The five-hour cap is 20% of monthly usage and the weekly cap is 50%.</p>
 <table><thead><tr><th>Model</th><th>Go · $10</th><th>Go Plus · $40</th></tr></thead><tbody id="oc"></tbody></table>
 <p><a href="https://opencode.ai/go">OpenCode estimates</a> · <a href="https://opencode.ai/docs/console/go/">Limits and region settings</a>. Some models have geographic restrictions. DeepSeek requires the Global region. Model versions may differ from the coding benchmark.</p></details>
@@ -186,6 +189,7 @@
 <div class="inputs"><label>New input tokens<input type="number" min="0" value="10000" id="newTokens"></label><label>Cached input tokens<input type="number" min="0" value="0" id="cached"></label><label>Output tokens<input type="number" min="0" value="2000" id="output"></label></div>
 <div class="pills" id="examples" aria-label="Sample requests"><button>Short request</button><button>300K input</button><button>300K with 90% cached</button></div>
 <p id="invalid" role="status"></p>
+<p class="small">Prices start in the original list order. Select a heading to sort, then select it again to reverse. Sample cost sorts before rounding, with over-limit requests last.</p>
 <table class="api"><thead><tr><th>Model</th><th>Input</th><th>Cache hit</th><th>Output</th><th>Sample cost</th></tr></thead><tbody id="rates"></tbody></table>
 <p class="small">Standard service. Excludes cache writes, tools, extra regional fees and discounts. Check your own tokenizer and reasoning output. DeepSeek peak times are weekdays 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. <a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek pricing</a></p>
 <p><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">Sol 6.2</a> and <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra 6.3</a> charge twice the input and cached rates and 1.5× the output rate above 272,000 input tokens for the full API request. The Claude models shown keep <a href="https://platform.claude.com/docs/en/about-claude/pricing">standard rates</a> across their 1M windows. <a href="#context">How context works</a></p>

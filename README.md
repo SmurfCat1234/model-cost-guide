@@ -10,8 +10,10 @@ The [Claude holiday allowance](https://smurfcat1234.github.io/model-cost-guide/#
 
 ## Tools
 
+Select a column heading to sort, then select it again to reverse. Bars sorts the entire filtered set before showing the first ten. Copy link preserves the selected column and direction. Usage and API prices start in their original table order.
+
 - [Models](https://smurfcat1234.github.io/model-cost-guide/#compare) — Compare scores at the same effort, pick two configurations, or set a maximum average task cost.
-- [Plans and budget](https://smurfcat1234.github.io/model-cost-guide/#plans) — Combine individual subscriptions across eight providers. Each provider links to its own terms. Some offers have regional restrictions.
+- [Plans and budget](https://smurfcat1234.github.io/model-cost-guide/#plans) — Combine individual subscriptions across 12 providers. Each provider links to its own terms. Some offers have regional restrictions.
 - [Usage](https://smurfcat1234.github.io/model-cost-guide/#usage) — Filter 54 third-party measurements by tier and effort. Adjust a personal meter change during Claude’s holiday promotion.
 - [API prices](https://smurfcat1234.github.io/model-cost-guide/#api) — Estimate token charges separately from subscriptions.
 

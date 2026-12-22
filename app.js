@@ -187,17 +187,26 @@ function drawPlot(rows,format,price,coding){
 for(const id of ['bars','plot'])get(id).onclick=()=>{
   plot=id==='plot';draw();
 };
+const effortOrder=['None','Minimal',...levels];
+function configuration(model,level){
+  const rank=effortOrder.indexOf(level);
+  return model+' / '+(rank<0?99:rank);
+}
+const barSort=sortableTable('rows',{
+  name:r=>configuration(r.model,r.level),score:r=>r.score,cost:r=>r.cost
+},draw,params);
 const previewCount=10;
 let expandedRows=params.get('rows')==='all';
 function setRowScope(total, canExpand){
+  const top=barSort.active?.key==='score' && barSort.active.dir==='desc';
   const shortened=canExpand && total>previewCount && !expandedRows;
   for(const [i,row] of Array.from(get('rows').rows).entries())row.hidden=shortened && i>=previewCount;
   for(const button of [get('showAll'),get('moreRows')]){
     button.hidden=!canExpand || total<=previewCount;
     button.setAttribute('aria-expanded',String(!shortened));
-    button.textContent=shortened?'Show all '+total:'Show top '+previewCount;
+    button.textContent=shortened?'Show all '+total:(top?'Show top ':'Show first ')+previewCount;
   }
-  get('rankStatus').textContent=shortened?'Top '+previewCount+' of '+total+' results':total+' results';
+  get('rankStatus').textContent=shortened?(top?'Top ':'First ')+previewCount+' of '+total+' results':total+' results';
 }
 function toggleRows(e){
   expandedRows=!expandedRows;
@@ -242,13 +251,21 @@ function draw() {
   get('rankGuide').hidden=!coding;
   get('rankBar').hidden=!coding;
   const ranked=mode===0 || mode>=3;
+  // Sort only the bar display. Plot selection, A/B identity and winners use the original rows.
+  const labels=[['Model','Configuration','Effort','Model & effort','Model & effort'][mode],
+    k===1?'Index':'Score',coding?'Cost / attempt':'Cost / task'];
+  const ordered=barSort.order(rows.map((r,index)=>({...r,index})),ranked?{key:'score',dir:'desc'}:null,labels);
   const modelCount=new Set(all.map(r=>r.model)).size;
   const scope=mode===0 ? effort+' · '+rows.length+' of '+modelCount+' models report this effort'
-    : mode===1 ? 'A and B in your selected order'
+    : mode===1 ? 'Selected configurations'
     : mode===2 ? get('a').value+' · Reported efforts'
     : mode===3 ? 'Highest score per model across reported efforts'
     : 'Highest score per model within your cost limit';
-  get('rankScope').textContent=scope+(ranked?' · Higher score first, then lower cost':'')+(expanded?' · Cognition':' · Anthropic launch prices');
+  const sort=barSort.active;
+  const direction=sort?.dir==='asc'?'ascending':'descending';
+  const sortNote=plot||!sort?'':ranked&&sort.key==='score'&&sort.dir==='desc'?' · Higher score first, then lower cost':
+    ' · '+({name:labels[0],score:labels[1],cost:'Cost'})[sort.key]+' '+direction;
+  get('rankScope').textContent=scope+sortNote+(expanded?' · Cognition':' · Anthropic launch prices');
   get('resultTitle').textContent=['FrontierCode · Launch archive','Intelligence Index','Materials science','FrontierCode 2.0'][k];
   let insight;
   if(!rows.length){
@@ -271,14 +288,11 @@ function draw() {
   }
   if(insight)summary.textContent=insight;
   drawPlot(rows,format,price,coding);
-  get('dimension').textContent=['Model','Configuration','Effort','Model & effort','Model & effort'][mode];
-  get('unit').textContent=k===1?'Index ↑':'Score ↑';
-  get('costUnit').textContent=coding?'Cost / attempt ↓':'Cost / task ↓';
   const body=get('rows');
   body.replaceChildren();
-  rows.forEach((r,i)=>{
+  ordered.forEach((r,i)=>{
     const row=body.insertRow(), title=row.insertCell();
-    title.textContent=mode===2?r.level:(mode===1?(i?'B · ':'A · '):'')+r.model;
+    title.textContent=mode===2?r.level:(mode===1?(r.index?'B · ':'A · '):'')+r.model;
     if(mode===1 || mode>=3){
       const hint=document.createElement('small');
       hint.textContent=r.level;title.append(hint);
@@ -320,6 +334,10 @@ get('share').onclick=async()=>{
   if(mode===0) url.searchParams.set('effort',effort);
   for(const key of mode===1?['a','ea','b','eb']:mode===2?['a']:[]) url.searchParams.set(key,get(key).value);
   if(expandedRows && !get('showAll').hidden)url.searchParams.set('rows','all');
+  if(barSort.selected){
+    url.searchParams.set('sort',barSort.selected.key);
+    url.searchParams.set('dir',barSort.selected.dir);
+  }
   if(plot)url.searchParams.set('chart','plot');
   url.hash='compare';
   const result=get('copyResult');
@@ -390,12 +408,21 @@ const monthly20 = [
   ["Gemini 4 Hydrogen", "Xhigh", "59%", "15%", "127m 42s"],
   ["Gemini 4 Carbon", "Medium", "256%", "66%", "242m 47s"]
 ];
+function quota(value){
+  if(value==='No cap') return null;
+  // An ordinal key for the threshold, not an estimate of actual consumption.
+  return value==='<1%'?0:parseFloat(value);
+}
 let meterTier=0;
+const usageSort=sortableTable('measures',{
+  name:r=>configuration(r[0],r[1]),session:r=>quota(r[2]),week:r=>quota(r[3]),
+  duration:r=>{const [m,s]=r[4].split('m ');return Number(m)*60+parseInt(s,10)}
+},()=>plan(meterTier));
 function plan(index){
   meterTier=index;
   [...get('tiers').children].forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
   const target=get('measures');target.replaceChildren();
-  for(const [name,eff,...values] of index?monthly20:monthly100) {
+  for(const [name,eff,...values] of usageSort.order(index?monthly20:monthly100)) {
     if(get('meterLevel').selectedIndex && get('meterLevel').value!==eff) continue;
     const row=target.insertRow(), model=row.insertCell(), hint=document.createElement('small');
     model.textContent=name;hint.textContent=eff;model.append(hint);decorateCell(model,name);
@@ -466,7 +493,7 @@ document.querySelectorAll('a[href^="#"]:not(#top):not(#up)').forEach(link=>{
 window.addEventListener('hashchange',route);
 window.addEventListener('load',()=>requestAnimationFrame(route));
 route();
-for(const model of ['Opus 5.6','Sonnet 5.6','GPT-6.2 Sol','Gemini 4 Neon']){
+for(const model of ['Opus 5.6','Sonnet 5.6','GPT-6.2 Sol','GPT-6.3 Astra','Gemini 4 Neon','Gemini 4 Carbon']){
   const shortcut=document.createElement('button');
   shortcut.textContent=model;
   mark(shortcut,model);

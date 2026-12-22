@@ -40,7 +40,20 @@ const providers = [
     ['Lite',600,'20,000 credits per month. Singapore region.'],
     ['Essential',1000,'45,000 credits per month. Singapore region.'],
     ['Standard',1800,'80,000 credits per month. Singapore region.'],
-    ['Pro',4300,'200,000 credits per month. Singapore region.']]]
+    ['Pro',4300,'200,000 credits per month. Singapore region.']]],
+  ['Meta Muse','https://www.meta.com/help/subscriptions/1021145227643680/','Personal agent. Availability varies by region and account.',[
+    ['Free',0,'Limited usage. Availability varies by region and account.'],
+    ['Power',2000,'500M Muse tokens per week. Limited availability.'],
+    ['Maximum',10000,'3B Muse tokens per week. Limited availability.']]],
+  ['DeepSeek','https://www.deepseek.com/en/download/','Free chat app. API tokens are billed separately.',[
+    ['Chat · Free',0,'Chat only. Use API prices to estimate token charges separately.']]],
+  ['Mistral Vibe','https://mistral.ai/products/vibe/','Chat and coding. Fair usage limits apply.',[
+    ['Free',0,'Limited coding sessions.'],
+    ['Pro',1499,'CLI, IDE and web coding with fair usage limits.']]],
+  ['Devin','https://devin.ai/pricing','Coding agents. Extra on-demand credits cost more.',[
+    ['Free',0,'Limited agent usage and model selection.'],
+    ['Pro',2000,'Daily and weekly allowances. Extra credits billed separately.'],
+    ['Max',20000,'Weekly allowance. Extra credits billed separately.']]]
 ];
 const usd=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100?2:0}).format(cents/100);
 const budget=get('budget');
@@ -104,11 +117,16 @@ const goEstimates=[
   ['Muse Ember 1.1',41200,165000],['DeepSeek V4.1 Flash 1214',43300,86700],['Muse Spark 1.2 Contributor',45300,90600],
   ['Muse Spark 1.3 Contributor',45300,90600],['Hy4 flash',60700,121000]
 ];
-for(const data of goEstimates){
-  const tr=get('oc').insertRow();
-  for(const value of data) tr.insertCell().textContent=value.toLocaleString('en-US');
-  decorateCell(tr.cells[0],data[0]);
+const goSort=sortableTable('oc',{name:r=>r[0],go:r=>r[1],plus:r=>r[2]},showGo);
+function showGo(){
+  get('oc').replaceChildren();
+  for(const data of goSort.order(goEstimates,{key:'go',dir:'asc'})){
+    const tr=get('oc').insertRow();
+    for(const value of data) tr.insertCell().textContent=value.toLocaleString('en-US');
+    decorateCell(tr.cells[0],data[0]);
+  }
 }
+showGo();
 const rates=[
   ['Sonnet 5.5 / 5.6',2,.1,10],['GPT-6.2 Sol',2,.1,10],['Opus 5.5 / 5.6',4,.2,20],
   ['GPT-6.3 Astra',8,.4,40],['Fable 5.2',8,.2,40],
@@ -124,6 +142,9 @@ exampleButtons.forEach((button,index)=>{
     apiCost();
   };
 });
+const apiSort=sortableTable('rates',{
+  name:r=>r.model,input:r=>r.prices[0],cache:r=>r.prices[1],output:r=>r.prices[2],cost:r=>r.cost
+},apiCost);
 function apiCost(){
   const valid=counts.every(el=>el.value!==''&&el.validity.valid&&Number.isSafeInteger(el.valueAsNumber));
   const [fresh,cached,output]=counts.map(el=>el.valueAsNumber);
@@ -135,22 +156,22 @@ function apiCost(){
     'Long-context API rates apply to Sol and Astra.':'Standard short-context rates apply to Sol and Astra.']:
     ['Use nonnegative whole token counts in all three fields.'];
   get('rates').replaceChildren();
-  for(const [model,...base] of rates){
+  const estimates=rates.map(([model,...base])=>{
     const gpt=model.startsWith('GPT-');
     const prices=gpt&&long?[base[0]*2,base[1]*2,base[2]*1.5]:base;
+    const fits=gpt?input<=922000&&output<=128000:
+      input+output<=1000000 && output<=(model.startsWith('DeepSeek')?384000:128000);
+    const cost=valid&&fits?prices.reduce((sum,v,i)=>sum+counts[i].valueAsNumber*v,0)/1e6:null;
+    return {model,prices,cost};
+  });
+  if(valid&&estimates.some(r=>r.cost===null)) info.push('Rows over the input, output or combined window are excluded. This estimate uses 1,000,000 for a listed 1M window.');
+  for(const {model,prices,cost} of apiSort.order(estimates)){
     const row=get('rates').insertRow();
     row.insertCell().textContent=model;
     decorateCell(row.cells[0],model);
     for(const price of prices) row.insertCell().textContent='$'+price;
-    const fits=gpt?input<=922000&&output<=128000:
-      input+output<=1000000 && output<=(model.startsWith('DeepSeek')?384000:128000);
-    if(!valid||!fits){
-      row.insertCell().textContent=valid?'Over limit':'—';
-      if(valid&&info.length===2) info.push('Rows over the input, output or combined window are excluded. This estimate uses 1,000,000 for a listed 1M window.');
-      continue;
-    }
-    const cost=prices.reduce((sum,v,i)=>sum+counts[i].valueAsNumber*v,0)/1e6;
-    row.insertCell().textContent=cost>0&&cost<.0001?'<$0.0001':'$'+cost.toFixed(4);
+    row.insertCell().textContent=cost===null?(valid?'Over limit':'—'):
+      cost>0&&cost<.0001?'<$0.0001':'$'+cost.toFixed(4);
   }
   get('invalid').textContent=info.join(' ');
 }
