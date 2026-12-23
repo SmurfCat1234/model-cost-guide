@@ -2,7 +2,7 @@
 (()=>{
   const meta={
     daily:['AI Coding Daily','https://aicodingdaily.com/leaderboard',
-      'Score on the source’s scale. Cost and elapsed time are averages per prompt. Results depend on the coding agent.'],
+      'Points out of 100. API cost and elapsed time are averages per prompt. Results depend on the coding agent.'],
     terminal:['Terminal-Bench 4.1','https://www.tbench.ai/?version=4.1&efforts=all',
       'Accuracy ± 95% confidence margin. USD per trial = total cost ÷ trials. Time is the mean trial duration.'],
     releases:['Artificial Analysis · Releases','https://artificialanalysis.ai/models/releases?sort=intelligence',
@@ -140,7 +140,8 @@
   more.onclick=()=>{expanded=!expanded;render()};
   query.oninput=pick.onchange=weights.onchange=()=>{expanded=false;render()};
   share.onclick=async()=>{
-    const url=new URL('./',location.href);
+    const url=new URL(location.href);
+    url.search='';
     url.hash='compare';
     const q=url.searchParams;
     q.set('test',id);

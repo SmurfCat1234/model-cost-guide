@@ -20,7 +20,7 @@ def clean(s):
 
 def daily():
     page = read('daily')
-    assert 'Avg time per prompt' in clean(page)
+    assert all(x in clean(page) for x in ('Total points (max 100)', 'Avg cost per prompt', 'Avg time per prompt'))
     for row in re.findall(r'<tr\b.*?</tr>', page, re.S):
         cells = [clean(s) for s in re.findall(r'<td\b.*?</td>', row, re.S)]
         if not cells or not cells[0].isdigit():
@@ -39,6 +39,7 @@ def terminal():
     pos = page.index('"leaderboard_id"')
     assert 'Terminal-Bench 4.1' in page[pos-6000:pos]
     rows, _ = json.JSONDecoder().raw_decode(page[page.rindex('"rows":[', 0, pos)+7:])
+    assert len({row['leaderboard_id'] for row in rows}) == 1
     for row in rows:
         if row['status'] != 'display':
             continue
@@ -52,6 +53,8 @@ def terminal():
 
 def releases():
     page = read('aa')
+    count = int(re.search(r'(\d+) of [\d,]+ releases', clean(page))[1])
+    seen = 0
     for item in re.findall('<li[ >].*?</li>', page, re.S):
         if 'truncate text-sm font-medium' not in item:
             continue
@@ -65,7 +68,11 @@ def releases():
             return nums[0], nums[-1]
         low, high = bounds(score)
         cheap, dear = bounds(price)
+        seen += 1
+        assert low is None or 0 <= low <= high
+        assert cheap is None or 0 <= cheap <= dear
         yield dict(name=name, score=high, low=low, cost=cheap, upper=dear, openWeights='Open weights' in text)
+    assert seen == count
 
 
 output = {}
@@ -88,4 +95,6 @@ parts = []
 for name, board in output.items():
     records = ',\n'.join(json.dumps(r, ensure_ascii=False) for r in board['rows'])
     parts.append(f'"{name}": {{"date":"{board["date"]}","rows":[\n{records}\n]}}')
+if output == previous:
+    sys.exit(0)
 file.write_text(prefix + '{\n' + ',\n'.join(parts) + '\n};\n', encoding='utf8')

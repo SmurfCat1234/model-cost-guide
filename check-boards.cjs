@@ -55,7 +55,7 @@ const {pathToFileURL}=require('node:url');
     assert.match(csv,/DeepSeek/);
     await p.click('#boardShare');
     const link=await p.evaluate(()=>window.copied);
-    await p.goto(base+'?'+new URL(link).searchParams+'#compare');
+    await p.goto(link);
     assert.equal(await p.innerText('#boardRows'),visible);
     await select('frontier');
     assert(await p.isVisible('#rows'));

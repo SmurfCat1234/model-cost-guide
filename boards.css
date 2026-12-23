@@ -36,5 +36,6 @@
  #board .brandMark{width:17px;height:17px}
  #board .sortColumn{display:inline;overflow-wrap:anywhere;white-space:normal;max-width:100%;padding:0}
  #board th:nth-child(3){width:24%}
- #board :is(th,td):last-child{width:16%}
+ #board th:nth-child(4){width:16%}
+ #board table:has(th[hidden]) th:nth-child(3){width:34%}
 }
