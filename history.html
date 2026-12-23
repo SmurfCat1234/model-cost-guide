@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="models.css?v=13">
 <link rel="stylesheet" href="history.css?v=1">
 <script defer src="brands.js?v=9"></script>
-<script defer src="snapshots.js?v=1"></script>
-<script defer src="history.js?v=1"></script>
+<script defer src="snapshots.js?v=2"></script>
+<script defer src="history.js?v=2"></script>
 <script defer src="engagement.js?v=12"></script>
 </head><body><main>
 <div class="back"><a href="./#compare">← Model comparison</a><a href="#updates">Update log ↓</a></div>
@@ -17,9 +17,9 @@
 <p>Did a newer model score higher? Did it cost less to run?</p>
 <section>
 <h2>Compare releases</h2>
-<p>One <a href="https://cognition.com/frontiercode">FrontierCode 2.0 Main</a> snapshot, <span id="date"></span>. Versions run from oldest to newest. Scores use a 0–100 scale. The longest cost bar marks the most expensive result shown.</p>
+<p>Latest <a href="https://cognition.com/frontiercode">FrontierCode 2.0 Main</a> snapshot, <span id="date"></span>. Versions run from oldest to newest. Scores use a 0–100 scale. The longest cost bar marks the most expensive result shown.</p>
 <div class="filters">
-<label>Model family<select id="family"><option>Opus</option><option>Sonnet</option><option>GPT Sol</option><option>GPT Astra</option></select></label>
+<label>Model family<select id="family"><option>Opus</option><option>Sonnet</option><option>GPT Sol</option><option>GPT Astra</option><option>DeepSeek Flash</option></select></label>
 <label>Effort<select id="effort"></select></label>
 </div>
 <div id="release" aria-live="polite"></div>
@@ -51,13 +51,12 @@
 </section>
 <section id="updates">
 <h2>Update log</h2>
-<ul>
+<ul id="notes">
+<li><time>2026-12-23</time> Added <a href="https://cognition.com/frontiercode">DeepSeek V4.1 Flash 1214</a> at Low, High and Max. <a href="./?test=frontier&amp;view=effort&amp;effort=Max&amp;model=DeepSeek+V4.1+Flash+1017&amp;model=DeepSeek+V4.1+Flash+1214#compare">Compare both revisions at Max</a>. Cognition reports no Medium result for either.</li>
+<li><time>2026-12-23</time> <a href="https://aicodingdaily.com/subscription-usage">The $100 report</a> now includes Sonnet 5.6 and Google AI Ultra runs. The source gives update dates but does not confirm test dates and promotion status. The <a href="./#usage">usage table</a> retains the Dec 19 readings.</li>
 <li><time>2026-12-22</time> Updated <a href="https://opencode.ai/go">OpenCode estimates</a> for Kimi K3.2 Flash and the Fast versions of GLM-5.3, Kimi K3.1 Pro and DeepSeek V4.1 Flash 1214. The two Muse Spark Contributor entries remain in the <a href="opencode.csv" download>Dec 21 archive</a>.</li>
 <li><time>2026-12-22</time> <a href="https://artificialanalysis.ai/models/releases?sort=intelligence">Artificial Analysis</a> listed Opus 5.6 at $1.44–$11.56 per task, up from $1.42–$11.37 on Dec 21. The launch chart still uses Anthropic’s $1.69–$12.39 range.</li>
 <li><time>2026-12-22</time> Kept the <a href="./#usage">Dec 19 usage table</a> separate from <a href="https://aicodingdaily.com/subscription-usage">new Opus 5.6 runs</a>. Their <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">holiday promotion</a> status is unknown.</li>
-</ul>
-<ul id="notes"></ul>
-<ul>
 <li><time>2026-12-21</time> Added <a href="https://github.com/SmurfCat1234/model-cost-guide/commit/e8267c4">shareable previews</a> and <a href="https://github.com/SmurfCat1234/model-cost-guide/commit/5f190c1">model filters and efficiency sorting</a>.</li>
 <li><time>2026-12-21</time> Switched to <a href="https://github.com/SmurfCat1234/model-cost-guide/commit/5ebba7a">Cognition’s full leaderboard</a>. The <a href="./?test=code#compare">launch chart</a> uses different prices for some models.</li>
 </ul>

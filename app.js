@@ -30,7 +30,7 @@ const findings = [
   ],[
     ['A score and a pass rate answer different questions.', 'Opus 5.6 Xhigh scored 57.60%, with a 62.27% pass rate. Passing the required checks still leaves room to lose points on quality. The CSV contains both measures.'],
     ['At Medium, Opus improved on both measures.', 'Opus 5.6 scored 55.99% at $1.348 versus 31.43% at $1.699 for 5.5. That is 24.56 percentage points higher at about 21% lower cost. Subscription savings remain unmeasured.'],
-    ['Missing effort settings affect the ranking.', 'GLM 5.3 and DeepSeek V4.1 Flash 1017 have no Medium entry. Choose “Best score per model” to see all 40 models. The DeepSeek API calculator covers the later Flash 1214 revision.']
+    ['Missing effort settings affect the ranking.', 'Neither DeepSeek V4.1 Flash revision has a Medium result. Choose Low, High or Max to compare 1017 and 1214, or “Best score per model” to see all 41 models. The API calculator uses 1214.']
   ]
 ];
 function showFindings(k){
@@ -454,7 +454,7 @@ function plan(index){
   const google=provider==='Google AI';
   const note=index?'Claude Pro, ChatGPT Plus and Google AI Pro ($19.99).':'Claude Max and ChatGPT Pro 100.';
   get('planNote').textContent=!target.rows.length?
-    (google&&!index?'No $100 Google reading. Select $20 plans for the measured Gemini runs.':'No matching runs. Try another effort or plan.'):
+    (google&&!index?'The Dec 19 snapshot only covers Gemini on the $20 tier. The Dec 23 Ultra report lacks confirmed test dates and promotion status.':'No matching runs. Try another effort or plan.'):
     (google?'Google AI Pro ($19.99). These Gemini readings do not establish the cost of every Antigravity session.':
     provider?provider+' · '+(index?'$20':'$100')+' tier.':note)+
     (index?' Over 100% spans multiple windows.':provider==='Claude'?'':' No five-hour cap on ChatGPT Pro 100. Astra 6.3 was absent from this tier.');

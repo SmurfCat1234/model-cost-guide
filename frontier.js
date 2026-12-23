@@ -1,4 +1,4 @@
-// Cognition FrontierCode 2.0 Main, 2026-12-21. Column names in frontier.csv.
+// Cognition FrontierCode 2.0 Main, 2026-12-23. Column names in frontier.csv.
 const frontier = [
 ["SWE-2.1", "Low", 16.7, 0.39, 18.69, 31168],
 ["SWE-2.1", "Medium", 26.1, 0.77, 29.04, 48631],
@@ -22,6 +22,9 @@ const frontier = [
 ["DeepSeek V4.1 Flash 1017", "Low", 17.32, 0.206, 19.7, 40659],
 ["DeepSeek V4.1 Flash 1017", "High", 19.78, 0.274, 22.39, 57169],
 ["DeepSeek V4.1 Flash 1017", "Max", 20.19, 0.384, 22.98, 82220],
+["DeepSeek V4.1 Flash 1214", "Low", 22.85, 0.248, 25.64, 43946],
+["DeepSeek V4.1 Flash 1214", "High", 26.16, 0.371, 29.48, 60594],
+["DeepSeek V4.1 Flash 1214", "Max", 30.03, 0.555, 33.74, 87007],
 ["Fable 5.1", "Low", 21.21, 3.007, 23.64, 28797],
 ["Fable 5.1", "Medium", 22.25, 3.891, 24.7, 37911],
 ["Fable 5.1", "High", 26.58, 5.386, 29.55, 54242],

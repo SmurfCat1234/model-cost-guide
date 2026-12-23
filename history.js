@@ -31,6 +31,7 @@ const families={
   Opus:['Opus 4.8','Opus 5','Opus 5.5','Opus 5.6'],
   Sonnet:['Sonnet 5.5','Sonnet 5.6'],
   'GPT Sol':['GPT-5.6 Sol','GPT-6 Sol','GPT-6.1 Sol','GPT-6.2 Sol'],
+  'DeepSeek Flash':['DeepSeek V4.1 Flash 1017','DeepSeek V4.1 Flash 1214'],
   'GPT Astra':['GPT-6 Astra','GPT-6.2 Astra','GPT-6.3 Astra']
 };
 function releases(){
@@ -80,7 +81,8 @@ el('date').textContent=latest.date;
 for(const s of [...snapshots].reverse()){
   const item=node('li','');
   item.append(node('time',s.date),' '+s.note);
-  el('notes').append(item);
+  const next=[...el('notes').children].find(li=>li.querySelector('time').textContent<s.date);
+  el('notes').insertBefore(item,next||null);
 }
 el('family').onchange=el('effort').onchange=releases;
 el('measure').onchange=el('model').onchange=el('level').onchange=archive;

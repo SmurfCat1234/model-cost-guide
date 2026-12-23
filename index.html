@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://smurfcat1234.github.io/model-cost-guide/coding-models-dec-2026.png">
 <meta name="twitter:image:alt" content="Four models at Medium effort on FrontierCode 2.0, December 2026. Scores and costs per attempt.">
 <link rel="stylesheet" href="style.css?v=9">
-<script defer src="data.js?v=9"></script><script defer src="frontier.js?v=9"></script>
+<script defer src="data.js?v=9"></script><script defer src="frontier.js?v=18"></script>
 <script defer src="brands.js?v=9"></script>
 <script defer src="sort.js?v=9"></script>
 <script defer src="efficiency.js?v=16"></script>
@@ -29,7 +29,7 @@
 <script defer src="cards.js?v=14"></script>
 <script defer src="card-art.js?v=14"></script>
 <script defer src="preview.js?v=14"></script>
-<script defer src="app.js?v=17"></script><script defer src="plans.js?v=17"></script>
+<script defer src="app.js?v=18"></script><script defer src="plans.js?v=17"></script>
 <link rel="stylesheet" href="glass.css?v=9">
 <link rel="stylesheet" href="models.css?v=16">
 <script defer src="usage.js?v=9"></script>
@@ -41,7 +41,7 @@
 <div class="mast">
 <header><div class="intro"><div>
 <h1>Compare AI models and plans</h1>
-<small>Last update · December 22, 2026 · USD · <a href="history.html">Trends &amp; updates</a></small>
+<small>Last update · December 23, 2026 · USD · <a href="history.html">Trends &amp; updates</a></small>
 </div>
 <div class="tools"><a class="star" href="https://github.com/SmurfCat1234/model-cost-guide" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub to star this project"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.2L7 14.3l-5-4.9 6.9-1Z"/></svg>Star on GitHub <b id="stars" hidden></b></a>
 <button id="theme" type="button"><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span id="themeName">Light mode</span></button></div></div>
@@ -59,7 +59,7 @@
 <section id="compare">
 <div class="chapter"><h2>Model comparison</h2><a href="#findings">Key findings ↓</a></div>
 <div class="filters"><div class="inputs"><label>Benchmark<select id="test">
-<option value="frontier">FrontierCode 2.0 · 40 models</option><option value="general">General intelligence · AA v5.1</option><option value="materials">Materials science · Claude</option></select></label>
+<option value="frontier">FrontierCode 2.0 · 41 models</option><option value="general">General intelligence · AA v5.1</option><option value="materials">Materials science · Claude</option></select></label>
 <label>Compare by<select id="mode"><option>Same effort</option><option>Two configurations</option><option>One model, all efforts</option><option>Best score per model</option><option>Best under a cost limit</option></select></label></div>
 <div class="controls"><label id="limitBox" hidden>Max USD per task<input id="limit" type="number" min="0" step="0.001" value="1"></label>
 <span class="mobileEffort">Reasoning effort</span><div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
@@ -125,7 +125,7 @@
 <p>For a fixed budget, use “Best under a cost limit” and sort by score. The best-effort views select each model’s highest score before calculating its ratio. Neither measure predicts accepted fixes or subscription usage. Small differences may reflect test noise.</p></details>
 <details id="rankGuide">
 <summary>Why do rankings and prices differ?</summary>
-<p>By default, higher scores come first and lower cost breaks a tie. Select a column to sort all matching results. Select it again to reverse. Only results reported for the selected effort qualify. <button id="bestAll">See all 40 at their best effort</button></p>
+<p>By default, higher scores come first and lower cost breaks a tie. Select a column to sort all matching results. Select it again to reverse. Only results reported for the selected effort qualify. <button id="bestAll">See all 41 at their best effort</button></p>
 <p>Anthropic’s launch chart selected nine models. All 43 overlapping scores agree at its displayed precision. At Medium, GPT-6.2 Astra (42.20%) and Gemini 4 Carbon (40.90%) enter above Fable 5.2, moving it from third to fifth. Fable still beats GPT-6.2 Sol by 0.49 percentage points. Sol and Astra are separate models.</p>
 <p>At Medium, GPT-6.3 Astra scored 35.30% at $1.340 versus 42.20% at $2.469 for GPT-6.2 Astra. At Max the scores are 44.12% and 44.19%. Effort names do not fix a token budget across models. Small differences may reflect run variability.</p>
 <p>Cognition reports cost per attempt at listed API rates including public discounts. Anthropic recalculated Claude costs for its release. Fable 5.2 Medium costs $3.103 here and $2.48 in the release chart. A price cap can change which models qualify. <a href="?test=code&amp;view=effort&amp;effort=Medium#compare">Inspect the launch snapshot</a> or <a href="?test=frontier#compare">return to Cognition</a>.</p>
@@ -196,11 +196,11 @@
 <h2>Subscription usage</h2>
 <div class="controls usageOptions"><label>Provider<select id="usageProvider"><option value="">All providers</option></select></label>
 <button id="seeGemini">Gemini · $20 tests</button><button id="seeLimits">Official limits ↓</button></div>
-<p id="usageIntro" class="small">The $100 test covers Claude and ChatGPT. The $20 test also includes 10 Gemini results. Select any provider to see its published limits.</p>
+<p id="usageIntro" class="small">The Dec 19 snapshot covers Claude and ChatGPT at $100. The $20 tier also includes 10 Gemini results. Select any provider to see its published limits.</p>
 <p class="notice" id="noMeasurement" hidden>No matching 20-run test in the <a href="https://aicodingdaily.com/subscription-usage">Dec 19 dataset</a>. Published allowances cannot predict how much one task uses.</p>
 <div id="measuredUsage"><h3>Measured usage</h3>
 <p>Four coding prompts, each repeated five times. The percentages show how much of each plan’s allowance those 20 runs used.</p>
-<p id="usageHoliday" class="notice"><strong>Claude 5.6 update · Dec 22.</strong> <a href="https://aicodingdaily.com/subscription-usage">AI Coding Daily</a> now lists Opus 5.6 on the $100 plan at Low, Medium and High. It does not say when the tests ran, whether <a href="#holiday">2× usage</a> applied or whether a reset occurred. We excluded these runs from the pre-offer table below. We found no matching Sonnet 5.6 batch there. <a href="#adjust">Adjust a holiday reading</a></p>
+<p id="usageHoliday" class="notice"><strong>Claude 5.6 update · Dec 23.</strong> <a href="https://aicodingdaily.com/subscription-usage">AI Coding Daily</a> lists both Opus 5.6 and Sonnet 5.6 on the $100 plan at Low, Medium and High. It does not say when the tests ran, whether <a href="#holiday">2× usage</a> applied or whether a reset occurred. We excluded these runs from the pre-offer table below. <a href="#adjust">Adjust a holiday reading</a></p>
 <div class="panel">
 <div class="controls">
 <div class="pills" id="tiers" role="group" aria-label="Monthly plan"><button aria-pressed="true">$100 plans</button><button aria-pressed="false">$20 plans</button></div>
@@ -237,7 +237,7 @@
 </div>
 <details><summary>How to run a fair test yourself</summary>
 <ol><li>Use the same repository revision, clean worktree, prompt, acceptance tests, tools and time budget. Fix the speed setting. Change one variable at a time.</li>
-<li>Record the plan, actual model, effort, promotion status and both meters. Stop background runs and parallel sessions. Keep cache conditions comparable.</li>
+<li>Record the plan, actual model, effort, promotion status and both meters. For a subscription-only run, check that Claude Code uses your plan and turn off <a href="https://support.claude.com/en/articles/11145838">usage credits</a> in Settings → Usage. Stop background runs and parallel sessions. Keep cache conditions comparable.</li>
 <li>Alternate model order across several tasks. Count retries and failed runs. Check the final patch and run hidden tests where possible.</li>
 <li>Record the settled meter changes, elapsed time and human corrections. Divide total meter changes by accepted results. Repeat after Jan 3 to check the holiday adjustment.</li></ol></details>
 </section>
@@ -277,10 +277,10 @@
 <section id="sources">
 <h2>Sources and limitations</h2>
 <p class="small"><a href="https://github.com/SmurfCat1234/model-cost-guide/tree/main/marks">Icon credits and licenses</a> · Brand marks identify products. This independent comparison has no vendor endorsement.</p>
-<p>Independent analysis of public data. The last update was Dec 22, 2026. Each dataset has its own observation date. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
+<p>Independent analysis of public data. The last update was Dec 23, 2026. Each dataset has its own observation date. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
 <ul>
 <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic launch charts</a> · Displayed values rounded to cents. <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=221">System card</a> · pp. 221–225 and 268–269.</li>
-<li><a href="https://cognition.com/frontiercode">FrontierCode leaderboard</a> · Separate 40-model snapshot. Uses the Main score, not pass rate. Costs can differ from Anthropic’s repriced results. The two sets include overlapping trials.</li>
+<li><a href="https://cognition.com/frontiercode">FrontierCode leaderboard</a> · Separate 41-model snapshot. Uses the Main score, not pass rate. Costs can differ from Anthropic’s repriced results. The two sets include overlapping trials.</li>
 <li><a href="#plans">Individual plans</a> · Each provider name links to its own pricing page. US monthly prices where specified. The Alibaba plan uses the Singapore region. <a href="https://cursor.com/pricing">Cursor pricing</a> redirects to Grok. Legacy subscriptions can differ.</li>
 <li><a href="https://cognition.com/blog/frontier-code-2.0">Cognition scoring</a> · <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1">AA methodology</a> · <a href="https://artificialanalysis.ai/models/releases?sort=intelligence">Live AA listings</a> · <a href="https://openai.com/index/introducing-gpt-6-3-astra/">Astra results</a>.</li>
 <li><a href="https://aicodingdaily.com/subscription-usage">Povilas Korop, AI Coding Daily</a> · Third-party subscription readings. The live table may change. Reddit reports are linked in the usage section.</li>
