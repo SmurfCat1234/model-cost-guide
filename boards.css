@@ -1,0 +1,40 @@
+#compare:not(.external) :is(#board,#boardSearch),
+#compare.external > :not(.chapter,.filters,#board),
+#compare.external > .filters > :not(.inputs),
+#compare.external > .filters > .inputs > label:nth-child(2),
+#compare.external > .chapter a{display:none!important}
+#compare.external .filters .inputs{margin:0}
+#boardQuery{width:100%;min-width:0}
+#board{padding:clamp(10px,2vw,20px);margin:16px 0}
+.boardControls,#coverage div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.boardControls:last-child{margin-top:18px}
+#effortField{width:180px;max-width:55%}
+#weightsField{display:flex;align-items:center;gap:8px}
+#weights{width:18px;height:18px;accent-color:var(--accent)}
+#boardCount,#coverage,#boardNote,#modelDetail p{font-size:14px;color:var(--sub)}
+#coverage{margin:12px 0}
+#coverage summary{cursor:pointer;color:var(--accent)}
+#coverage div{border-bottom:1px solid var(--line);padding:6px 0}
+#board table{table-layout:fixed}
+#board th:first-child{width:42%}
+#board td:first-child,#board th{overflow-wrap:anywhere}
+#board td:nth-child(2){color:var(--score)}
+#board td:nth-child(3){color:var(--cost)}
+#board small{display:block;font-size:.87em;color:var(--sub);font-weight:400}
+#boardMore{margin:15px auto;display:block}
+.inspectModel{cursor:pointer}
+.inspectModel:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#modelDetail{background:var(--panel);color:var(--ink);width:min(580px,94vw);max-height:82dvh;overscroll-behavior:contain;border:1px solid var(--outline);border-radius:18px;padding:22px}
+#modelDetail::backdrop{background:#06081599;backdrop-filter:blur(5px)}
+#modelDetail button{float:right}
+#modelDetail h3{border-top:1px solid var(--line);padding-top:16px;margin:18px 0 8px}
+#modelDetail p{margin:5px 0;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ #board :is(th,td){font-size:12px;padding:10px 2px;white-space:normal;overflow-wrap:anywhere}
+ #board th:first-child{width:38%}
+ #board td:first-child.named{padding-left:24px}
+ #board .brandMark{width:17px;height:17px}
+ #board .sortColumn{display:inline;overflow-wrap:anywhere;white-space:normal;max-width:100%;padding:0}
+ #board th:nth-child(3){width:24%}
+ #board :is(th,td):last-child{width:16%}
+}

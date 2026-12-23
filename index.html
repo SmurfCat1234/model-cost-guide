@@ -29,12 +29,15 @@
 <script defer src="cards.js?v=14"></script>
 <script defer src="card-art.js?v=14"></script>
 <script defer src="preview.js?v=14"></script>
-<script defer src="app.js?v=18"></script><script defer src="plans.js?v=17"></script>
+<script defer src="app.js?v=19"></script><script defer src="plans.js?v=17"></script>
 <link rel="stylesheet" href="glass.css?v=9">
 <link rel="stylesheet" href="models.css?v=16">
 <script defer src="usage.js?v=9"></script>
+<link rel="stylesheet" href="boards.css?v=1">
+<script defer src="boards-data.js?v=1"></script>
+<script defer src="boards.js?v=1"></script>
 <script defer src="menus.js?v=16"></script>
-<script defer src="engagement.js?v=12"></script>
+<script defer src="engagement.js?v=13"></script>
 </head><body>
 <a class="skip" href="#compare">Skip to comparisons</a>
 <main id="main">
@@ -59,8 +62,9 @@
 <section id="compare">
 <div class="chapter"><h2>Model comparison</h2><a href="#findings">Key findings ↓</a></div>
 <div class="filters"><div class="inputs"><label>Benchmark<select id="test">
-<option value="frontier">FrontierCode 2.0 · 41 models</option><option value="general">General intelligence · AA v5.1</option><option value="materials">Materials science · Claude</option></select></label>
-<label>Compare by<select id="mode"><option>Same effort</option><option>Two configurations</option><option>One model, all efforts</option><option>Best score per model</option><option>Best under a cost limit</option></select></label></div>
+<option value="frontier">FrontierCode 2.0 · 41 models</option><option value="general">AA v5.1 · Launch estimates</option><option value="materials">Materials science · Claude</option></select></label>
+<label>Compare by<select id="mode"><option>Same effort</option><option>Two configurations</option><option>One model, all efforts</option><option>Best score per model</option><option>Best under a cost limit</option></select></label>
+<label id="boardSearch">Search models or agents<input id="boardQuery" type="search" maxlength="80" placeholder="e.g. DeepSeek"></label></div>
 <div class="controls"><label id="limitBox" hidden>Max USD per task<input id="limit" type="number" min="0" step="0.001" value="1"></label>
 <span class="mobileEffort">Reasoning effort</span><div class="pills" id="levels" role="group" aria-label="Reasoning effort"></div>
 <button id="share"><svg class="ico share" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2m-3-4a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/></svg>Copy link</button></div><div id="copyResult" role="status"></div>
@@ -102,6 +106,17 @@
 </div>
 <div id="pair" hidden><div class="inputs" id="first"><label>Model A<select id="a"></select></label><label id="eaLabel">Effort A<select id="ea"></select></label></div>
 <div class="inputs" id="second"><label>Model B<select id="b"></select></label><label>Effort B<select id="eb"></select></label></div></div>
+</div>
+<details id="coverage" hidden></details>
+<div id="board" class="results" hidden>
+<div class="boardControls">
+<label id="effortField">Effort<select id="boardEffort"></select></label>
+<label id="weightsField"><input type="checkbox" id="weights"> Open weights</label>
+<button id="boardShare">Copy link</button></div>
+<p id="boardNote"></p><p id="boardCount" role="status"></p>
+<table><thead><tr><th>Model</th><th>Score</th><th>Cost</th><th>Time</th></tr></thead><tbody id="boardRows"></tbody></table>
+<button id="boardMore">Show all</button>
+<div class="boardControls"><a id="boardSource">Source</a><a id="boardCSV">Download CSV</a></div>
 </div>
 <div class="summary" aria-live="polite" id="finding"></div>
 <div class="results">

@@ -53,7 +53,7 @@
   const record=name=>send(name,name,true);
   let current='', since=null, timer=null, lastChoice='';
   function comparison(){
-    if(current!=='compare' || since===null)return '';
+    if(current!=='compare' || since===null || get('compare')?.classList.contains('external'))return '';
     const mode=views[get('mode').selectedIndex];
     const a=get('a').value, b=get('b').value;
     if(!models.has(a))return '';

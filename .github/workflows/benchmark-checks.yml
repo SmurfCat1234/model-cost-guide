@@ -1,0 +1,28 @@
+name: Benchmark browser checks
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/benchmark-sources']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare offline tests
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund @napi-rs/canvas@0.1.100 playwright@1.56.1
+          echo "CHROME_PATH=$(which google-chrome)" >> "$GITHUB_ENV"
+          node build/pages.cjs --sample
+      - name: Verify datasets and interactions
+        run: |
+          failed=0
+          for test in check-data check-efficiency build/snapshot check-engagement build/check-pages check-boards check-sort check-efficiency-ui check-groups check-history; do
+            echo "Running $test"
+            node "$test.cjs" --sample || failed=1
+          done
+          exit "$failed"

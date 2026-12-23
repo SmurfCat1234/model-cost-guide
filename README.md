@@ -4,6 +4,10 @@
 
 Compare Claude Code, OpenAI Codex, Gemini in Google Antigravity and Grok Build. See how coding scores change with reasoning effort, estimate a request's token cost and check what your subscription includes.
 
+### More benchmarks
+
+Select **Benchmark** or open [AI Coding Daily](https://smurfcat1234.github.io/model-cost-guide/?test=daily#compare), [Terminal-Bench 4.1](https://smurfcat1234.github.io/model-cost-guide/?test=terminal#compare) or [Artificial Analysis releases](https://smurfcat1234.github.io/model-cost-guide/?test=releases#compare). Select a name to inspect other results. Each table keeps its own scale and cost unit. Use column headers to sort. CSV exports include every filtered row.
+
 | Question | Try it |
 | --- | --- |
 | Which models score highest under $1 per coding attempt? | [Apply a $1 limit to FrontierCode 2.0](https://smurfcat1234.github.io/model-cost-guide/?test=frontier&view=limit&limit=1#compare) |
@@ -123,3 +127,9 @@ The date on each dataset refers to its snapshot. A scheduled check can leave the
 - For OpenCode changes, append the full dated numeric estimate set to `opencode.csv` and sync `goEstimates` in `plans.js`. Keep temporary unlimited offers separate.
 - Keep the December 19 usage snapshot separate. Add a distinct cohort for a new test protocol. Match the task, plan, effort, version, speed and repeat count. Record duration, both allowance changes, test date and promotion status. Separate rounded readings and missing limits. Exclude resets, holiday boosts and unknown conditions from standard usage comparisons.
 - Before publishing, run `node check-efficiency.cjs`, `node check-data.cjs` and `git diff --check`. The script checks the two CSV exports against chart inputs, validates the chart range and checks meter formats and duplicates. It cannot verify original sources. Review changes against the linked sources, exercise affected views in a browser and check the deployed files.
+
+### Refreshing the additional tables
+
+Save public HTML from [AI Coding Daily](https://aicodingdaily.com/leaderboard), [Terminal-Bench](https://www.tbench.ai/?version=4.1&efforts=all) and [Artificial Analysis](https://artificialanalysis.ai/models/releases?sort=intelligence) outside the repo as daily, terminal and aa. Run `python build/boards.py SOURCE_FOLDER YYYY-MM-DD`. Verify changed records, coverage and units against each original source. Bump the data script version only for actual changes. Run `node check-boards.cjs` with Playwright and Chromium.
+
+Daily includes ranked results only. Terminal includes displayed submissions and divides total USD by trial count. AA includes only rows in the public HTML response. It groups effort levels and may omit measurements. Never pair its range endpoints into a value ratio. Name matching ignores case, an initial Claude label and hyphen spacing, and preserves version suffixes.

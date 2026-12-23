@@ -79,6 +79,8 @@ function options(id, items, requested, fallback) {
 }
 if(params.has('limit')) get('limit').value=params.get('limit');
 function syncModels(initial = false) {
+  if (dataIndex()<0) return;
+  get('compare').classList.remove('external');
   const data=datasets[dataIndex()];
   const models=[...new Set(data.map(row=>row.model))].sort();
   for (const id of ['a','b']) {
@@ -233,6 +235,7 @@ get('bestAll').onclick=()=>{
   get('rankBar').scrollIntoView({block:'center'});
 };
 function draw() {
+  if(dataIndex()<0)return;
   const k = dataIndex(), mode = get('mode').selectedIndex;
   const ranked=mode===0 || mode>=3;
   const all=filterModels.filter(k,datasets[k],ranked), limit=get('limit').valueAsNumber;
@@ -313,6 +316,7 @@ function draw() {
     }
     if(expanded && ranked)title.dataset.rank=i+1;
     decorateCell(title,r.model);
+    if(window.inspectModel)window.inspectModel(title,r.model);
     metric(row,format(r.score),r.score/70,'score');
     metric(row,price(r.cost),r.cost/max,'cost');
     row.insertCell().textContent=pointsPerDollar(r)?.toFixed(2)??'—';
