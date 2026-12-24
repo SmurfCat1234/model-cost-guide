@@ -57,3 +57,35 @@ observed_on,model,go_est_requests_per_5h,go_plus_est_requests_per_5h,source
 2026-12-22,Muse Ember 1.1,41200,165000,https://opencode.ai/go
 2026-12-22,DeepSeek V4.1 Flash 1214,43300,86700,https://opencode.ai/go
 2026-12-22,Hy4 flash,60700,121000,https://opencode.ai/go
+2026-12-24,Kimi K3,98,392,https://opencode.ai/go
+2026-12-24,GLM-5.3 Fast,105,418,https://opencode.ai/go
+2026-12-24,Kimi K3.1 Pro Fast,117,468,https://opencode.ai/go
+2026-12-24,Gemini 4 Argon,142,566,https://opencode.ai/go
+2026-12-24,Qwen3.8 Max,162,647,https://opencode.ai/go
+2026-12-24,Grok 4.7,169,676,https://opencode.ai/go
+2026-12-24,GLM-5.4,198,792,https://opencode.ai/go
+2026-12-24,Step 5,426,1700,https://opencode.ai/go
+2026-12-24,Qwen4 Max,463,1850,https://opencode.ai/go
+2026-12-24,Kimi K3.1 Pro,588,1180,https://opencode.ai/go
+2026-12-24,MiniMax M4,790,3160,https://opencode.ai/go
+2026-12-24,DeepSeek V4 Pro,1040,4180,https://opencode.ai/go
+2026-12-24,GPT-5.6 Luna,2050,8200,https://opencode.ai/go
+2026-12-24,GLM-5.3,2640,5280,https://opencode.ai/go
+2026-12-24,Kimi K3.2 Flash,2650,10600,https://opencode.ai/go
+2026-12-24,Hy4,2710,10800,https://opencode.ai/go
+2026-12-24,MiniMax-M3,3210,9620,https://opencode.ai/go
+2026-12-24,MiMo-V2.6-Pro,3260,13000,https://opencode.ai/go
+2026-12-24,Claude Haiku 5.5,3850,15400,https://opencode.ai/go
+2026-12-24,MiniMax M3.1 Flash,3880,15500,https://opencode.ai/go
+2026-12-24,GPT-6 Luna,4230,16900,https://opencode.ai/go
+2026-12-24,DeepSeek V4.1 Flash 1214 Fast,4300,17200,https://opencode.ai/go
+2026-12-24,Qwen3.7 Plus,4310,12900,https://opencode.ai/go
+2026-12-24,Qwen3.8 Flash,5400,16200,https://opencode.ai/go
+2026-12-24,GLM-5.3-Flash,6320,18900,https://opencode.ai/go
+2026-12-24,SubQ Savant 1.4,7020,28100,https://opencode.ai/go
+2026-12-24,SubQ Savant 1.5,7020,28100,https://opencode.ai/go
+2026-12-24,LongCat-2.5,11400,45700,https://opencode.ai/go
+2026-12-24,MiMo-V2.6-Flash,30100,60200,https://opencode.ai/go
+2026-12-24,Muse Ember 1.1,41200,165000,https://opencode.ai/go
+2026-12-24,DeepSeek V4.1 Flash 1214,43300,86700,https://opencode.ai/go
+2026-12-24,Hy4.1 flash,60700,121000,https://opencode.ai/go

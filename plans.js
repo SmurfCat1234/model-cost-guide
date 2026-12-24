@@ -133,11 +133,13 @@ const goEstimates = [
   ["Qwen3.7 Plus", 4310, 12900],
   ["Qwen3.8 Flash", 5400, 16200],
   ["GLM-5.3-Flash", 6320, 18900],
+  ["SubQ Savant 1.4", 7020, 28100],
+  ["SubQ Savant 1.5", 7020, 28100],
   ["LongCat-2.5", 11400, 45700],
   ["MiMo-V2.6-Flash", 30100, 60200],
   ["Muse Ember 1.1", 41200, 165000],
   ["DeepSeek V4.1 Flash 1214", 43300, 86700],
-  ["Hy4 flash", 60700, 121000]
+  ["Hy4.1 flash", 60700, 121000]
 ];
 const goSort=sortableTable('oc',{name:r=>r[0],go:r=>r[1],plus:r=>r[2]},showGo);
 function showGo(){

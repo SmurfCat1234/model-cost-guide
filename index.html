@@ -29,12 +29,12 @@
 <script defer src="cards.js?v=14"></script>
 <script defer src="card-art.js?v=14"></script>
 <script defer src="preview.js?v=14"></script>
-<script defer src="app.js?v=19"></script><script defer src="plans.js?v=17"></script>
+<script defer src="app.js?v=19"></script><script defer src="plans.js?v=18"></script>
 <link rel="stylesheet" href="glass.css?v=9">
 <link rel="stylesheet" href="models.css?v=16">
 <script defer src="usage.js?v=9"></script>
 <link rel="stylesheet" href="boards.css?v=1">
-<script defer src="boards-data.js?v=1"></script>
+<script defer src="boards-data.js?v=2"></script>
 <script defer src="boards.js?v=1"></script>
 <script defer src="menus.js?v=16"></script>
 <script defer src="engagement.js?v=13"></script>
@@ -265,10 +265,10 @@
 <details id="matches"><summary>Which plans fit my budget?</summary><div id="afford"></div></details>
 <div class="bundle" id="bundle"></div>
 <p class="small">Menus show the individual options covered here. <a href="#api">DeepSeek API charges</a> are separate from free chat. An amount marked “over” would exceed the budget with your other selections. Usage units differ by provider.</p>
-<details><summary>OpenCode model limits</summary><p>Dec 22, 2026 · OpenCode estimates how many requests fit in five hours if you use one model exclusively. Paid models share an allowance. The five-hour cap is 20% of the monthly allowance and the weekly cap is 50%. Actual usage varies.</p>
+<details><summary>OpenCode model limits</summary><p>Dec 24, 2026 · OpenCode estimates how many requests fit in five hours if you use one model exclusively. Paid models share an allowance. The five-hour cap is 20% of the monthly allowance and the weekly cap is 50%. Actual usage varies.</p>
 <table><thead><tr><th>Model</th><th>Go · $10</th><th>Go Plus · $40</th></tr></thead><tbody id="oc"></tbody></table>
-<p><a href="https://opencode.ai/go">OpenCode estimates</a> · <a href="https://opencode.ai/docs/console/go/">Limits and region settings</a>. DeepSeek and LongCat require the Global region. Grok 4.7 and Muse Ember 1.1 have regional restrictions. Model versions may differ from the coding benchmark.</p>
-<p>We list 30 numeric estimates. OpenCode also temporarily lists Beam Contributor, Iceman Contributor Free and SubQ Savant 1.4 Free as unlimited, subject to availability. <a href="opencode.csv" download>Download dated estimates (CSV)</a></p></details>
+<p><a href="https://opencode.ai/go">OpenCode estimates</a> · <a href="https://opencode.ai/docs/console/go/">Limits and region settings</a>. DeepSeek and LongCat require the Global region. Grok 4.7, Muse Ember 1.1 and both SubQ Savant models have regional restrictions. Model versions may differ from the coding benchmark.</p>
+<p>We list 32 numeric estimates. OpenCode also temporarily lists Beam Contributor and Iceman Contributor Free as unlimited, subject to availability. <a href="opencode.csv" download>Download dated estimates (CSV)</a></p></details>
 <details><summary>How Claude and Codex count usage</summary>
 <p>Claude and Claude Code draw from shared limits. ChatGPT higher reasoning and Codex also share usage. OpenAI’s 3× included usage comparison for Astra 6.3 is against <strong>Astra 6.2</strong> at Standard speed on eligible plans. It does not compare Astra with Sol.</p>
 <p>Eligible Claude Max users can claim $100 in monthly API credits after seven days. The balance expires each billing cycle. It covers eligible API work, including some self-run Agent SDK jobs, and excludes interactive Claude Code sessions and subscription overages. <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">Check restrictions</a>.</p>
@@ -292,7 +292,7 @@
 <section id="sources">
 <h2>Sources and limitations</h2>
 <p class="small"><a href="https://github.com/SmurfCat1234/model-cost-guide/tree/main/marks">Icon credits and licenses</a> · Brand marks identify products. This independent comparison has no vendor endorsement.</p>
-<p>Independent analysis of public data. The last update was Dec 23, 2026. Each dataset has its own observation date. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
+<p>Independent analysis of public data. The last update was Dec 24, 2026. Each dataset has its own observation date. No original subscription trials were run for this report. Quality, cost and quota come from different evaluations. None measures how quickly your own pull request will pass review.</p>
 <ul>
 <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic launch charts</a> · Displayed values rounded to cents. <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=221">System card</a> · pp. 221–225 and 268–269.</li>
 <li><a href="https://cognition.com/frontiercode">FrontierCode leaderboard</a> · Separate 41-model snapshot. Uses the Main score, not pass rate. Costs can differ from Anthropic’s repriced results. The two sets include overlapping trials.</li>
